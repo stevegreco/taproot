@@ -1,0 +1,13 @@
+id: component.future
+type: component
+title: Future
+summary: Use Future for testing.
+status: draft
+description: A draft component.
+usage:
+  do:
+    - Test things.
+anatomy:
+  control:
+    role: interactive-surface
+    description: The control.

@@ -229,6 +229,13 @@ const cases = [
     message: "is a `TODO:` placeholder; replace it",
   },
   {
+    name: "link-to-draft",
+    file: "thing.spec.yaml",
+    line: 11,
+    path: "/usage/avoid/0/instead",
+    message: "`component.future` is a draft, which is not built yet",
+  },
+  {
     name: "technology-term",
     file: "thing.spec.yaml",
     line: 13,

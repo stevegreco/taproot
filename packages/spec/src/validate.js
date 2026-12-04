@@ -320,6 +320,13 @@ function checkReferences(record, byId, validById, report) {
       });
       continue;
     }
+    if (found.data.status === "draft" && record.data.status !== "draft" && id !== record.data.id) {
+      report({
+        path: pointer,
+        message: `\`${target}\` is a draft, which is not built yet; point at it once it is implemented`,
+      });
+      continue;
+    }
     const section = target.slice(id.length + 1);
     if (target.includes("#") && !found.sections.has(section)) {
       report({ path: pointer, message: `${id} has no section \`${section}\`` });
