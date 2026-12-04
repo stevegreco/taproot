@@ -380,7 +380,7 @@ export function summarizeTrace(file) {
     isError: result.is_error,
     finalText: typeof result.result === "string" ? result.result.slice(0, 4000) : "",
     escapes: commands.filter((c) =>
-      /\/tmp\/claude-0|\/root\/\.claude|text-ablation|\.\.\/\.\.\//.test(c),
+      /\/tmp\/claude-0|\/root\/\.claude|text-ablation|\/home\/claude/.test(c),
     ),
   };
 }
