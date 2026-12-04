@@ -228,6 +228,13 @@ const cases = [
     path: "/usage/do/1",
     message: "is a `TODO:` placeholder; replace it",
   },
+  {
+    name: "technology-term",
+    file: "thing.spec.yaml",
+    line: 13,
+    path: "/anatomy/control/description",
+    message: "names an element tag (`<button>`); a spec is technology-neutral",
+  },
   { name: "yaml-syntax", file: "thing.md", line: 3, path: "", message: "Flow sequence" },
 ];
 

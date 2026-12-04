@@ -40,6 +40,20 @@ jobs:
       - name: Format
         run: pnpm format:check
 
+  pull-request:
+    name: Pull request gates
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Changeset and untested-rule gates
+        run: node scripts/check-pr.mjs origin/${{ github.base_ref }}
+
   test:
     name: Test
     runs-on: ubuntu-latest

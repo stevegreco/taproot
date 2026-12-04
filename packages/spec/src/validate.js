@@ -89,6 +89,7 @@ export async function checkSources(sources, { tokenNames, vocabulary } = {}) {
     checkPlaceholders(record.data, "", report_);
     checkRules(record, report_);
     if (record.data.type === "component") {
+      checkNeutral(record.data, "", report_);
       checkInheritedRules(record.data, validById, report_);
       checkParameters(record.data, report_);
       checkPartOptions(record.data, report_);
@@ -348,6 +349,49 @@ function checkPlaceholders(value, pointer, report) {
   } else if (value && typeof value === "object") {
     for (const [key, item] of Object.entries(value)) {
       checkPlaceholders(item, `${pointer}/${pointerSegment(key)}`, report);
+    }
+  }
+}
+
+// --- Technology-neutral text ---
+
+/**
+ * A component record says what the component is, not how a technology builds it, so its text names
+ * no element, attribute, slot, framework, or CSS, and holds no code. `rationale` may compare
+ * implementations, and `tokens` holds opaque token references, so neither is checked.
+ */
+const TECHNOLOGY_TERMS = [
+  [/<\/?[a-z][a-z0-9-]*[\s>/]/, "an element tag"],
+  [/\baria-[a-z]+/, "an ARIA attribute"],
+  [/:host\b|::part\b|::slotted\b|\bshadow (?:root|DOM)\b/i, "a shadow DOM term"],
+  [/\bslot(?:s|ted)?\b/i, "a slot"],
+  [/\b(?:React|Vue|Angular|Svelte|Lit|JSX|HTML|CSS|DOM|JavaScript|TypeScript)\b/, "a technology"],
+  [/\bcustom elements?\b|\bweb components?\b/i, "a technology"],
+  [/`[^`]+`/, "code"],
+  [/\b[a-z]+(?:-[a-z]+)+:\s*[\w#-]+;/, "a CSS declaration"],
+];
+const NEUTRAL_EXEMPT = new Set(["/tokens", "/rationale", "/links", "/id"]);
+
+function checkNeutral(value, pointer, report) {
+  if (NEUTRAL_EXEMPT.has(pointer)) return;
+  if (typeof value === "string") {
+    for (const [pattern, what] of TECHNOLOGY_TERMS) {
+      const match = value.match(pattern);
+      if (match) {
+        report({
+          path: pointer,
+          message: `names ${what} (\`${match[0].trim()}\`); a spec is technology-neutral, so move it to the implementation file`,
+        });
+        return;
+      }
+    }
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const [index, item] of value.entries()) checkNeutral(item, `${pointer}/${index}`, report);
+  } else if (value && typeof value === "object") {
+    for (const [key, item] of Object.entries(value)) {
+      checkNeutral(item, `${pointer}/${pointerSegment(key)}`, report);
     }
   }
 }
