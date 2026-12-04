@@ -78,7 +78,9 @@ function scrubCommon(dir) {
   for (const suite of ["runs", "build-runs"]) {
     const root = path.join(dir, "evals/taproot-usage", suite);
     if (!exists(root)) continue;
-    for (const variant of fs.readdirSync(root)) rm(path.join(root, variant, "traces"));
+    for (const variant of fs.readdirSync(root, { withFileTypes: true })) {
+      if (variant.isDirectory()) rm(path.join(root, variant.name, "traces"));
+    }
   }
 }
 
