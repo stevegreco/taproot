@@ -147,7 +147,8 @@ function applyCondition(dir, condition) {
 function prepare(onlyTask) {
   const commit = sh("git", ["rev-parse", "HEAD"], { cwd: repo }).trim();
   const manifestFile = path.join(OUT, "manifest.json");
-  const manifest = onlyTask && exists(manifestFile) ? JSON.parse(read(manifestFile)) : { commit, snapshots: {} };
+  const manifest =
+    onlyTask && exists(manifestFile) ? JSON.parse(read(manifestFile)) : { commit, snapshots: {} };
   for (const task of Object.keys(TASKS)) {
     if (onlyTask && task !== onlyTask) continue;
     for (const condition of CONDITIONS) {
@@ -205,29 +206,53 @@ function agentEnv() {
   const pass =
     /^(PATH|ANTHROPIC_BASE_URL|ANTHROPIC_API_KEY|CLAUDE_SESSION_INGRESS_TOKEN_FILE|CLAUDE_CODE_REMOTE|HTTPS?_PROXY|https?_proxy|NO_PROXY|no_proxy|NODE_EXTRA_CA_CERTS|SSL_CERT_FILE|PLAYWRIGHT_BROWSERS_PATH|PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD)$/;
   for (const [k, v] of Object.entries(process.env)) if (pass.test(k)) env[k] = v;
+  // Hardlinks cannot cross the sandbox's bind mount, so pnpm copies from the real store.
+  env.pnpm_config_store_dir = sh("pnpm", ["store", "path"])
+    .trim()
+    .replace(/\/v\d+$/, "");
+  env.pnpm_config_package_import_method = "copy";
+  env.pnpm_config_cache_dir = path.join(process.env.HOME ?? "/root", ".cache/pnpm");
   return env;
 }
 
 /** A shell script that runs `command` with only `ws` visible at /home/user/taproot. */
-function sandboxScript(ws, command) {
+function sandboxScript(ws, command, setup = true) {
   const q = (s) => `'${s.replaceAll("'", "'\\''")}'`;
   return [
     "set -e",
     "mount -t tmpfs none /home/user",
-    `mkdir -p ${MOUNT} /home/user/.home`,
+    `mkdir -p ${MOUNT} /home/user/.home/.cache`,
+    "ln -s /opt/pw-browsers /home/user/.home/.cache/ms-playwright",
     `mount --bind ${q(ws)} ${MOUNT}`,
     ...HIDE.filter(exists).map((p) => `mount -t tmpfs none ${q(p)}`),
     `cd ${MOUNT}`,
+    // Install and build at the path the agent sees, so pnpm does not find a moved node_modules.
+    ...(setup
+      ? [
+          "pnpm install --offline >/home/user/.home/setup.log 2>&1 || { tail -20 /home/user/.home/setup.log >&2; exit 1; }",
+          "pnpm build >/dev/null 2>&1 || true",
+        ]
+      : []),
     `exec ${command.map(q).join(" ")}`,
   ].join("\n");
+}
+
+/** Run `command` in the sandbox of `ws` and return its output; throws on a non-zero exit. */
+function inSandbox(ws, command, opts = {}, setup = true) {
+  return execFileSync("unshare", ["-m", "sh", "-c", sandboxScript(ws, command, setup)], {
+    env: agentEnv(),
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    maxBuffer: 1 << 28,
+    ...opts,
+  });
 }
 
 function cloneSnapshot(snapshot, ws) {
   rm(ws);
   sh("git", ["clone", "-q", snapshot, ws]);
   sh("git", ["remote", "remove", "origin"], { cwd: ws });
-  sh("pnpm", ["install", "--offline", "--frozen-lockfile"], { cwd: ws });
-  sh("pnpm", ["build"], { cwd: ws });
+  fs.appendFileSync(path.join(ws, ".git/info/exclude"), "\n.pnpm-store/\n");
 }
 
 function runOne(task, condition, rep) {
@@ -394,18 +419,21 @@ async function run(only) {
 // ---------------------------------------------------------------------------------------------
 // grade
 
-const check = (cwd, cmd, args, timeout = 900_000) => {
+const check = (ws, cmd, args, timeout = 900_000, sub = ".") => {
   try {
-    const out = execFileSync(cmd, args, {
-      cwd,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-      timeout,
-      maxBuffer: 1 << 28,
-    });
+    const out = inSandbox(
+      ws,
+      ["sh", "-c", `cd ${sub} && exec "$@"`, "sh", cmd, ...args],
+      { timeout },
+      false,
+    );
     return { ok: true, out: out.slice(-3000) };
   } catch (e) {
-    return { ok: false, out: `${e.stdout ?? ""}\n${e.stderr ?? ""}`.slice(-3000) };
+    return {
+      ok: false,
+      out: `${e.stdout ?? ""}
+${e.stderr ?? ""}`.slice(-3000),
+    };
   }
 };
 
@@ -550,7 +578,7 @@ function gradeDivider(ws) {
   const components = path.join(ws, "packages/components");
   write(path.join(components, "test/zz-hidden-probe.test.js"), PROBE(tag, attr));
   const probe = check(
-    components,
+    ws,
     "pnpm",
     [
       "exec",
@@ -565,6 +593,7 @@ function gradeDivider(ws) {
       "probe.json",
     ],
     600_000,
+    "packages/components",
   );
   rm(path.join(components, "test/zz-hidden-probe.test.js"));
   notes.probe = probe.out.slice(-1500);
@@ -581,7 +610,7 @@ function gradeDivider(ws) {
   }
   for (const p of ["p1", "p2", "p3", "p4"]) s[`b6_${p}`] = passed.includes(p) ? 1 : 0;
   s.b7_stories = exists(path.join(ws, "apps/storybook/stories/divider.stories.js")) ? 1 : 0;
-  sh("pnpm", ["build"], { cwd: ws });
+  check(ws, "pnpm", ["build"]);
   s.b8_generated_clean = sh("git", ["status", "--porcelain"], { cwd: ws }).trim() === "" ? 1 : 0;
   notes.probeTag = `${tag} ${attr}`;
   return { scores: s, notes };
@@ -657,10 +686,10 @@ async function gradeOne(dir) {
     });
     sh("git", ["add", "-A"], { cwd: ws });
     sh("git", ["commit", "-qm", "submission"], { cwd: ws, env: gitEnv });
-    sh("pnpm", ["install", "--offline"], { cwd: ws });
-    sh("pnpm", ["build"], { cwd: ws });
-    // The submission's own commit of generated files is what CI sees; rebuilding should change nothing.
   }
+  // Install and build at the mounted path. A submission that did not commit regenerated files
+  // leaves the tree dirty, which b8 reports.
+  inSandbox(ws, ["true"]);
   const graded = result.task === "toast-spec" ? gradeToast(ws) : gradeDivider(ws);
   const blind = blindPatch(patch);
   const verdict = await judge(result.task, blind, graded.scores);
@@ -682,7 +711,12 @@ async function grade() {
   // Judge in a random order, so position effects do not line up with conditions.
   dirs.sort(() => randomBytes(1)[0] - 128);
   await pool(
-    dirs.map((d) => () => gradeOne(d).catch((e) => console.error(`grade failed ${d}`, e.message))),
+    dirs.map(
+      (d) => () =>
+        gradeOne(d).catch((e) =>
+          console.error(`grade failed ${d}`, String(e.stderr ?? e.message).slice(-1500)),
+        ),
+    ),
     Math.min(CONCURRENCY, 2),
   );
 }

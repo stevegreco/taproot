@@ -79,3 +79,17 @@ smaller text. Then:
 
 A run that fails for a harness reason (sandbox, auth, timeout of the harness itself) is rerun once.
 A run the agent does badly in is scored as it is.
+
+## Amendments before the main runs
+
+Made after one pilot run (toast-spec, condition C) and one reference grading, both excluded from
+the results:
+
+- `packages/spec/test/cli.test.js` uses "toast" as its example of a search with no strong match,
+  so every correct Toast proposal must edit it. Rubric item a6 also allows changes under
+  `packages/spec/test/`; the judge still sees them.
+- Harness only: install and build run inside the sandbox at the mounted path, with pnpm copying
+  from the real store, and the browsers are visible there. Without this, pnpm offered to purge
+  `node_modules` and browser tests could not start, in every condition alike.
+- Calibration: the shipped Divider, applied as a submission, scores 20 of 20 (14 automated,
+  6 judge).
