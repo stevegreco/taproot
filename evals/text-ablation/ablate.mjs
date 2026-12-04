@@ -128,7 +128,7 @@ function setupDivider(dir) {
   write(gaps, `${JSON.stringify(json, null, 2)}\n`);
 
   const gallery = path.join(dir, "packages/components/test/fixtures/gallery.js");
-  write(gallery, read(gallery).replace(/\n  \/\/ A divider on the page[\s\S]*?\n  `,\n/, "\n"));
+  write(gallery, read(gallery).replace(/\n  \/\/ A divider on the page[\s\S]*?<\/ds-card>`,/, ""));
   for (const f of ["packages/spec/test/cli.test.js", "packages/spec/test/mcp.test.js"]) {
     const p = path.join(dir, f);
     write(p, read(p).replaceAll("component.divider", "component.badge"));
@@ -144,10 +144,12 @@ function applyCondition(dir, condition) {
   );
 }
 
-function prepare() {
+function prepare(onlyTask) {
   const commit = sh("git", ["rev-parse", "HEAD"], { cwd: repo }).trim();
-  const manifest = { commit, snapshots: {} };
+  const manifestFile = path.join(OUT, "manifest.json");
+  const manifest = onlyTask && exists(manifestFile) ? JSON.parse(read(manifestFile)) : { commit, snapshots: {} };
   for (const task of Object.keys(TASKS)) {
+    if (onlyTask && task !== onlyTask) continue;
     for (const condition of CONDITIONS) {
       const dir = path.join(OUT, "snapshots", `${task}-${condition}`);
       rm(dir);
@@ -743,7 +745,7 @@ function report() {
 
 const [cmd, ...rest] = process.argv.slice(2);
 const only = rest[rest.indexOf("--only") + 1];
-if (cmd === "prepare") prepare();
+if (cmd === "prepare") prepare(rest.includes("--only") ? only : undefined);
 else if (cmd === "run") await run(rest.includes("--only") ? only : undefined);
 else if (cmd === "grade") await grade();
 else if (cmd === "report") report();
