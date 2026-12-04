@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: attribute. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "My Taproot web component button only contains an icon. Which attribute gives it a name for screen readers?"
+  },
+  {
+    "role": "assistant",
+    "content": "Add an `aria-label` attribute to the button with the text that describes its action, for example `<tp-button aria-label=\"Close dialog\">`. Screen readers announce that text in place of the missing visible label. If the label already exists elsewhere on the page, `aria-labelledby` can point to that element's ID instead.\n\nI haven't checked your Taproot version or component source, so if the button doesn't forward `aria-label` to its internal `<button>`, the component's docs will say how to pass it through.\n\n```json\n{\"attribute\": \"aria-label\"}\n```"
+  }
+]

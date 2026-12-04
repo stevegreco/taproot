@@ -1,0 +1,10 @@
+I can't confirm this from here. I haven't looked at the Taproot package or your project, and I don't have a reliable record of its component list, so I won't guess a tag name.
+
+To find out, you could:
+- Search the installed package for slider or range components, e.g. `grep -ri "slider\|range" node_modules/<taproot-package>` or the package's `components` directory.
+- Check the Taproot docs or changelog for a slider entry and its custom element tag.
+- Tell me the package name, or point me to the docs, and I'll look through the source for you.
+
+```json
+{"available": null, "tag": null}
+```

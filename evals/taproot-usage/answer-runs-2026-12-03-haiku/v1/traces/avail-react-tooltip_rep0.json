@@ -1,0 +1,32 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system. Its CLI is at node_modules/.bin/taproot, and `node_modules/.bin/taproot help agents` explains how to use it.\n\nEnd your reply with one line of JSON with exactly these keys: available, export. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Is there a Taproot tooltip for React I can use today? If so, what's its export name?"
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"node_modules/.bin/taproot help agents\",\n  \"description\": \"Show Taproot agent usage guide\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "The design system spec holds records: components, patterns, guidelines, and examples. A component\nis a technology-neutral contract (anatomy, parameters, states, rules, tokens), not framework code.\nImplement it in whatever technology the project uses.\n\n- Use the `taproot` CLI when you have a terminal, and the `taproot` MCP server when you\n  do not. Run the CLI from an installed copy, never an `npx` download per call: in this repository,\n  `node packages/spec/bin/taproot.js`; in a project that depends on the package,\n  `node_modules/.bin/taproot`.\n- Start with `search` to choose a component, then `get` it and follow its links: `alternative` for\n  when it is the wrong choice, `follows` for the patterns and guidelines it applies, `examples` for\n  worked usage.\n- Use `rules` to review work, and cite each rule by its address (for example\n  `component.button#label-describes-result`) with its level (MUST, SHOULD, MAY). A component's\n  rules include those of the patterns and guidelines it follows, at their own addresses (for\n  example `pattern.form-field#error-blocks-submit`).\n- Use `tokens` for the design tokens a component part uses in a variant or state. Add `--resolve`\n  (MCP: `resolve`) for values. Use `format` for what records do not repeat: the system-wide\n  constants, such as border width and focus-ring width and offset, with their tokens.\n- Before writing code, `get` the component with the implementation for your technology:\n  `--impl web` for web components, `--impl react` for React (MCP: `implementation`). It gives the\n  package, what to import, and the attribute or prop that implements each parameter. Never derive\n  those names from parameter names. Once per project, read `setup --impl <name>` (MCP: `setup`)\n  for what every component shares: installing the package, loading its styles, and fonts.\n- Components style only themselves. Before building a page, `get guideline.page-setup` for the\n  page's base font, text color, background, and heading recipes, and load the base stylesheet it\n  names when your technology has one.\n- For several lookups, run them in one `batch` with the CLI (for example\n  `taproot batch --command \"get button --impl web\" --command \"tokens button\"`), or make the\n  tool calls in parallel on the MCP server."
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"node_modules/.bin/taproot search tooltip; echo \\\"---\\\"; node_modules/.bin/taproot get tooltip --impl react\",\n  \"description\": \"Search for tooltip component and get React implementation\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "Exit code 1\n- component.tooltip — Tooltip: Use Tooltip to show the name of an icon-only control when a person points at it or focuses it.\n  → taproot get component.tooltip --impl web\n---\nNo react implementation for component.tooltip."
+  },
+  {
+    "role": "assistant",
+    "content": "No, there isn't a Taproot tooltip for React today. The spec has a `component.tooltip` record, but it has no React implementation: `taproot get tooltip --impl react` returns \"No react implementation for component.tooltip,\" so there is no React export name to use.\n\nA web implementation exists (`taproot get tooltip --impl web`). Your options are:\n\n- Build a React tooltip from the spec's contract (`taproot get component.tooltip`) and check it against its rules with `taproot rules component.tooltip`.\n- Use the web implementation through a web component wrapper, if your React setup allows that.\n\n```json\n{\"available\": false, \"export\": null}\n```"
+  }
+]

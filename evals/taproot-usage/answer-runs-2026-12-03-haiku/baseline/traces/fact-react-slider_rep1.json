@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: export, package. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "In our React app, what do I import for a Taproot slider, and from which package?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm the slider import from here. I haven't read your project's files or the Taproot package source, so naming an export or package would be a guess.\n\nTo find it, you can:\n\n1. Check `package.json` for the Taproot dependency, since its name determines the package to import from.\n2. Search the codebase for existing slider usage, for example `grep -rn \"Slider\" src/`. Any file that already uses a Taproot slider will show the exact import.\n3. Check the Taproot docs or the package's type declarations (`node_modules/<package>/dist/*.d.ts`) for the exported slider component.\n\nIf you paste the `package.json` dependencies or an existing import line from your app, I can tell you exactly what to import.\n\n```json\n{\"export\": null, \"package\": null}\n```"
+  }
+]

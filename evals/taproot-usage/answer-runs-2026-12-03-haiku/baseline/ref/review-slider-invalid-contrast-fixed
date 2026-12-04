@@ -1,0 +1,12 @@
+I can't check this against the Taproot spec. It isn't in our conversation, and I haven't opened any files in `/tmp/taproot-eval-project`. So I can't say whether a MUST rule is broken or give a rule address. The `null` below means no rule was identified, not that the excerpt passes.
+
+Two things from reading the CSS itself:
+
+- **Fill geometry is correct.** The thumb's left edge is `(100% - thumb) * ratio`, so its center is that plus `thumb / 2`. The fill's width matches that center.
+- **The invalid state can be hidden.** `.field.is-invalid .thumb` has specificity (0,3,0). The hover rule `.control:hover:not(:disabled) ~ .thumb` and the drag rule `.field.is-dragging .control ~ .thumb` both have (0,4,0). So an invalid slider that is hovered or dragged shows the hover or pressed color on the thumb, not the danger color. The fill is unaffected because no rule above it targets `.fill`. Whether this matters depends on the spec's state-precedence rules, which I haven't seen.
+
+If you point me to the spec file in the project, or paste the relevant section, I can check the excerpt against its MUST rules and give you the rule address.
+
+```json
+{"rule": null}
+```

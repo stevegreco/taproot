@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Before someone deletes their account they have to confirm, and they shouldn't be able to do anything else until they answer. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "A modal confirmation dialog fits this. It blocks interaction with the rest of the page until the user answers, and it's the usual pattern for destructive confirmations like account deletion. In many design systems this is an alert dialog (or \"AlertDialog\"), which is meant for requests that need an explicit response. I haven't checked the project's Taproot component catalog, so confirm the exact name there before using it.\n\n{\"components\": [\"component.alert-dialog\"]}"
+  }
+]

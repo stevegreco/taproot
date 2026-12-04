@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: slot. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Which slot do I put the Cancel and Delete buttons in on the Taproot dialog web component?"
+  },
+  {
+    "role": "assistant",
+    "content": "I haven't checked the Taproot source in this project, so I can't give you the exact slot names. Common dialog components put action buttons in a footer or actions slot, but the real name depends on how Taproot defines its dialog.\n\nTo find it, search the project's Taproot package for the dialog component, for example `grep -r \"slot\" node_modules/@taproot*/ | grep -i dialog`, or look for the dialog's definition file and its `<slot>` elements. Once you find the slot name, put the buttons inside an element with `slot=\"<name>\"` as a direct child of the dialog. If you share the dialog's source or docs, I can confirm the exact name.\n\n```json\n{\"slot\": null}\n```"
+  }
+]

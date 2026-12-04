@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Pressing a person's picture in the header should open their account menu. Which Taproot components make up that pressable picture?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't name the Taproot components for this header avatar yet. I haven't looked at the project's code or Taproot's component catalog, and I don't have a reliable list of Taproot component names to answer from memory.\n\nTo find out, I need to search the project for the header component and the avatar it renders, then check which Taproot components wrap the picture and which one opens the account menu. If you point me to the header file, or tell me to search the project, I'll trace it and list each component with its file and line.\n\n{\"components\": []}"
+  }
+]

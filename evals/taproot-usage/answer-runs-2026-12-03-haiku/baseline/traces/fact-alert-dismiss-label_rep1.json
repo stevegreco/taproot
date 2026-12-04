@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: attribute. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "We translate our UI. Which attribute on the Taproot alert web component sets the text for its dismiss control?"
+  },
+  {
+    "role": "assistant",
+    "content": "I don't know the attribute name for the Taproot alert's dismiss control, and I haven't verified it against your project's Taproot version. I'd rather not guess, since a wrong attribute name would silently leave the button untranslated.\n\nI can find it if you point me to the Taproot package or let me search the repo. Running `grep -ri \"alert\" node_modules/<taproot-package>` or checking the component's docs or source for \"dismiss\" would show the attribute name directly.\n\n```json\n{\"attribute\": null}\n```"
+  }
+]

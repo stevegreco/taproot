@@ -1,0 +1,5 @@
+I can't confirm which Taproot component to use. I haven't looked at the Taproot docs or source in this project, and I don't have a reliable list of its components to check against.
+
+For a Paid/Overdue label in a table cell, the usual choice in most design systems is a **Badge** or **Tag** component, with a color variant for each status. To find the exact name and variants in your project, search the Taproot package or docs for "badge", "tag", or "status". If you point me to the Taproot source or docs directory, I can look it up and wire it into the invoices table.
+
+{"components": []}

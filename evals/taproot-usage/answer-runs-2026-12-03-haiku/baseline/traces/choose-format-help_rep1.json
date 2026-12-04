@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I want a little tooltip explaining the required password format on our password field. Is that right in Taproot, or which component should carry that help?"
+  },
+  {
+    "role": "assistant",
+    "content": "I haven't verified Taproot's component names or APIs in this project yet, so treat the specifics below as a starting point.\n\nFor password format rules, I'd put the requirements in the field's helper or hint text rather than a tooltip. Users need the rules while they're typing, and tooltips are hard to reach on touch screens and with a keyboard. If you still want a tooltip, use it for extra detail and keep the essential rules visible. If Taproot's form field supports a `hint` or `description` slot, that's the right place for them. Also link the requirements to the input with `aria-describedby` so screen readers announce them.\n\nIf you point me to the Taproot docs or source, or let me search the project for existing tooltip and form field usage, I can confirm the exact component names and wire it up.\n\n{\"components\": [\"component.tooltip\", \"component.form-field\"]}"
+  }
+]

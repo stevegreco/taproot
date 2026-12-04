@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I'm adding a volume control to a video player. People adjust by ear. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "A slider is the usual choice for volume, since it's a continuous value that people adjust by feel. I haven't checked this project's Taproot docs or component names, so the exact name may differ. If you want, I can search the repo for the slider component and confirm its props, such as min, max, step, and value.\n\n{\"components\": [\"component.slider\"]}"
+  }
+]

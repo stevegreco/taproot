@@ -1,0 +1,50 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I want a drag-and-drop area for uploading files. Which Taproot component does that?"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"drag and drop file upload area\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "No strong match for \"drag and drop file upload area\". The closest records follow. If none fits, browse with the `list` tool, or read guideline.compose-or-propose to compose or propose one.\n\n- component.progress-bar — Progress bar: Use Progress bar to show how much of a task is done when you can measure it, such as an upload or a multi-step setup. (weak match)\n  → get component.progress-bar with implementation \"web\"\n- component.alert — Alert: Use Alert for a short status message in the flow of the page, announced only when you ask. (weak match)\n  → get component.alert with implementation \"web\"\n- component.text-area — Text area: Use Text area to collect multiple lines of text with a label, hint, and error. (weak match)\n  → get component.text-area with implementation \"web\""
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"file upload\",\n  \"type\": \"component\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.progress-bar — Progress bar: Use Progress bar to show how much of a task is done when you can measure it, such as an upload or a multi-step setup.\n  → get component.progress-bar with implementation \"web\"\n- component.alert — Alert: Use Alert for a short status message in the flow of the page, announced only when you ask.\n  → get component.alert with implementation \"web\""
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__list",
+    "content": "{\n  \"type\": \"component\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.accordion — Accordion: Use Accordion to let people expand only the sections of a long page they need, one heading at a time.\n- component.alert — Alert: Use Alert for a short status message in the flow of the page, announced only when you ask.\n- component.avatar — Avatar: Use Avatar to show a small picture of a person, so people can recognize who did, owns, or wrote something.\n- component.badge — Badge: Use Badge for status or metadata. It is not a control.\n- component.button — Button: Use Button to trigger an action or to submit or reset a form.\n- component.card — Card: Use Card to present one subject as a bounded summary, such as an item in a collection, that a person can scan and act on.\n- component.checkbox — Checkbox: Use Checkbox to turn one independent option on or off, with a label, hint, and error.\n- component.dialog — Dialog: Use Dialog for a focused task or confirmation that temporarily blocks the surrounding view.\n- component.divider — Divider: Use Divider to separate groups of related content within one surface or region with a thin line.\n- component.icon — Icon: Use Icon to size and color a graphic you supply, beside text or inside another component.\n- component.link — Link: Use Link to navigate to another page, a location on the page, or a resource.\n- component.menu — Menu: Use Menu to offer a list of actions from one button, such as the less frequent actions on a page or an item.\n- component.progress-bar — Progress bar: Use Progress bar to show how much of a task is done when you can measure it, such as an upload or a multi-step setup.\n- component.radio-group — Radio group: Use Radio group to choose exactly one option from a short visible list.\n- component.select — Select: Use Select to choose one value from a list with a label, hint, and error.\n- component.slider — Slider: Use Slider to choose one number from a continuous range when the approximate value matters more than the exact one.\n- component.spinner — Spinner: Use Spinner to show that something is loading or working when you cannot say how long it will take.\n- component.switch — Switch: Use Switch to turn a setting on or off and apply the change immediately.\n- component.table — Table: Use Table to show records in rows and columns, so people can scan, compare, and find values across many items.\n- component.tabs — Tabs: Use Tabs to switch between a few related views of the same subject, one view visible at a time.\n- component.text-area — Text area: Use Text area to collect multiple lines of text with a label, hint, and error.\n- component.text-field — Text field: Use Text field to collect a single line of text with a label, hint, and error.\n- component.tooltip — Tooltip: Use Tooltip to show the name of an icon-only control when a person points at it or focuses it."
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__get",
+    "content": "{\n  \"target\": \"guideline.compose-or-propose\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "# Compose or propose\n\nCompose a new interface need from tokens and existing components first, and open an issue or RFC only when the system itself has to change.\n\nMost interface needs are met by composing what the system already publishes. Change the system\nonly when composition cannot express the need without copying or overriding a component.\n\n## Compose first\n\nWork through these in order and stop at the first one that meets the need:\n\n1. A published variant, size, or parameter of an existing component.\n2. Existing components placed together in product markup, such as a Badge beside a Button or a\n   Link after an action group.\n3. Product layout and chrome styled with semantic tokens. Use a primitive token only when no\n   semantic role expresses the choice.\n\nA composition that meets the need stays in product code. It does not need an issue, a record, or\na review.\n\n## Do not fork a component\n\nComposition stops being composition when product code rebuilds what a component owns. Do not:\n\n- Copy a component's styles or structure to make a variant that the contract does not publish.\n- Restyle a component's internal parts, or override the tokens it reads, to create a variant,\n  state, or size the contract does not publish.\n- Define component tokens in product code.\n- Use one component to do another's job, such as a Badge as a control or a Link styled as a\n  Button. The action hierarchy pattern says which control fits which job.\n- Rebuild a component's states, focus ring, or accessible name handling in a new element.\n\nWhen one of these is the only way to meet the need, the system is missing something. Propose it.\n\n## Propose a change\n\nOpen an issue on the design system when the change fits the components and tokens it already has:\n\n- A variant, size, or parameter on an existing component.\n- A bug in a component, one of its implementations, a token, or its documentation.\n- A composition used in more than one place that should become a pattern.\n- A new component whose behavior comes from a standard platform control plus tokens, such as an\n  icon or a field shell.\n\nSome changes alter how the system works, not only what it contains. Say so in the issue, so the\ndesign question is settled before anyone writes code:\n\n- A component that owns focus management, an overlay, or a composite keyboard model, such as a\n  Dialog, Select, Menu, or Tabs.\n- A new token tier, or a semantic role category that does not exist yet.\n\n## Links\n\n### followed-by\n\n- [Accordion](component.accordion)\n- [Alert](component.alert)\n- [Avatar](component.avatar)\n- [Card](component.card)\n- [Dialog](component.dialog)\n- [Divider](component.divider)\n- [Menu](component.menu)\n- [Progress bar](component.progress-bar)\n- [Radio group](component.radio-group)\n- [Select](component.select)\n- [Slider](component.slider)\n- [Spinner](component.spinner)\n- [Switch](component.switch)\n- [Table](component.table)\n- [Tabs](component.tabs)\n- [Text area](component.text-area)\n- [Text field](component.text-field)\n- [Tooltip](component.tooltip)\n\n### related\n\n- [Badge](component.badge)\n- [Button](component.button)\n- [Page setup](guideline.page-setup)\n- [Action hierarchy](pattern.action-hierarchy)\n"
+  },
+  {
+    "role": "assistant",
+    "content": "Taproot doesn't have a drag-and-drop upload component. Searching the spec and listing all 23 components found nothing that owns a drop target. The closest pieces are:\n\n- **Button** (`component.button`) for the \"Choose files\" control. A drop zone must not be the only way to add files, so keep a real button that opens the file picker. Keyboard and screen-reader users need that path.\n- **Progress bar** (`component.progress-bar`) to show upload progress, since Taproot lists uploads as a measurable case.\n- **Alert** (`component.alert`) for errors, such as a rejected file type or a failed upload.\n\nThe drop area itself is product markup: a bordered region styled with semantic tokens that handles the `dragover`, `dragleave`, and `drop` events, with a hidden `<input type=\"file\">` behind the button. Taproot's composition guideline (`guideline.compose-or-propose`) supports this. Don't build a custom button or progress indicator inside the zone.\n\nIf your app needs this drop zone in several places, open an issue on the design system to propose it as a component. The guideline says a new component is appropriate when its behavior comes from standard platform controls plus tokens, which fits this case.\n\n{\"components\": [\"component.button\", \"component.progress-bar\", \"component.alert\"]}"
+  }
+]

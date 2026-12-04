@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Our FAQ page is really long. People should be able to open whichever questions they care about, even several at once. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "The fit is an **accordion** (sometimes called a disclosure or collapsible group). Each question is a header that expands its answer, and the component should allow multiple panels open at once, which is often a setting like `multiple` or `type=\"multiple\"`.\n\nI can't confirm Taproot's exact component name or its options from here. I'd need to see the Taproot package or docs in the project. If you point me to them, or let me search the repo for the design system's component list, I can check the name and the multi-open option and wire it into the FAQ page.\n\n{\"components\": [\"component.accordion\"]}"
+  }
+]

@@ -1,0 +1,5 @@
+The fit is an **accordion** (sometimes called a disclosure or collapsible group). Each question is a header that expands its answer, and the component should allow multiple panels open at once, which is often a setting like `multiple` or `type="multiple"`.
+
+I can't confirm Taproot's exact component name or its options from here. I'd need to see the Taproot package or docs in the project. If you point me to them, or let me search the repo for the design system's component list, I can check the name and the multi-open option and wire it into the FAQ page.
+
+{"components": ["component.accordion"]}

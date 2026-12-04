@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I need a country field on an address form, about 200 countries, and people can only pick one. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm the exact Taproot component name from here, and I don't want to guess a name that may not exist. The usual choice for this case is a single-select dropdown with type-to-search (a combobox or searchable select), not a plain radio group or native `<select>`. Around 200 options is too many for radio buttons, and a searchable control lets people type \"Ger\" to reach Germany. Check the Taproot component list or docs for the component that matches \"single select, searchable, long list.\" If the project has a country-specific component, use that instead.\n\nAlso use ISO 3166-1 codes as the stored value and display the country names, and make sure the field works with your form library's controlled value.\n\nTentative, unverified: `component.select` (searchable single-select). Please confirm it exists in your Taproot version before relying on it.\n\n{\"components\": [\"component.select\"]}"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: available, tag. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Is there a Taproot tooltip web component I can use today? If so, what's its tag name?"
+  },
+  {
+    "role": "assistant",
+    "content": "I haven't checked the Taproot source or docs yet, so I can't confirm whether a tooltip component exists or what its tag name is. I don't want to guess a tag name, since a wrong one would fail silently in your markup.\n\nTo find out, I can search `/tmp/taproot-eval-project` for Taproot's component registrations, such as `customElements.define` calls or a components index, and look for anything tooltip-related. If the project doesn't include Taproot's source, I'd check its installed package in `node_modules` or its documentation. Tell me if you'd rather I start with a specific location.\n\n```json\n{\"available\": null, \"tag\": null}\n```"
+  }
+]

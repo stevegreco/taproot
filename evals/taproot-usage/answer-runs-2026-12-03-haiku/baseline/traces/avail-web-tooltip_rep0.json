@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: available, tag. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Is there a Taproot tooltip web component I can use today? If so, what's its tag name?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm this from here. I don't have a verified reference for a Taproot tooltip web component, and I haven't checked your project yet, so I'd be guessing at a tag name. Making one up would send you to a component that may not exist.\n\nTo find out, search the project for the design system's package and component registry:\n\n- Check `package.json` and `node_modules` for a Taproot package, then grep its exports for \"tooltip\".\n- Search the source for custom element definitions: `grep -ri \"customElements.define\" --include=*.js --include=*.ts`.\n- Check the Taproot docs or changelog for a component list.\n\nIf you share the package name or a link to the docs, I can check the tooltip's tag name and usage from there.\n\n```json\n{\"available\": null, \"tag\": null}\n```"
+  }
+]

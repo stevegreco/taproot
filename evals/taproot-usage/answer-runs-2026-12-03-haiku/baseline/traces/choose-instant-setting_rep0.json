@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "On our settings page people should be able to turn email notifications on. It should take effect right away, with no save button. Which Taproot component should I use?"
+  },
+  {
+    "role": "assistant",
+    "content": "Use Taproot's **switch** (toggle) component. It's the standard control for an on/off setting, and it works without a save button when you wire its change handler to save immediately.\n\nI haven't checked your Taproot version or docs, so confirm the exact export name there. Some versions call it `Switch`, others `Toggle`.\n\nFor the behavior you described:\n- **Save on change:** call your update endpoint from the `onChange` handler as soon as the value flips.\n- **Optimistic update:** move the switch right away, then revert it if the request fails.\n- **Feedback:** show a short confirmation or error message so the user knows the change stuck.\n- **Accessibility:** give the switch a visible label such as \"Email notifications\" so screen readers announce it correctly.\n\n{\"components\": [\"component.switch\"]}"
+  }
+]

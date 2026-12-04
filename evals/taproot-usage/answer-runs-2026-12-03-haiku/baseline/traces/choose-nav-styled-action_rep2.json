@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "At the bottom of a dashboard card I want 'View all projects', which takes people to the projects page. Which Taproot component is the control?"
+  },
+  {
+    "role": "assistant",
+    "content": "I haven't checked this project's Taproot source, so I can't name the exact component from the library. The usual pattern for a \"View all\" footer action is a link-styled button: a Taproot button or link component with a link/text variant, wrapped in or pointed at the projects route. If Taproot has a dedicated `Link` component, that's the simpler choice for navigation. Check the component index in your Taproot docs, or search the project's imports for `taproot` to see which one the other cards already use, and match that.\n\n{\"components\": [\"component.link\"]}"
+  }
+]

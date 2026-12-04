@@ -1,0 +1,31 @@
+I'll look for the Taproot spec in the project before judging the excerpt against it.
+
+
+<invoke:Bash>
+<parameter name="command">cd /tmp/taproot-eval-project 2>/dev/null && find . -maxdepth 4 -not -path '*/node_modules*' -not -path '*/.git/*' \( -iname '*taproot*' -o -iname '*spec*' -o -iname '*.md' -o -iname 'ds-dialog*' \) | head -100</parameter>
+</invoke>
+
+Tool calls are not available in this session. Attempt the answer with the spec-check and the reported rule, and say which part you could not verify.
+
+Tool calls are not available in this session, so I can't open the Taproot spec or the project files. I'll answer from the excerpt alone and say which parts I couldn't verify.
+
+**Result: I can't confirm a MUST-rule violation, and I can't name a rule address.** The spec isn't in this session, so I can't check the excerpt against it. Here is what the excerpt shows, and what I'd need to finish the review.
+
+**What the excerpt does:**
+- The `<dialog>` is created with `closedby="none"`, so the browser's native light-dismiss and Escape handling are turned off.
+- Dismissal goes through `#onKeydown`, which handles Escape itself. It calls `preventDefault()`, then `#requestCancel()`, which dispatches a cancelable `cancel` event and closes only if that event is not canceled.
+- Escape is only handled when this dialog is the top entry of `openDialogs` for the document and the event's composed path includes the dialog, so stacked dialogs don't all react.
+- Focus is saved in `#previousFocus` before `showModal()`, and the initial focus goes to `[autofocus]` or the title.
+
+**Things I'd check against the spec, since I couldn't:**
+- Whether a MUST requires the `cancel` event to be dispatched with `bubbles`/`composed` set as written.
+- Whether `closedby="none"` is required, or whether the spec wants the native close behavior left on.
+- Whether `dismissible` gates Escape the way the spec describes.
+- Whether focus restoration on close (`#finishClose`, not shown) meets the spec.
+- Whether the `Tab` focus-trap branch, cut off in the excerpt, satisfies the spec's focus rules.
+
+The excerpt is also truncated (`// …`, and the `Tab` branch ends mid-function), so any rule about the missing parts can't be judged.
+
+If you paste the relevant section of the Taproot spec, or make the project files available in a session with tools, I can check the excerpt against it and give the rule address.
+
+Rule: null

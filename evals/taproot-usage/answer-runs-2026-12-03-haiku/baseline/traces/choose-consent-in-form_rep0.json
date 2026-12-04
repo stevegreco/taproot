@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Our signup form has a 'send me product news' option that gets saved with everything else when they press Create account. Which Taproot component fits that option?"
+  },
+  {
+    "role": "assistant",
+    "content": "A checkbox fits this best. An opt-in like \"send me product news\" is a binary choice that's saved with the rest of the signup data, so it should be a checkbox rather than a switch or radio group. I haven't checked the Taproot component docs or your project's imports, so confirm the exact name and props there before you use it.\n\n{\"components\": [\"component.checkbox\"]}"
+  }
+]

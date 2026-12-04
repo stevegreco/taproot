@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "When saving a form fails I want to show 'We couldn't save your changes' above the form with a Try again action. It shouldn't stop them from using the page. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "Use an inline **Alert** (error variant) placed above the form, with a **Try again** button inside it. An inline alert doesn't block the page, so the user can keep editing and navigating. I haven't checked this against your project's Taproot version, so confirm the exact name and the error variant in its docs or exports before you rely on it.\n\n{\"components\": [\"component.alert\"]}"
+  }
+]

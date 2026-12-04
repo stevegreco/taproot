@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: slot. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Which slot do I put the Cancel and Delete buttons in on the Taproot dialog web component?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm the slot names for Taproot's dialog component from here. I haven't read the project's Taproot source or docs, and I don't want to guess a slot name that may not exist.\n\nTo find the answer, check one of these:\n\n- The component's docs or README in your `node_modules` (for example, `node_modules/@taproot/.../README.md`), or the Taproot docs site.\n- The dialog's source file, usually a `*.ts` or `*.js` file that defines the custom element. Look for `<slot>` elements in its shadow template and the `name` attributes on them.\n- A working example in the project that already uses the dialog, if one exists.\n\nIf you paste the dialog's markup or the component source here, I can tell you which slot to use for each button.\n\n```json\n{\"slot\": null}\n```"
+  }
+]

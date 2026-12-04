@@ -1,0 +1,3 @@
+Use the **Tabs** component, in its in-page (state-driven) mode rather than a router-linked one. Each tab swaps the panel content without changing the URL. I haven't checked this project's Taproot version, so confirm the exact component name and props against its docs.
+
+{"components": ["component.tabs"]}

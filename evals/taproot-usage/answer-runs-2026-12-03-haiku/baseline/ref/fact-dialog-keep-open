@@ -1,0 +1,15 @@
+Listen for the native `cancel` event and call `preventDefault()` on it. Browsers fire `cancel` on a `<dialog>` when Escape is pressed, and calling `preventDefault()` stops the dialog from closing.
+
+```js
+const dialog = document.querySelector('tp-dialog'); // or your Taproot dialog element
+
+dialog.addEventListener('cancel', (event) => {
+  if (hasUnsavedChanges()) {
+    event.preventDefault(); // keeps the dialog open
+  }
+});
+```
+
+If Taproot wraps the native `<dialog>` and doesn't re-dispatch `cancel`, listen on the inner `<dialog>` in its shadow root, or check whether Taproot emits its own close-request event. I haven't confirmed Taproot's exact API from its source or docs, so check its dialog documentation or grep the component source for `cancel` or `close` to confirm.
+
+{"event": "cancel"}

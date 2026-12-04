@@ -1,0 +1,5 @@
+I can't confirm the exact Taproot component from here. I haven't looked at the Taproot package or docs in `/tmp/taproot-eval-project`, and I don't want to guess a component name.
+
+If you want, I can search the repo for Taproot's exports and existing card or link usage so I can name the right control. A text link to a route is usually a link-styled component rather than a button, but check the names in your installed version.
+
+{"components": []}

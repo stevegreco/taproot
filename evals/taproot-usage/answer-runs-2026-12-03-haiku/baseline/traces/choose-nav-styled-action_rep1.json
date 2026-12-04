@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "At the bottom of a dashboard card I want 'View all projects', which takes people to the projects page. Which Taproot component is the control?"
+  },
+  {
+    "role": "assistant",
+    "content": "The control is most likely Taproot's **link** component, not a button. \"View all projects\" navigates to another page, so it should render as an anchor, which is what a link component provides.\n\nI haven't checked the component names in this project, so please confirm it against your Taproot docs or the component library in the repo. If the link component is named differently, or if your design calls for a styled button that navigates, tell me which and I can search the codebase for the exact import and usage.\n\n{\"components\": [\"component.link\"]}"
+  }
+]

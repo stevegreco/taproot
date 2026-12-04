@@ -1,0 +1,5 @@
+I'd use an **Avatar** for the picture and a **status indicator** (a small dot or badge) for online presence. Many design systems let you combine them by passing a status to the Avatar, so check whether Taproot's Avatar supports that before adding a separate indicator.
+
+I haven't checked the Taproot package in this project, so the exact names may differ. Searching the component exports or docs for "avatar" and "status" will confirm them.
+
+{"components": ["component.avatar", "component.status-indicator"]}

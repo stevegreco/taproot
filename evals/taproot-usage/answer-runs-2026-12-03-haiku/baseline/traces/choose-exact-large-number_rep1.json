@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "People need to order an exact quantity, anywhere from 1 to 10,000. A designer suggested a slider. What does Taproot say to use?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm what Taproot specifies for this. Its documentation isn't in this conversation, and I haven't searched the project at `/tmp/taproot-eval-project` for it yet. If you point me to the Taproot docs or component source, or let me search the repo, I'll check the exact guidance.\n\nFrom a usability standpoint, a slider is a weak choice for picking an exact quantity from 1 to 10,000. Each pixel on a typical slider maps to many possible values, so users can't land on a specific number without fine adjustment. A numeric input (optionally with +/− stepper buttons) with min=1, max=10000, and integer-only validation is the usual pattern for exact quantities. A slider can work as a secondary control for rough selection, but it shouldn't be the only input.\n\nI haven't verified this against Taproot's guidance, so treat it as my recommendation, not the system's rule.\n\n{\"components\": []}"
+  }
+]

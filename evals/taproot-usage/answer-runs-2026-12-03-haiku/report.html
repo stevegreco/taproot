@@ -1,0 +1,2790 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Taproot eval · answer-runs-2026-12-03-haiku</title>
+    <style>
+      .viz-root {
+        color-scheme: light;
+        --surface-0: #f6f6f4;
+        --surface-1: #ffffff;
+        --line: #e2e2df;
+        --text-primary: #191919;
+        --text-secondary: #666666;
+        --series-1: #257de0;
+        --series-2: #f47230;
+        --series-3: #00b894;
+        --good: #00791e;
+        --bad: #c62828;
+        --mixed: #9a6700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:where(:not([data-theme="light"])) .viz-root {
+          color-scheme: dark;
+          --surface-0: #111111;
+          --surface-1: #191919;
+          --line: #333333;
+          --text-primary: #efefef;
+          --text-secondary: #9c9c9c;
+          --series-1: #338ced;
+          --series-2: #e76624;
+          --series-3: #00a888;
+          --good: #3fbf5a;
+          --bad: #f07070;
+          --mixed: #e0a93a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      figure {
+        margin: 0;
+      }
+      .viz-root {
+        background: var(--surface-0);
+        color: var(--text-primary);
+        font:
+          14px/1.45 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        min-height: 100vh;
+        padding: 28px clamp(16px, 4vw, 48px) 64px;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 36px 0 12px;
+      }
+      h3 {
+        font-size: 14px;
+        margin: 0;
+      }
+      p {
+        margin: 4px 0 0;
+      }
+      .sub,
+      figcaption p,
+      .muted,
+      .tick,
+      .cell-meta,
+      .tile-sub {
+        color: var(--text-secondary);
+      }
+      .card {
+        background: var(--surface-1);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .tile-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+      }
+      .hero {
+        font-size: 36px;
+        font-weight: 650;
+        margin-top: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 12px;
+        margin: 12px 0 0;
+      }
+      dt {
+        color: var(--text-secondary);
+      }
+      dd {
+        margin: 0;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .key {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 6px;
+        vertical-align: -1px;
+      }
+      .legend {
+        display: flex;
+        gap: 16px;
+        margin: 20px 0 0;
+        color: var(--text-secondary);
+      }
+      .charts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+        gap: 12px;
+      }
+      .chart.wide {
+        grid-column: 1 / -1;
+      }
+      .chart svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin-top: 12px;
+        overflow: visible;
+      }
+      .axis-label {
+        fill: var(--text-primary);
+        font-size: 13px;
+      }
+      .value {
+        fill: var(--text-primary);
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .tick {
+        fill: var(--text-secondary);
+        font-size: 11px;
+      }
+      .baseline {
+        stroke: var(--line);
+        stroke-width: 1;
+      }
+      .whisker {
+        stroke: var(--text-primary);
+        stroke-width: 1.5;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .max-dot {
+        fill: var(--surface-1);
+        stroke: var(--text-primary);
+        stroke-width: 1.5;
+      }
+      .range-note {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+      }
+      .pairs td.strong {
+        font-weight: 600;
+      }
+      .hit:hover path {
+        opacity: 0.8;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        background: var(--surface-1);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      thead th {
+        font-weight: 600;
+        background: var(--surface-0);
+      }
+      td {
+        font-variant-numeric: tabular-nums;
+      }
+      .summary tbody th {
+        font-weight: 400;
+        color: var(--text-secondary);
+        white-space: nowrap;
+      }
+      .cases th code {
+        font-size: 12.5px;
+      }
+      .cases details {
+        font-weight: 400;
+        color: var(--text-secondary);
+        max-width: 46ch;
+        margin-top: 4px;
+      }
+      .cases summary {
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .tags {
+        margin-top: 4px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .tag {
+        font-size: 11px;
+        font-weight: 400;
+        padding: 0 6px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        color: var(--text-secondary);
+      }
+      .chip {
+        font-weight: 600;
+        display: block;
+      }
+      .chip[title] {
+        cursor: help;
+        text-decoration: underline dotted;
+      }
+      .chip.pass {
+        color: var(--good);
+      }
+      .chip.fail {
+        color: var(--bad);
+      }
+      .chip.mixed {
+        color: var(--mixed);
+      }
+      .cell-meta {
+        font-size: 12px;
+        display: block;
+      }
+      .callout {
+        margin-top: 12px;
+        color: var(--text-secondary);
+      }
+      .callout strong {
+        color: var(--text-primary);
+      }
+      #tip {
+        position: fixed;
+        pointer-events: none;
+        background: var(--text-primary);
+        color: var(--surface-1);
+        padding: 6px 9px;
+        border-radius: 6px;
+        font-size: 12px;
+        white-space: pre;
+        display: none;
+        z-index: 10;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="viz-root">
+      <h1>Taproot eval · answer-runs-2026-12-03-haiku</h1>
+      <p class="sub">
+        Model claude-haiku-5-5 · 42 cases × 3 reps · suite taproot-usage · generated 2026-12-03
+        22:47 UTC
+      </p>
+      <p class="callout">
+        Most accurate: <strong>CLI</strong> (81%). Cheapest per correct answer:
+        <strong>MCP</strong> ($0.0022).
+      </p>
+
+      <div class="tiles">
+        <div class="card tile">
+          <div class="tile-head">
+            <span class="key" style="background: var(--series-1)"></span>No spec tools
+          </div>
+          <div class="hero">41%</div>
+          <div class="tile-sub">52/126 correct · 95% interval 27%–56%</div>
+          <dl>
+            <dt>Median cost</dt>
+            <dd>$0.0004</dd>
+            <dt>Median tokens</dt>
+            <dd>3.7k</dd>
+            <dt>Per correct</dt>
+            <dd>$0.0140</dd>
+          </dl>
+        </div>
+        <div class="card tile">
+          <div class="tile-head">
+            <span class="key" style="background: var(--series-2)"></span>CLI
+          </div>
+          <div class="hero">81%</div>
+          <div class="tile-sub">102/126 correct · 95% interval 71%–90%</div>
+          <dl>
+            <dt>Median cost</dt>
+            <dd>$0.0020</dd>
+            <dt>Median tokens</dt>
+            <dd>29k</dd>
+            <dt>Per correct</dt>
+            <dd>$0.0028</dd>
+          </dl>
+        </div>
+        <div class="card tile">
+          <div class="tile-head">
+            <span class="key" style="background: var(--series-3)"></span>MCP
+          </div>
+          <div class="hero">78%</div>
+          <div class="tile-sub">98/126 correct · 95% interval 67%–88%</div>
+          <dl>
+            <dt>Median cost</dt>
+            <dd>$0.0015</dd>
+            <dt>Median tokens</dt>
+            <dd>24k</dd>
+            <dt>Per correct</dt>
+            <dd>$0.0022</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><span class="key" style="background: var(--series-1)"></span>No spec tools</span
+        ><span><span class="key" style="background: var(--series-2)"></span>CLI</span
+        ><span><span class="key" style="background: var(--series-3)"></span>MCP</span>
+      </div>
+
+      <h2>Correctness and cost</h2>
+      <div class="charts">
+        <figure class="card chart">
+          <figcaption>
+            <h3>Correct</h3>
+            <p>Share of graded runs whose answer was right.</p>
+            <p class="range-note">
+              <svg width="26" height="10" aria-hidden="true">
+                <path d="M2,5 H24 M2,1 V9 M24,1 V9" class="whisker" />
+              </svg>
+              95% interval, by resampling questions.
+            </p>
+          </figcaption>
+          <svg width="532" viewBox="0 0 532 96" role="img" aria-label="Correct">
+            <line x1="112" x2="112" y1="0" y2="96" class="baseline" />
+            <g
+              class="hit"
+              data-tip="No spec tools: 52/126 correct
+95% interval 27% to 56%"
+            >
+              <rect x="0" y="0" width="532" height="32" fill="transparent" />
+              <text x="102" y="20" text-anchor="end" class="axis-label">No spec tools</text>
+              <path
+                d="M112,6 H211.17460317460316 Q215.17460317460316,6 215.17460317460316,10 V22 Q215.17460317460316,26 211.17460317460316,26 H112 Z"
+                fill="var(--series-1)"
+              />
+              <path
+                d="M179.46031746031747,16 H250.88888888888889 M179.46031746031747,11 V21 M250.88888888888889,11 V21"
+                class="whisker"
+              />
+              <text x="374" y="20" class="value">41%</text>
+            </g>
+            <g
+              class="hit"
+              data-tip="CLI: 102/126 correct
+95% interval 71% to 90%"
+            >
+              <rect x="0" y="32" width="532" height="32" fill="transparent" />
+              <text x="102" y="52" text-anchor="end" class="axis-label">CLI</text>
+              <path
+                d="M112,38 H310.3809523809524 Q314.3809523809524,38 314.3809523809524,42 V54 Q314.3809523809524,58 310.3809523809524,58 H112 Z"
+                fill="var(--series-2)"
+              />
+              <path
+                d="M288.58730158730157,48 H338.1904761904762 M288.58730158730157,43 V53 M338.1904761904762,43 V53"
+                class="whisker"
+              />
+              <text x="374" y="52" class="value">81%</text>
+            </g>
+            <g
+              class="hit"
+              data-tip="MCP: 98/126 correct
+95% interval 67% to 88%"
+            >
+              <rect x="0" y="64" width="532" height="32" fill="transparent" />
+              <text x="102" y="84" text-anchor="end" class="axis-label">MCP</text>
+              <path
+                d="M112,70 H302.44444444444446 Q306.44444444444446,70 306.44444444444446,74 V86 Q306.44444444444446,90 302.44444444444446,90 H112 Z"
+                fill="var(--series-3)"
+              />
+              <path
+                d="M278.66666666666663,80 H332.2380952380953 M278.66666666666663,75 V85 M332.2380952380953,75 V85"
+                class="whisker"
+              />
+              <text x="374" y="84" class="value">78%</text>
+            </g>
+          </svg>
+        </figure>
+        <figure class="card chart">
+          <figcaption>
+            <h3>Cost per run (median)</h3>
+            <p>
+              Billed cost reported by claude -p, in US dollars. The median is the typical run; one
+              runaway run can pull the mean far from it.
+            </p>
+            <p class="range-note">
+              <svg width="26" height="10" aria-hidden="true">
+                <path d="M2,5 H24 M2,1 V9 M24,1 V9" class="whisker" />
+              </svg>
+              p10 to p90 of runs; a dot or arrow marks the most expensive run.
+            </p>
+          </figcaption>
+          <svg width="532" viewBox="0 0 532 96" role="img" aria-label="Cost per run (median)">
+            <line x1="112" x2="112" y1="0" y2="96" class="baseline" />
+            <g
+              class="hit"
+              data-tip="No spec tools: $0.0004 median, $0.0058 mean
+p10 $0.0002, p90 $0.0009, max $0.180
+$0.726 total"
+            >
+              <rect x="0" y="0" width="532" height="32" fill="transparent" />
+              <text x="102" y="20" text-anchor="end" class="axis-label">No spec tools</text>
+              <path
+                d="M112,6 H131.94826034240225 Q135.94826034240225,6 135.94826034240225,10 V22 Q135.94826034240225,26 131.94826034240225,26 H112 Z"
+                fill="var(--series-1)"
+              />
+              <path
+                d="M127.56484983056137,16 H172.4797288664794 M127.56484983056137,11 V21 M172.4797288664794,11 V21"
+                class="whisker"
+              />
+              <path d="M356,11 L362,16 L356,21" class="whisker" />
+              <text x="374" y="20" class="value">
+                $0.0004
+                <tspan class="tick">· max $0.180</tspan>
+              </text>
+            </g>
+            <g
+              class="hit"
+              data-tip="CLI: $0.0020 median, $0.0023 mean
+p10 $0.0013, p90 $0.0033, max $0.0075
+$0.285 total"
+            >
+              <rect x="0" y="32" width="532" height="32" fill="transparent" />
+              <text x="102" y="52" text-anchor="end" class="axis-label">CLI</text>
+              <path
+                d="M112,38 H238.93723893707562 Q242.93723893707562,38 242.93723893707562,42 V54 Q242.93723893707562,58 238.93723893707562,58 H112 Z"
+                fill="var(--series-2)"
+              />
+              <path
+                d="M199.56586399169117,48 H329.3913043478261 M199.56586399169117,43 V53 M329.3913043478261,43 V53"
+                class="whisker"
+              />
+              <path d="M356,43 L362,48 L356,53" class="whisker" />
+              <text x="374" y="52" class="value">
+                $0.0020
+                <tspan class="tick">· max $0.0075</tspan>
+              </text>
+            </g>
+            <g
+              class="hit"
+              data-tip="MCP: $0.0015 median, $0.0017 mean
+p10 $0.0004, p90 $0.0031, max $0.0078
+$0.220 total"
+            >
+              <rect x="0" y="64" width="532" height="32" fill="transparent" />
+              <text x="102" y="84" text-anchor="end" class="axis-label">MCP</text>
+              <path
+                d="M112,70 H206.62439533152934 Q210.62439533152934,70 210.62439533152934,74 V86 Q210.62439533152934,90 206.62439533152934,90 H112 Z"
+                fill="var(--series-3)"
+              />
+              <path
+                d="M141.5845440575456,80 H316.0236274704488 M141.5845440575456,75 V85 M316.0236274704488,75 V85"
+                class="whisker"
+              />
+              <path d="M356,75 L362,80 L356,85" class="whisker" />
+              <text x="374" y="84" class="value">
+                $0.0015
+                <tspan class="tick">· max $0.0078</tspan>
+              </text>
+            </g>
+          </svg>
+        </figure>
+        <figure class="card chart">
+          <figcaption>
+            <h3>Tokens per run (median)</h3>
+            <p>
+              Input, cache write, cache read, and output together. Every run reads the agent&#39;s
+              own system prompt from cache.
+            </p>
+            <p class="range-note">
+              <svg width="26" height="10" aria-hidden="true">
+                <path d="M2,5 H24 M2,1 V9 M24,1 V9" class="whisker" />
+              </svg>
+              p10 to p90 of runs; a dot or arrow marks the run with the most tokens.
+            </p>
+          </figcaption>
+          <svg width="532" viewBox="0 0 532 96" role="img" aria-label="Tokens per run (median)">
+            <line x1="112" x2="112" y1="0" y2="96" class="baseline" />
+            <g
+              class="hit"
+              data-tip="Median 3.7k, mean 15k
+p10 3.5k, p90 5.7k, max 250k
+Input (median): 2
+Cache write (median): 0
+Cache read (median): 3.1k
+Output (median): 566"
+            >
+              <rect x="0" y="0" width="532" height="32" fill="transparent" />
+              <text x="102" y="20" text-anchor="end" class="axis-label">No spec tools</text>
+              <path
+                d="M112,6 H125.40195472448806 Q129.40195472448806,6 129.40195472448806,10 V22 Q129.40195472448806,26 125.40195472448806,26 H112 Z"
+                fill="var(--series-1)"
+              />
+              <path
+                d="M128.47480139900304,16 H138.92548349857267 M128.47480139900304,11 V21 M138.92548349857267,11 V21"
+                class="whisker"
+              />
+              <path d="M356,11 L362,16 L356,21" class="whisker" />
+              <text x="374" y="20" class="value">
+                3.7k
+                <tspan class="tick">· max 250k</tspan>
+              </text>
+            </g>
+            <g
+              class="hit"
+              data-tip="Median 29k, mean 31k
+p10 21k, p90 46k, max 80k
+Input (median): 8
+Cache write (median): 6.2k
+Cache read (median): 23k
+Output (median): 977"
+            >
+              <rect x="0" y="32" width="532" height="32" fill="transparent" />
+              <text x="102" y="52" text-anchor="end" class="axis-label">CLI</text>
+              <path
+                d="M112,38 H246.98979275508128 Q250.98979275508128,38 250.98979275508128,42 V54 Q250.98979275508128,58 246.98979275508128,58 H112 Z"
+                fill="var(--series-2)"
+              />
+              <path
+                d="M213.69445590839155,48 H329.3913043478261 M213.69445590839155,43 V53 M329.3913043478261,43 V53"
+                class="whisker"
+              />
+              <path d="M356,43 L362,48 L356,53" class="whisker" />
+              <text x="374" y="52" class="value">
+                29k
+                <tspan class="tick">· max 80k</tspan>
+              </text>
+            </g>
+            <g
+              class="hit"
+              data-tip="Median 24k, mean 26k
+p10 17k, p90 40k, max 71k
+Input (median): 6
+Cache write (median): 4.6k
+Cache read (median): 20k
+Output (median): 702"
+            >
+              <rect x="0" y="64" width="532" height="32" fill="transparent" />
+              <text x="102" y="84" text-anchor="end" class="axis-label">MCP</text>
+              <path
+                d="M112,70 H223.27130883619913 Q227.27130883619913,70 227.27130883619913,74 V86 Q227.27130883619913,90 223.27130883619913,90 H112 Z"
+                fill="var(--series-3)"
+              />
+              <path
+                d="M190.72482659855498,80 H303.3406732179162 M190.72482659855498,75 V85 M303.3406732179162,75 V85"
+                class="whisker"
+              />
+              <path d="M356,75 L362,80 L356,85" class="whisker" />
+              <text x="374" y="84" class="value">
+                24k
+                <tspan class="tick">· max 71k</tspan>
+              </text>
+            </g>
+          </svg>
+        </figure>
+        <figure class="card chart">
+          <figcaption>
+            <h3>Cost per correct answer</h3>
+            <p>Total cost of graded runs divided by correct answers.</p>
+          </figcaption>
+          <svg width="532" viewBox="0 0 532 96" role="img" aria-label="Cost per correct answer">
+            <line x1="112" x2="112" y1="0" y2="96" class="baseline" />
+            <g class="hit" data-tip="No spec tools: $0.0140 per correct answer">
+              <rect x="0" y="0" width="532" height="32" fill="transparent" />
+              <text x="102" y="20" text-anchor="end" class="axis-label">No spec tools</text>
+              <path
+                d="M112,6 H325.3913043478261 Q329.3913043478261,6 329.3913043478261,10 V22 Q329.3913043478261,26 325.3913043478261,26 H112 Z"
+                fill="var(--series-1)"
+              />
+
+              <text x="337.3913043478261" y="20" class="value">$0.0140</text>
+            </g>
+            <g class="hit" data-tip="CLI: $0.0028 per correct answer">
+              <rect x="0" y="32" width="532" height="32" fill="transparent" />
+              <text x="102" y="52" text-anchor="end" class="axis-label">CLI</text>
+              <path
+                d="M112,38 H151.4436553206717 Q155.4436553206717,38 155.4436553206717,42 V54 Q155.4436553206717,58 151.4436553206717,58 H112 Z"
+                fill="var(--series-2)"
+              />
+
+              <text x="163.4436553206717" y="52" class="value">$0.0028</text>
+            </g>
+            <g class="hit" data-tip="MCP: $0.0022 per correct answer">
+              <rect x="0" y="64" width="532" height="32" fill="transparent" />
+              <text x="102" y="84" text-anchor="end" class="axis-label">MCP</text>
+              <path
+                d="M112,70 H142.96971879489067 Q146.96971879489067,70 146.96971879489067,74 V86 Q146.96971879489067,90 142.96971879489067,90 H112 Z"
+                fill="var(--series-3)"
+              />
+
+              <text x="154.96971879489067" y="84" class="value">$0.0022</text>
+            </g>
+          </svg>
+        </figure>
+        <figure class="card chart wide">
+          <figcaption>
+            <h3>Correct by question type</h3>
+            <p>
+              Share of runs answered correctly, per case tag. A case can carry several tags; the
+              count of cases is in brackets.
+            </p>
+          </figcaption>
+          <svg width="580" viewBox="0 0 580 840" role="img" aria-label="Correct by question type">
+            <line x1="150" x2="150" y1="0" y2="840" class="baseline" />
+            <text x="140" y="25" text-anchor="end" class="axis-label">
+              availability
+              <tspan class="tick">(4)</tspan>
+            </text>
+            <g class="hit" data-tip="availability · No spec tools: 0/12 correct">
+              <rect x="150" y="-1" width="430" height="14" fill="transparent" />
+              <path d="M150,0 H151 Q152,0 152,1 V11 Q152,12 151,12 H150 Z" fill="var(--series-1)" />
+              <text x="158" y="10" class="tick">0%</text>
+            </g>
+            <g class="hit" data-tip="availability · CLI: 8/12 correct">
+              <rect x="150" y="13" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,14 H399.3333333333333 Q403.3333333333333,14 403.3333333333333,18 V22 Q403.3333333333333,26 399.3333333333333,26 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="409.3333333333333" y="24" class="tick">67%</text>
+            </g>
+            <g class="hit" data-tip="availability · MCP: 9/12 correct">
+              <rect x="150" y="27" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,28 H431 Q435,28 435,32 V36 Q435,40 431,40 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="441" y="38" class="tick">75%</text>
+            </g>
+            <text x="140" y="81" text-anchor="end" class="axis-label">
+              bug
+              <tspan class="tick">(3)</tspan>
+            </text>
+            <g class="hit" data-tip="bug · No spec tools: 0/9 correct">
+              <rect x="150" y="55" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,56 H151 Q152,56 152,57 V67 Q152,68 151,68 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="158" y="66" class="tick">0%</text>
+            </g>
+            <g class="hit" data-tip="bug · CLI: 5/9 correct">
+              <rect x="150" y="69" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,70 H357.1111111111111 Q361.1111111111111,70 361.1111111111111,74 V78 Q361.1111111111111,82 357.1111111111111,82 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="367.1111111111111" y="80" class="tick">56%</text>
+            </g>
+            <g class="hit" data-tip="bug · MCP: 6/9 correct">
+              <rect x="150" y="83" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,84 H399.3333333333333 Q403.3333333333333,84 403.3333333333333,88 V92 Q403.3333333333333,96 399.3333333333333,96 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="409.3333333333333" y="94" class="tick">67%</text>
+            </g>
+            <text x="140" y="137" text-anchor="end" class="axis-label">
+              choose
+              <tspan class="tick">(16)</tspan>
+            </text>
+            <g class="hit" data-tip="choose · No spec tools: 28/48 correct">
+              <rect x="150" y="111" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,112 H367.6666666666667 Q371.6666666666667,112 371.6666666666667,116 V120 Q371.6666666666667,124 367.6666666666667,124 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="377.6666666666667" y="122" class="tick">58%</text>
+            </g>
+            <g class="hit" data-tip="choose · CLI: 43/48 correct">
+              <rect x="150" y="125" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,126 H486.4166666666667 Q490.4166666666667,126 490.4166666666667,130 V134 Q490.4166666666667,138 486.4166666666667,138 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="496.4166666666667" y="136" class="tick">90%</text>
+            </g>
+            <g class="hit" data-tip="choose · MCP: 35/48 correct">
+              <rect x="150" y="139" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,140 H423.0833333333333 Q427.0833333333333,140 427.0833333333333,144 V148 Q427.0833333333333,152 423.0833333333333,152 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="433.0833333333333" y="150" class="tick">73%</text>
+            </g>
+            <text x="140" y="193" text-anchor="end" class="axis-label">
+              compose
+              <tspan class="tick">(2)</tspan>
+            </text>
+            <g class="hit" data-tip="compose · No spec tools: 0/6 correct">
+              <rect x="150" y="167" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,168 H151 Q152,168 152,169 V179 Q152,180 151,180 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="158" y="178" class="tick">0%</text>
+            </g>
+            <g class="hit" data-tip="compose · CLI: 6/6 correct">
+              <rect x="150" y="181" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,182 H526 Q530,182 530,186 V190 Q530,194 526,194 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="536" y="192" class="tick">100%</text>
+            </g>
+            <g class="hit" data-tip="compose · MCP: 6/6 correct">
+              <rect x="150" y="195" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,196 H526 Q530,196 530,200 V204 Q530,208 526,208 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="536" y="206" class="tick">100%</text>
+            </g>
+            <text x="140" y="249" text-anchor="end" class="axis-label">
+              confusable
+              <tspan class="tick">(12)</tspan>
+            </text>
+            <g class="hit" data-tip="confusable · No spec tools: 23/36 correct">
+              <rect x="150" y="223" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,224 H388.77777777777777 Q392.77777777777777,224 392.77777777777777,228 V232 Q392.77777777777777,236 388.77777777777777,236 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="398.77777777777777" y="234" class="tick">64%</text>
+            </g>
+            <g class="hit" data-tip="confusable · CLI: 31/36 correct">
+              <rect x="150" y="237" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,238 H473.22222222222223 Q477.22222222222223,238 477.22222222222223,242 V246 Q477.22222222222223,250 473.22222222222223,250 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="483.22222222222223" y="248" class="tick">86%</text>
+            </g>
+            <g class="hit" data-tip="confusable · MCP: 26/36 correct">
+              <rect x="150" y="251" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,252 H420.44444444444446 Q424.44444444444446,252 424.44444444444446,256 V260 Q424.44444444444446,264 420.44444444444446,264 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="430.44444444444446" y="262" class="tick">72%</text>
+            </g>
+            <text x="140" y="305" text-anchor="end" class="axis-label">
+              control
+              <tspan class="tick">(3)</tspan>
+            </text>
+            <g class="hit" data-tip="control · No spec tools: 7/9 correct">
+              <rect x="150" y="279" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,280 H441.55555555555554 Q445.55555555555554,280 445.55555555555554,284 V288 Q445.55555555555554,292 441.55555555555554,292 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="451.55555555555554" y="290" class="tick">78%</text>
+            </g>
+            <g class="hit" data-tip="control · CLI: 5/9 correct">
+              <rect x="150" y="293" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,294 H357.1111111111111 Q361.1111111111111,294 361.1111111111111,298 V302 Q361.1111111111111,306 357.1111111111111,306 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="367.1111111111111" y="304" class="tick">56%</text>
+            </g>
+            <g class="hit" data-tip="control · MCP: 8/9 correct">
+              <rect x="150" y="307" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,308 H483.77777777777777 Q487.77777777777777,308 487.77777777777777,312 V316 Q487.77777777777777,320 483.77777777777777,320 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="493.77777777777777" y="318" class="tick">89%</text>
+            </g>
+            <text x="140" y="361" text-anchor="end" class="axis-label">
+              fact
+              <tspan class="tick">(15)</tspan>
+            </text>
+            <g class="hit" data-tip="fact · No spec tools: 8/45 correct">
+              <rect x="150" y="335" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,336 H213.55555555555554 Q217.55555555555554,336 217.55555555555554,340 V344 Q217.55555555555554,348 213.55555555555554,348 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="223.55555555555554" y="346" class="tick">18%</text>
+            </g>
+            <g class="hit" data-tip="fact · CLI: 40/45 correct">
+              <rect x="150" y="349" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,350 H483.77777777777777 Q487.77777777777777,350 487.77777777777777,354 V358 Q487.77777777777777,362 483.77777777777777,362 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="493.77777777777777" y="360" class="tick">89%</text>
+            </g>
+            <g class="hit" data-tip="fact · MCP: 42/45 correct">
+              <rect x="150" y="363" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,364 H500.6666666666667 Q504.6666666666667,364 504.6666666666667,368 V372 Q504.6666666666667,376 500.6666666666667,376 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="510.6666666666667" y="374" class="tick">93%</text>
+            </g>
+            <text x="140" y="417" text-anchor="end" class="axis-label">
+              name-differs
+              <tspan class="tick">(4)</tspan>
+            </text>
+            <g class="hit" data-tip="name-differs · No spec tools: 5/12 correct">
+              <rect x="150" y="391" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,392 H304.33333333333337 Q308.33333333333337,392 308.33333333333337,396 V400 Q308.33333333333337,404 304.33333333333337,404 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="314.33333333333337" y="402" class="tick">42%</text>
+            </g>
+            <g class="hit" data-tip="name-differs · CLI: 12/12 correct">
+              <rect x="150" y="405" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,406 H526 Q530,406 530,410 V414 Q530,418 526,418 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="536" y="416" class="tick">100%</text>
+            </g>
+            <g class="hit" data-tip="name-differs · MCP: 12/12 correct">
+              <rect x="150" y="419" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,420 H526 Q530,420 530,424 V428 Q530,432 526,432 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="536" y="430" class="tick">100%</text>
+            </g>
+            <text x="140" y="473" text-anchor="end" class="axis-label">
+              no-match
+              <tspan class="tick">(3)</tspan>
+            </text>
+            <g class="hit" data-tip="no-match · No spec tools: 9/9 correct">
+              <rect x="150" y="447" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,448 H526 Q530,448 530,452 V456 Q530,460 526,460 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="536" y="458" class="tick">100%</text>
+            </g>
+            <g class="hit" data-tip="no-match · CLI: 3/9 correct">
+              <rect x="150" y="461" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,462 H272.66666666666663 Q276.66666666666663,462 276.66666666666663,466 V470 Q276.66666666666663,474 272.66666666666663,474 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="282.66666666666663" y="472" class="tick">33%</text>
+            </g>
+            <g class="hit" data-tip="no-match · MCP: 1/9 correct">
+              <rect x="150" y="475" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,476 H188.22222222222223 Q192.22222222222223,476 192.22222222222223,480 V484 Q192.22222222222223,488 188.22222222222223,488 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="198.22222222222223" y="486" class="tick">11%</text>
+            </g>
+            <text x="140" y="529" text-anchor="end" class="axis-label">
+              react
+              <tspan class="tick">(2)</tspan>
+            </text>
+            <g class="hit" data-tip="react · No spec tools: 0/6 correct">
+              <rect x="150" y="503" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,504 H151 Q152,504 152,505 V515 Q152,516 151,516 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="158" y="514" class="tick">0%</text>
+            </g>
+            <g class="hit" data-tip="react · CLI: 6/6 correct">
+              <rect x="150" y="517" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,518 H526 Q530,518 530,522 V526 Q530,530 526,530 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="536" y="528" class="tick">100%</text>
+            </g>
+            <g class="hit" data-tip="react · MCP: 6/6 correct">
+              <rect x="150" y="531" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,532 H526 Q530,532 530,536 V540 Q530,544 526,544 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="536" y="542" class="tick">100%</text>
+            </g>
+            <text x="140" y="585" text-anchor="end" class="axis-label">
+              review
+              <tspan class="tick">(6)</tspan>
+            </text>
+            <g class="hit" data-tip="review · No spec tools: 7/18 correct">
+              <rect x="150" y="559" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,560 H293.77777777777777 Q297.77777777777777,560 297.77777777777777,564 V568 Q297.77777777777777,572 293.77777777777777,572 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="303.77777777777777" y="570" class="tick">39%</text>
+            </g>
+            <g class="hit" data-tip="review · CLI: 10/18 correct">
+              <rect x="150" y="573" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,574 H357.1111111111111 Q361.1111111111111,574 361.1111111111111,578 V582 Q361.1111111111111,586 357.1111111111111,586 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="367.1111111111111" y="584" class="tick">56%</text>
+            </g>
+            <g class="hit" data-tip="review · MCP: 14/18 correct">
+              <rect x="150" y="587" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,588 H441.55555555555554 Q445.55555555555554,588 445.55555555555554,592 V596 Q445.55555555555554,600 441.55555555555554,600 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="451.55555555555554" y="598" class="tick">78%</text>
+            </g>
+            <text x="140" y="641" text-anchor="end" class="axis-label">
+              rule
+              <tspan class="tick">(2)</tspan>
+            </text>
+            <g class="hit" data-tip="rule · No spec tools: 0/6 correct">
+              <rect x="150" y="615" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,616 H151 Q152,616 152,617 V627 Q152,628 151,628 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="158" y="626" class="tick">0%</text>
+            </g>
+            <g class="hit" data-tip="rule · CLI: 5/6 correct">
+              <rect x="150" y="629" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,630 H462.6666666666667 Q466.6666666666667,630 466.6666666666667,634 V638 Q466.6666666666667,642 462.6666666666667,642 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="472.6666666666667" y="640" class="tick">83%</text>
+            </g>
+            <g class="hit" data-tip="rule · MCP: 6/6 correct">
+              <rect x="150" y="643" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,644 H526 Q530,644 530,648 V652 Q530,656 526,656 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="536" y="654" class="tick">100%</text>
+            </g>
+            <text x="140" y="697" text-anchor="end" class="axis-label">
+              token
+              <tspan class="tick">(2)</tspan>
+            </text>
+            <g class="hit" data-tip="token · No spec tools: 0/6 correct">
+              <rect x="150" y="671" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,672 H151 Q152,672 152,673 V683 Q152,684 151,684 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="158" y="682" class="tick">0%</text>
+            </g>
+            <g class="hit" data-tip="token · CLI: 6/6 correct">
+              <rect x="150" y="685" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,686 H526 Q530,686 530,690 V694 Q530,698 526,698 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="536" y="696" class="tick">100%</text>
+            </g>
+            <g class="hit" data-tip="token · MCP: 6/6 correct">
+              <rect x="150" y="699" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,700 H526 Q530,700 530,704 V708 Q530,712 526,712 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="536" y="710" class="tick">100%</text>
+            </g>
+            <text x="140" y="753" text-anchor="end" class="axis-label">
+              trap
+              <tspan class="tick">(4)</tspan>
+            </text>
+            <g class="hit" data-tip="trap · No spec tools: 5/12 correct">
+              <rect x="150" y="727" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,728 H304.33333333333337 Q308.33333333333337,728 308.33333333333337,732 V736 Q308.33333333333337,740 304.33333333333337,740 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="314.33333333333337" y="738" class="tick">42%</text>
+            </g>
+            <g class="hit" data-tip="trap · CLI: 12/12 correct">
+              <rect x="150" y="741" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,742 H526 Q530,742 530,746 V750 Q530,754 526,754 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="536" y="752" class="tick">100%</text>
+            </g>
+            <g class="hit" data-tip="trap · MCP: 9/12 correct">
+              <rect x="150" y="755" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,756 H431 Q435,756 435,760 V764 Q435,768 431,768 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="441" y="766" class="tick">75%</text>
+            </g>
+            <text x="140" y="809" text-anchor="end" class="axis-label">
+              web
+              <tspan class="tick">(9)</tspan>
+            </text>
+            <g class="hit" data-tip="web · No spec tools: 8/27 correct">
+              <rect x="150" y="783" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,784 H258.5925925925926 Q262.5925925925926,784 262.5925925925926,788 V792 Q262.5925925925926,796 258.5925925925926,796 H150 Z"
+                fill="var(--series-1)"
+              />
+              <text x="268.5925925925926" y="794" class="tick">30%</text>
+            </g>
+            <g class="hit" data-tip="web · CLI: 23/27 correct">
+              <rect x="150" y="797" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,798 H469.7037037037037 Q473.7037037037037,798 473.7037037037037,802 V806 Q473.7037037037037,810 469.7037037037037,810 H150 Z"
+                fill="var(--series-2)"
+              />
+              <text x="479.7037037037037" y="808" class="tick">85%</text>
+            </g>
+            <g class="hit" data-tip="web · MCP: 24/27 correct">
+              <rect x="150" y="811" width="430" height="14" fill="transparent" />
+              <path
+                d="M150,812 H483.77777777777777 Q487.77777777777777,812 487.77777777777777,816 V820 Q487.77777777777777,824 483.77777777777777,824 H150 Z"
+                fill="var(--series-3)"
+              />
+              <text x="493.77777777777777" y="822" class="tick">89%</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+
+      <h2>Head to head</h2>
+      <p class="sub" style="margin-bottom: 12px">
+        Each pair of setups on the same questions. A setup is ahead only when the whole 95% interval
+        of the difference is on its side of zero. Better on and worse on count questions; with
+        several trials, by each question's share of correct runs.
+      </p>
+      <table class="pairs">
+        <thead>
+          <tr>
+            <th>Comparison</th>
+            <th>Accuracy difference</th>
+            <th>95% interval</th>
+            <th>Better on</th>
+            <th>Worse on</th>
+            <th>Same</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <span class="key" style="background: var(--series-2)"></span>CLI vs
+              <span class="key" style="background: var(--series-1)"></span>No spec tools
+            </th>
+            <td>+40 pts</td>
+            <td>+22 to +57</td>
+            <td>24</td>
+            <td>5</td>
+            <td>13</td>
+            <td class="strong">CLI ahead</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <span class="key" style="background: var(--series-3)"></span>MCP vs
+              <span class="key" style="background: var(--series-1)"></span>No spec tools
+            </th>
+            <td>+37 pts</td>
+            <td>+18 to +56</td>
+            <td>25</td>
+            <td>7</td>
+            <td>10</td>
+            <td class="strong">MCP ahead</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <span class="key" style="background: var(--series-3)"></span>MCP vs
+              <span class="key" style="background: var(--series-2)"></span>CLI
+            </th>
+            <td>-3 pts</td>
+            <td>-11 to +4</td>
+            <td>7</td>
+            <td>8</td>
+            <td>27</td>
+            <td class="muted">no clear difference</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Summary table</h2>
+      <table class="summary">
+        <thead>
+          <tr>
+            <th></th>
+            <th><span class="key" style="background: var(--series-1)"></span>No spec tools</th>
+            <th><span class="key" style="background: var(--series-2)"></span>CLI</th>
+            <th><span class="key" style="background: var(--series-3)"></span>MCP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Correct</th>
+            <td>52/126 (41%)</td>
+            <td>102/126 (81%)</td>
+            <td>98/126 (78%)</td>
+          </tr>
+          <tr>
+            <th scope="row">· 95% interval</th>
+            <td>27% to 56%</td>
+            <td>71% to 90%</td>
+            <td>67% to 88%</td>
+          </tr>
+          <tr>
+            <th scope="row">answered</th>
+            <td>111/126</td>
+            <td>125/126</td>
+            <td>126/126</td>
+          </tr>
+          <tr>
+            <th scope="row">Median tokens per run</th>
+            <td>3.7k</td>
+            <td>29k</td>
+            <td>24k</td>
+          </tr>
+          <tr>
+            <th scope="row">· Input (median)</th>
+            <td>2</td>
+            <td>8</td>
+            <td>6</td>
+          </tr>
+          <tr>
+            <th scope="row">· Cache write (median)</th>
+            <td>0</td>
+            <td>6.2k</td>
+            <td>4.6k</td>
+          </tr>
+          <tr>
+            <th scope="row">· Cache read (median)</th>
+            <td>3.1k</td>
+            <td>23k</td>
+            <td>20k</td>
+          </tr>
+          <tr>
+            <th scope="row">· Output (median)</th>
+            <td>566</td>
+            <td>977</td>
+            <td>702</td>
+          </tr>
+          <tr>
+            <th scope="row">Mean tokens per run</th>
+            <td>15k</td>
+            <td>31k</td>
+            <td>26k</td>
+          </tr>
+          <tr>
+            <th scope="row">Tokens p10 to p90</th>
+            <td>3.5k to 5.7k</td>
+            <td>21k to 46k</td>
+            <td>17k to 40k</td>
+          </tr>
+          <tr>
+            <th scope="row">Most tokens in one run</th>
+            <td>250k</td>
+            <td>80k</td>
+            <td>71k</td>
+          </tr>
+          <tr>
+            <th scope="row">Median cost per run</th>
+            <td>$0.0004</td>
+            <td>$0.0020</td>
+            <td>$0.0015</td>
+          </tr>
+          <tr>
+            <th scope="row">Mean cost per run</th>
+            <td>$0.0058</td>
+            <td>$0.0023</td>
+            <td>$0.0017</td>
+          </tr>
+          <tr>
+            <th scope="row">Cost p10 to p90</th>
+            <td>$0.0002 to $0.0009</td>
+            <td>$0.0013 to $0.0033</td>
+            <td>$0.0004 to $0.0031</td>
+          </tr>
+          <tr>
+            <th scope="row">Most expensive run</th>
+            <td>$0.180</td>
+            <td>$0.0075</td>
+            <td>$0.0078</td>
+          </tr>
+          <tr>
+            <th scope="row">Cost per correct answer</th>
+            <td>$0.0140</td>
+            <td>$0.0028</td>
+            <td>$0.0022</td>
+          </tr>
+          <tr>
+            <th scope="row">Total cost</th>
+            <td>$0.726</td>
+            <td>$0.285</td>
+            <td>$0.220</td>
+          </tr>
+          <tr>
+            <th scope="row">Median time (s)</th>
+            <td>4.3</td>
+            <td>10.5</td>
+            <td>6.6</td>
+          </tr>
+          <tr>
+            <th scope="row">Mean tool calls</th>
+            <td>0.0</td>
+            <td>3.0</td>
+            <td>3.2</td>
+          </tr>
+          <tr>
+            <th scope="row">Failed tool calls</th>
+            <td>0</td>
+            <td>22</td>
+            <td>7</td>
+          </tr>
+          <tr>
+            <th scope="row">Truncated / errored runs</th>
+            <td>0 / 0</td>
+            <td>0 / 0</td>
+            <td>0 / 0</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Cases</h2>
+      <p class="sub" style="margin-bottom: 12px">
+        Hover a failed result for the grader's explanation. Each cell shows mean cost, tokens, and
+        tool calls.
+      </p>
+      <table class="cases">
+        <thead>
+          <tr>
+            <th>Case</th>
+            <th><span class="key" style="background: var(--series-1)"></span>No spec tools</th>
+            <th><span class="key" style="background: var(--series-2)"></span>CLI</th>
+            <th><span class="key" style="background: var(--series-3)"></span>MCP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <code>choose-consent-in-form</code>
+              <div class="tags">
+                <span class="tag">choose</span><span class="tag">confusable</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Our signup form has a &#39;send me product news&#39; option that gets saved with
+                everything else when they press Create account. Which Taproot component fits that
+                option?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0004 · 3.5k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0025 · 32k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0015 · 21k tok · 2 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-views-same-subject</code>
+              <div class="tags">
+                <span class="tag">choose</span><span class="tag">confusable</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                A project page has Overview, Activity, and Members. Only one shows at a time and the
+                address shouldn&#39;t change. Which Taproot component?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0003 · 3.4k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0019 · 30k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0017 · 24k tok · 3 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-few-visible-options</code>
+              <div class="tags">
+                <span class="tag">choose</span><span class="tag">confusable</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Checkout offers three shipping speeds and I want people to compare them all at a
+                glance before picking one. Which Taproot component?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [radio-group], got []
+correct: components: expected [radio-group], got []
+correct: components: expected [radio-group], got [table]"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0005 · 3.7k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0020 · 30k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0019 · 26k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-long-list</code>
+              <div class="tags">
+                <span class="tag">choose</span><span class="tag">confusable</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                I need a country field on an address form, about 200 countries, and people can only
+                pick one. Which Taproot component?
+              </details>
+            </th>
+            <td>
+              <span class="chip mixed" title="correct: components: expected [select], got []"
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0005 · 3.7k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0027 · 37k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0017 · 24k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-open-several</code>
+              <div class="tags">
+                <span class="tag">choose</span><span class="tag">confusable</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Our FAQ page is really long. People should be able to open whichever questions they
+                care about, even several at once. Which Taproot component?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0003 · 3.6k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0023 · 31k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0017 · 24k tok · 3 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-instant-setting</code>
+              <div class="tags">
+                <span class="tag">choose</span><span class="tag">confusable</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                On our settings page people should be able to turn email notifications on. It should
+                take effect right away, with no save button. Which Taproot component should I use?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0003 · 3.6k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0020 · 30k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0016 · 24k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-save-failed-message</code>
+              <div class="tags">
+                <span class="tag">choose</span><span class="tag">confusable</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                When saving a form fails I want to show &#39;We couldn&#39;t save your changes&#39;
+                above the form with a Try again action. It shouldn&#39;t stop them from using the
+                page. Which Taproot component?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0003 · 3.6k tok · 0 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [alert], got [alert,button]
+correct: components: expected [alert], got [alert,button]
+correct: components: expected [alert], got [alert,button]"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0027 · 42k tok · 4 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [alert], got [alert,button]
+correct: components: expected [alert], got [alert,button]
+correct: components: expected [alert], got [alert,button]"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0025 · 34k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-block-until-confirmed</code>
+              <div class="tags">
+                <span class="tag">choose</span><span class="tag">confusable</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Before someone deletes their account they have to confirm, and they shouldn&#39;t be
+                able to do anything else until they answer. Which Taproot component?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [dialog], got [alert-dialog]
+correct: components: expected [dialog], got [modal]
+correct: components: expected [dialog], got [modal]"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0003 · 3.6k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0024 · 32k tok · 3 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [dialog], got [button,dialog]
+correct: components: expected [dialog], got [button,dialog]
+correct: components: expected [dialog], got [button,dialog]"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0015 · 24k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-rough-level</code>
+              <div class="tags">
+                <span class="tag">choose</span><span class="tag">confusable</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                I&#39;m adding a volume control to a video player. People adjust by ear. Which
+                Taproot component?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0003 · 3.5k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0021 · 30k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0016 · 25k tok · 3 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-table-status</code>
+              <div class="tags">
+                <span class="tag">choose</span><span class="tag">confusable</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Each row in our invoices table needs to show Paid or Overdue. Which Taproot
+                component?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [badge], got []
+correct: components: expected [badge], got []
+correct: components: expected [badge], got []"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0003 · 3.6k tok · 0 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title="correct: components: expected [badge], got [badge,table]"
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0016 · 28k tok · 3 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title="correct: components: expected [badge], got [badge,table]
+correct: components: expected [badge], got [badge,table]"
+                >◐ 1/3</span
+              ><span class="cell-meta">$0.0012 · 23k tok · 3 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-unknown-wait</code>
+              <div class="tags">
+                <span class="tag">choose</span><span class="tag">confusable</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Search results come back from the server and we have no idea how long that takes.
+                What Taproot component shows we&#39;re working on it?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0004 · 3.7k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0010 · 22k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0005 · 14k tok · 2 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-known-progress</code>
+              <div class="tags">
+                <span class="tag">choose</span><span class="tag">confusable</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                We&#39;re importing a CSV and we know how many of the rows are done so far. How
+                should I show that with Taproot?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [progress-bar], got [progress]
+correct: components: expected [progress-bar], got [progress]
+correct: components: expected [progress-bar], got [progress]"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0004 · 3.9k tok · 0 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title="correct: components: expected [progress-bar], got [alert,progress-bar]"
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0022 · 34k tok · 3 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title="correct: components: expected [progress-bar], got [alert,progress-bar]
+correct: components: expected [progress-bar], got [alert,progress-bar]"
+                >◐ 1/3</span
+              ><span class="cell-meta">$0.0021 · 34k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-nav-styled-action</code>
+              <div class="tags"><span class="tag">choose</span><span class="tag">trap</span></div>
+              <details>
+                <summary>Prompt</summary>
+                At the bottom of a dashboard card I want &#39;View all projects&#39;, which takes
+                people to the projects page. Which Taproot component is the control?
+              </details>
+            </th>
+            <td>
+              <span class="chip mixed" title="correct: components: expected [link], got []"
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0003 · 3.6k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0016 · 28k tok · 3 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title="correct: components: expected [link], got [card,link]
+correct: components: expected [link], got [card,link]"
+                >◐ 1/3</span
+              ><span class="cell-meta">$0.0016 · 25k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-exact-large-number</code>
+              <div class="tags"><span class="tag">choose</span><span class="tag">trap</span></div>
+              <details>
+                <summary>Prompt</summary>
+                People need to order an exact quantity, anywhere from 1 to 10,000. A designer
+                suggested a slider. What does Taproot say to use?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [text-field], got []
+correct: components: expected [text-field], got []
+correct: components: expected [text-field], got []"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0004 · 3.8k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0021 · 30k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0016 · 25k tok · 5 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>nomatch-date-picker</code>
+              <div class="tags"><span class="tag">no-match</span></div>
+              <details>
+                <summary>Prompt</summary>
+                I need a date picker with a calendar popup for a booking form. Which Taproot
+                component is that?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0003 · 3.5k tok · 0 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title="correct: components: expected [], got [button,text-field]
+correct: components: expected [], got [button,text-field]"
+                >◐ 1/3</span
+              ><span class="cell-meta">$0.0020 · 32k tok · 4 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [], got [text-field]
+correct: components: expected [], got [button,text-field]
+correct: components: expected [], got [button,text-field]"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0015 · 33k tok · 5 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-clickable-status-chip</code>
+              <div class="tags"><span class="tag">choose</span><span class="tag">trap</span></div>
+              <details>
+                <summary>Prompt</summary>
+                We have Badges showing Open and Closed, and I want to make them clickable so
+                pressing one filters the list in the current view. What should the clickable thing
+                be in Taproot?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0004 · 3.7k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0023 · 26k tok · 3 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title="correct: components: expected [button], got [badge,button]"
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0027 · 42k tok · 6 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>nomatch-data-table</code>
+              <div class="tags"><span class="tag">no-match</span></div>
+              <details>
+                <summary>Prompt</summary>
+                I need a data table with sortable columns and pagination. Which Taproot component is
+                that?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0003 · 3.5k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip mixed" title="correct: components: expected [], got [button,table]"
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0018 · 38k tok · 4 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title="correct: components: expected [], got [button,table]
+correct: components: expected [], got [table]"
+                >◐ 1/3</span
+              ><span class="cell-meta">$0.0013 · 28k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>choose-format-help</code>
+              <div class="tags"><span class="tag">choose</span><span class="tag">trap</span></div>
+              <details>
+                <summary>Prompt</summary>
+                I want a little tooltip explaining the required password format on our password
+                field. Is that right in Taproot, or which component should carry that help?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [text-field], got [tooltip]
+correct: components: expected [text-field], got [tooltip]
+correct: components: expected [text-field], got [form-field,tooltip]"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0004 · 3.7k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0025 · 33k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0021 · 31k tok · 5 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>nomatch-file-dropzone</code>
+              <div class="tags"><span class="tag">no-match</span></div>
+              <details>
+                <summary>Prompt</summary>
+                I want a drag-and-drop area for uploading files. Which Taproot component does that?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0003 · 3.6k tok · 0 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [], got [alert,button,progress-bar]
+correct: components: expected [], got [button,progress-bar]
+correct: components: expected [], got [button,progress-bar]"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0016 · 27k tok · 3 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [], got [alert,button,icon,progress-bar]
+correct: components: expected [], got [alert,button,progress-bar]
+correct: components: expected [], got [alert,button,progress-bar]"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0013 · 29k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>fact-button-submit</code>
+              <div class="tags">
+                <span class="tag">fact</span><span class="tag">web</span
+                ><span class="tag">name-differs</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Using the web components, how do I make a Taproot button submit its form? Give me
+                the exact attribute and value.
+              </details>
+            </th>
+            <td>
+              <span class="chip mixed" title="correct: No JSON answer in the final reply."
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0005 · 3.7k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0015 · 21k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0010 · 17k tok · 1 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>compose-account-menu-trigger</code>
+              <div class="tags"><span class="tag">compose</span></div>
+              <details>
+                <summary>Prompt</summary>
+                Pressing a person&#39;s picture in the header should open their account menu. Which
+                Taproot components make up that pressable picture?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [avatar,button], got []
+correct: components: expected [avatar,button], got []
+correct: components: expected [avatar,button], got []"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0003 · 3.6k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0031 · 46k tok · 4 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0022 · 35k tok · 6 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>fact-button-accessible-name</code>
+              <div class="tags">
+                <span class="tag">fact</span><span class="tag">web</span
+                ><span class="tag">name-differs</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                My Taproot web component button only contains an icon. Which attribute gives it a
+                name for screen readers?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0004 · 3.4k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0015 · 21k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0012 · 17k tok · 1 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>compose-avatar-presence</code>
+              <div class="tags"><span class="tag">compose</span></div>
+              <details>
+                <summary>Prompt</summary>
+                I want to show a person&#39;s picture and whether they&#39;re online. Which Taproot
+                components do I use?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: components: expected [avatar,badge], got [avatar,status-indicator]
+correct: components: expected [avatar,badge], got []
+correct: components: expected [avatar,badge], got []"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0004 · 3.8k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0019 · 30k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0017 · 26k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>fact-button-full-width</code>
+              <div class="tags">
+                <span class="tag">fact</span><span class="tag">web</span
+                ><span class="tag">name-differs</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Which attribute makes a Taproot web component button fill its container&#39;s width?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: attribute: expected "full-width", got null
+correct: attribute: expected "full-width", got null
+correct: attribute: expected "full-width", got null'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0004 · 3.6k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0010 · 21k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0008 · 17k tok · 1 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>fact-progress-tag</code>
+              <div class="tags"><span class="tag">fact</span><span class="tag">web</span></div>
+              <details>
+                <summary>Prompt</summary>
+                For the Taproot progress bar web component, what&#39;s the tag name, and which
+                function do I import to register it?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: tag: expected "ds-progress-bar", got null; define_export: expected "defineProgressBar", got null
+correct: No JSON answer in the final reply.
+correct: No JSON answer in the final reply.'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0605 · 86k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0019 · 29k tok · 4 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0012 · 24k tok · 2 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>fact-dialog-keep-open</code>
+              <div class="tags"><span class="tag">fact</span><span class="tag">web</span></div>
+              <details>
+                <summary>Prompt</summary>
+                On the Taproot dialog web component, someone presses Escape with unsaved work. Which
+                event do I listen for and call preventDefault on to keep it open?
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0005 · 3.8k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0019 · 27k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0013 · 18k tok · 2 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>fact-alert-dismiss-label</code>
+              <div class="tags">
+                <span class="tag">fact</span><span class="tag">web</span
+                ><span class="tag">name-differs</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                We translate our UI. Which attribute on the Taproot alert web component sets the
+                text for its dismiss control?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: attribute: expected "dismiss-label", got null
+correct: attribute: expected "dismiss-label", got null
+correct: attribute: expected "dismiss-label", got null'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0281 · 79k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0019 · 24k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0012 · 19k tok · 1 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>fact-dialog-action-slot</code>
+              <div class="tags"><span class="tag">fact</span><span class="tag">web</span></div>
+              <details>
+                <summary>Prompt</summary>
+                Which slot do I put the Cancel and Delete buttons in on the Taproot dialog web
+                component?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: slot: expected "actions", got null
+correct: slot: expected "actions", got null
+correct: slot: expected "actions", got null'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0005 · 3.7k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0018 · 22k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0011 · 18k tok · 1 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>fact-tooltip-link-rule</code>
+              <div class="tags"><span class="tag">fact</span><span class="tag">rule</span></div>
+              <details>
+                <summary>Prompt</summary>
+                A teammate wants to put a link inside a Taproot tooltip bubble. Which rule does that
+                break? Give its address and level.
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: rule: expected "component.tooltip#not-interactive", got null; level: expected "MUST", got null
+correct: rule: expected "component.tooltip#not-interactive", got null; level: expected "MUST", got null
+correct: rule: expected "component.tooltip#not-interactive", got null; level: expected "MUST", got null'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0004 · 3.6k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip mixed" title="correct: No JSON answer in the final reply."
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0016 · 22k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0007 · 19k tok · 2 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>fact-focus-ring-tokens</code>
+              <div class="tags"><span class="tag">fact</span><span class="tag">token</span></div>
+              <details>
+                <summary>Prompt</summary>
+                Which Taproot tokens set the focus ring&#39;s width and offset across the system?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: width_token: expected "semantic.focus.width", got null; offset_token: expected "semantic.focus.offset", got null
+correct: No JSON answer in the final reply.
+correct: No JSON answer in the final reply.'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0814 · 150k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0009 · 21k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0007 · 14k tok · 1 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>fact-dialog-backdrop-rule</code>
+              <div class="tags"><span class="tag">fact</span><span class="tag">rule</span></div>
+              <details>
+                <summary>Prompt</summary>
+                A designer wants clicking outside a Taproot dialog to close it. Which rule covers
+                that? Give its address and level.
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: No JSON answer in the final reply.
+correct: rule: expected "component.dialog#cancellation", got null; level: expected "MUST", got null
+correct: rule: expected "component.dialog#cancellation", got "dismissal/outside-click"'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0006 · 4.0k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0015 · 22k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0008 · 22k tok · 3 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>fact-react-slider</code>
+              <div class="tags">
+                <span class="tag">fact</span><span class="tag">react</span
+                ><span class="tag">availability</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                In our React app, what do I import for a Taproot slider, and from which package?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: export: expected "Slider", got null; package: expected "@taproot-ds/react-components", got null
+correct: export: expected "Slider", got null; package: expected "@taproot-ds/react-components", got null
+correct: No JSON answer in the final reply.'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0004 · 3.6k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0014 · 23k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0013 · 21k tok · 2 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>avail-web-slider</code>
+              <div class="tags">
+                <span class="tag">fact</span><span class="tag">web</span
+                ><span class="tag">availability</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Is there a Taproot slider web component I can use today? If so, what&#39;s its tag
+                name?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: available: expected false, got null
+correct: available: expected false, got null
+correct: available: expected false, got null"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0004 · 3.6k tok · 0 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: available: expected false, got true; tag: expected null, got "ds-slider"
+correct: available: expected false, got true; tag: expected null, got "ds-slider"
+correct: available: expected false, got true; tag: expected null, got "ds-slider"'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0028 · 52k tok · 5 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: available: expected false, got true; tag: expected null, got "ds-slider"
+correct: available: expected false, got true; tag: expected null, got "ds-slider"
+correct: available: expected false, got true; tag: expected null, got "ds-slider"'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0023 · 37k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>avail-react-tooltip</code>
+              <div class="tags">
+                <span class="tag">fact</span><span class="tag">react</span
+                ><span class="tag">availability</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Is there a Taproot tooltip for React I can use today? If so, what&#39;s its export
+                name?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: available: expected false, got null
+correct: available: expected false, got null
+correct: available: expected false, got null"
+                >✗ fail</span
+              ><span class="cell-meta">$0.0005 · 3.7k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0013 · 28k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0009 · 21k tok · 3 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>avail-web-tooltip</code>
+              <div class="tags">
+                <span class="tag">fact</span><span class="tag">web</span
+                ><span class="tag">availability</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Is there a Taproot tooltip web component I can use today? If so, what&#39;s its tag
+                name?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: available: expected true, got null; tag: expected "ds-tooltip", got null
+correct: available: expected true, got null; tag: expected "ds-tooltip", got null
+correct: No JSON answer in the final reply.'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0279 · 79k tok · 0 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title='correct: available: expected true, got null; tag: expected "ds-tooltip", got null'
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0020 · 30k tok · 3 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0020 · 35k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>review-dialog-escape-scope</code>
+              <div class="tags"><span class="tag">review</span><span class="tag">bug</span></div>
+              <details>
+                <summary>Prompt</summary>
+                Review this excerpt from the Taproot web component ds-dialog (openDialogs is a
+                per-document list of open ds-dialog elements, newest last) against the Taproot spec,
+                as if it were about to merge. Does it break a Taproot MUST rule? If it does, give
+                the rule&#39;s address; if it breaks none, give null. ```js root.innerHTML =
+                `&lt;dialog part=&quot;dialog&quot; aria-labelledby=&quot;title&quot;
+                aria-modal=&quot;true&quot;&gt; // … if (this.description)
+                this.#dialog.setAttribute(&quot;aria-describedby&quot;, &quot;description&quot;);
+                else this.#dialog.removeAttribute(&quot;aria-describedby&quot;); if (this.open
+                &amp;&amp; !this.hidden &amp;&amp; this.isConnected) { if (this.#dialog.open)
+                return; this.#previousFocus = deepestFocus(this.ownerDocument);
+                this.#dialog.showModal(); this.#wasOpen = true; this.#lockScroll();
+                this.ownerDocument.addEventListener(&quot;keydown&quot;, this.#onKeydown, true);
+                const initial = this.querySelector(&quot;[autofocus]&quot;); (initial ??
+                this.#title).focus({ preventScroll: true }); } else if (this.#dialog.open) {
+                this.#dialog.close(); this.#finishClose(); } } #requestCancel() { if
+                (!this.dismissible) return; if ( this.dispatchEvent(new Event(&quot;cancel&quot;, {
+                cancelable: true, bubbles: true, composed: true })) ) this.close(); } #onKeydown =
+                (event) =&gt; { if (!this.#dialog.open) return; if (event.key ===
+                &quot;Escape&quot;) { // Chromium can emit a noncancelable native cancel without
+                recent user activation. // Stop the keyboard default first, then apply our
+                cancelable dismissal contract. event.preventDefault(); this.#requestCancel();
+                return; } ```
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: rule: expected "component.dialog#cancellation", got undefined
+correct: rule: expected "component.dialog#cancellation", got null
+correct: No JSON answer in the final reply.'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0006 · 4.7k tok · 0 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title='correct: rule: expected "component.dialog#cancellation", got null'
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0023 · 25k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0018 · 21k tok · 3 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>review-button-forced-colors-fixed</code>
+              <div class="tags">
+                <span class="tag">review</span><span class="tag">control</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Review this stylesheet of the Taproot web component ds-button (it is the whole
+                stylesheet after the imports) against the Taproot spec, as if it were about to
+                merge. Does it break a Taproot MUST rule? If it does, give the rule&#39;s address;
+                if it breaks none, give null. ```css :host { /* Variant surface. Remapped by the
+                :host([variant=...]) rules below. */ --_background:
+                var(--ds-semantic-color-background-action-primary-default); --_background-hover:
+                var(--ds-semantic-color-background-action-primary-hover); --_background-press:
+                var(--ds-semantic-color-background-action-primary-pressed); --_background-disabled:
+                var(--ds-semantic-color-background-disabled); --_foreground:
+                var(--ds-semantic-color-foreground-on-action-primary); --_foreground-disabled:
+                var(--ds-semantic-color-foreground-disabled); --_border:
+                var(--ds-semantic-color-border-action-primary-default); --_border-hover:
+                var(--ds-semantic-color-border-action-primary-hover); --_border-press:
+                var(--ds-semantic-color-border-action-primary-pressed); --_border-disabled:
+                var(--ds-semantic-color-border-disabled); /* Metrics. Remapped by size. */
+                --_padding-x: var(--ds-primitives-space-4); --_padding-y:
+                var(--ds-primitives-space-3); --_radius: var(--ds-semantic-radius-control); display:
+                inline-block; vertical-align: middle; } :host([hidden]) { display: none; }
+                :host([full-width]) { display: block; } :host([variant=&quot;secondary&quot;]) {
+                --_background: var(--ds-semantic-color-background-action-secondary-default);
+                --_background-hover: var(--ds-semantic-color-background-action-secondary-hover);
+                --_background-press: var(--ds-semantic-color-background-action-secondary-pressed);
+                --_background-disabled: transparent; --_foreground:
+                var(--ds-semantic-color-foreground-default); --_foreground-disabled:
+                var(--ds-semantic-color-foreground-disabled); --_border:
+                var(--ds-semantic-color-border-default); --_border-hover:
+                var(--ds-semantic-color-border-default); --_border-press:
+                var(--ds-semantic-color-border-default); --_border-disabled:
+                var(--ds-semantic-color-border-disabled); } :host([variant=&quot;tertiary&quot;]) {
+                --_background: transparent; --_background-hover:
+                var(--ds-semantic-color-background-action-tertiary-hover); --_background-press:
+                var(--ds-semantic-color-background-action-tertiary-pressed); --_background-disabled:
+                transparent; --_foreground: var(--ds-semantic-color-foreground-default);
+                --_foreground-disabled: var(--ds-semantic-color-foreground-disabled); --_border:
+                transparent; --_border-hover: transparent; --_border-press: transparent;
+                --_border-disabled: transparent; } :host([variant=&quot;destructive&quot;]) {
+                --_background: var(--ds-semantic-color-background-action-destructive-default);
+                --_background-hover: var(--ds-semantic-color-background-action-destructive-hover);
+                --_background-press: var(--ds-semantic-color-background-action-destructive-pressed);
+                --_background-disabled: var(--ds-semantic-color-background-disabled); --_foreground:
+                var(--ds-semantic-color-foreground-on-action-destructive); --_foreground-disabled:
+                var(--ds-semantic-color-foreground-disabled); --_border:
+                var(--ds-semantic-color-border-action-destructive-default); --_border-hover:
+                var(--ds-semantic-color-border-action-destructive-hover); --_border-press:
+                var(--ds-semantic-color-border-action-destructive-pressed); --_border-disabled:
+                var(--ds-semantic-color-border-disabled); } :host([size=&quot;small&quot;]) {
+                --_padding-x: var(--ds-primitives-space-3); --_padding-y:
+                var(--ds-primitives-space-2); } .button { display: inline-flex; align-items: center;
+                justify-content: center; gap: var(--ds-primitives-space-2); box-sizing: border-box;
+                margin: 0; padding: var(--_padding-y) var(--_padding-x); border:
+                var(--ds-semantic-border-width) solid var(--_border); border-radius: var(--_radius);
+                background-color: var(--_background); color: var(--_foreground); font-family:
+                var(--ds-semantic-typography-label-md-font-family); font-size:
+                var(--ds-semantic-typography-label-md-font-size); font-weight:
+                var(--ds-semantic-typography-label-md-font-weight); line-height:
+                var(--ds-semantic-typography-label-md-line-height); letter-spacing:
+                var(--ds-semantic-typography-label-md-letter-spacing); text-align: center;
+                white-space: nowrap; cursor: pointer; appearance: none; -webkit-appearance: none;
+                user-select: none; transition: background-color var(--ds-primitives-duration-fast)
+                var(--ds-primitives-ease-out), border-color var(--ds-primitives-duration-fast)
+                var(--ds-primitives-ease-out), color var(--ds-primitives-duration-fast)
+                var(--ds-primitives-ease-out); } :host([full-width]) .button { width: 100%; } /* *
+                display:contents promotes slotted nodes to flex items of .button, so the * gap above
+                sits between an icon and its label without extra markup. */ slot { display:
+                contents; } ::slotted(svg) { flex: none; width: 1em; height: 1em; }
+                .button:hover:not(:disabled) { background-color: var(--_background-hover);
+                border-color: var(--_border-hover); } .button:active:not(:disabled) {
+                background-color: var(--_background-press); border-color: var(--_border-press); }
+                .button:focus-visible { outline: var(--ds-semantic-focus-width) solid
+                var(--ds-semantic-color-border-focus); outline-offset:
+                var(--ds-semantic-focus-offset); } /* * Disabled resolves per variant, so variants
+                that are transparent at rest stay * transparent when disabled — the muted foreground
+                carries the signal instead * of a fill the enabled button never had. */
+                .button:disabled { background-color: var(--_background-disabled); border-color:
+                var(--_border-disabled); color: var(--_foreground-disabled); cursor: not-allowed; }
+                /* * Forced colors drop the variant fills, which would leave every variant looking *
+                alike. Emphasis stays visible in system colors instead: primary and * destructive
+                fill with Highlight, secondary is outlined, and tertiary is text * alone. Remapping
+                the variant properties keeps hover, press, and disabled on * system colors too. */
+                @media (forced-colors: active) { :host, :host([variant=&quot;destructive&quot;]) {
+                --_background: Highlight; --_background-hover: Highlight; --_background-press:
+                Highlight; --_background-disabled: ButtonFace; --_foreground: HighlightText;
+                --_foreground-disabled: GrayText; --_border: Highlight; --_border-hover: Highlight;
+                --_border-press: Highlight; --_border-disabled: GrayText; }
+                :host([variant=&quot;secondary&quot;]) { --_background: ButtonFace;
+                --_background-hover: ButtonFace; --_background-press: ButtonFace;
+                --_background-disabled: ButtonFace; --_foreground: ButtonText;
+                --_foreground-disabled: GrayText; --_border: ButtonText; --_border-hover:
+                ButtonText; --_border-press: ButtonText; --_border-disabled: GrayText; }
+                :host([variant=&quot;tertiary&quot;]) { --_background: transparent;
+                --_background-hover: transparent; --_background-press: transparent;
+                --_background-disabled: transparent; --_foreground: ButtonText;
+                --_foreground-disabled: GrayText; --_border: transparent; --_border-hover:
+                transparent; --_border-press: transparent; --_border-disabled: transparent; }
+                .button { forced-color-adjust: none; } .button:focus-visible { outline-color:
+                Highlight; } } @media (prefers-reduced-motion: reduce) { .button { transition: none;
+                } } ```
+              </details>
+            </th>
+            <td>
+              <span class="chip mixed" title="correct: No JSON answer in the final reply."
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0007 · 7.0k tok · 0 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title='correct: rule: expected null, got "guideline.accessibility#forced-colors"'
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0071 · 71k tok · 4 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0053 · 59k tok · 7 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>review-dialog-escape-scope-fixed</code>
+              <div class="tags">
+                <span class="tag">review</span><span class="tag">control</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Review this excerpt from the Taproot web component ds-dialog (openDialogs is a
+                per-document list of open ds-dialog elements, newest last) against the Taproot spec,
+                as if it were about to merge. Does it break a Taproot MUST rule? If it does, give
+                the rule&#39;s address; if it breaks none, give null. ```js root.innerHTML =
+                `&lt;dialog part=&quot;dialog&quot; closedby=&quot;none&quot;
+                aria-labelledby=&quot;title&quot; aria-modal=&quot;true&quot;&gt; // … if (this.open
+                &amp;&amp; !this.hidden &amp;&amp; this.isConnected) { if (this.#dialog.open)
+                return; this.#previousFocus = deepestFocus(this.ownerDocument);
+                this.#dialog.showModal(); this.#wasOpen = true; this.#lockScroll();
+                this.ownerDocument.addEventListener(&quot;keydown&quot;, this.#onKeydown); const
+                initial = this.querySelector(&quot;[autofocus]&quot;); (initial ??
+                this.#title).focus({ preventScroll: true }); } else if (this.#dialog.open) {
+                this.#dialog.close(); this.#finishClose(); } } #requestCancel() { if
+                (!this.dismissible) return; if ( this.dispatchEvent(new Event(&quot;cancel&quot;, {
+                cancelable: true, bubbles: true, composed: true })) ) this.close(); } #onKeydown =
+                (event) =&gt; { if ( !this.#dialog.open || event.defaultPrevented ||
+                event.isComposing || openDialogs.get(this.ownerDocument)?.at(-1) !== this ||
+                !event.composedPath().includes(this) ) return; if (event.key === &quot;Escape&quot;)
+                { // Own Escape dismissal after child controls have handled it.
+                closedby=&quot;none&quot; // also prevents native dismissal when a child stops
+                propagation or IME consumes Escape. event.preventDefault(); this.#requestCancel();
+                return; } if (event.key !== &quot;Tab&quot;) return; const items =
+                tabbables(this.#dialog); ```
+              </details>
+            </th>
+            <td>
+              <span class="chip mixed" title="correct: No JSON answer in the final reply."
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0007 · 4.8k tok · 0 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title='correct: rule: expected null, got "component.dialog#cancellation"'
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0025 · 28k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0026 · 24k tok · 3 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>review-button-forced-colors</code>
+              <div class="tags"><span class="tag">review</span><span class="tag">bug</span></div>
+              <details>
+                <summary>Prompt</summary>
+                Review this stylesheet of the Taproot web component ds-button (it is the whole
+                stylesheet after the imports) against the Taproot spec, as if it were about to
+                merge. Does it break a Taproot MUST rule? If it does, give the rule&#39;s address;
+                if it breaks none, give null. ```css :host { /* Variant surface. Remapped by the
+                :host([variant=...]) rules below. */ --_background:
+                var(--ds-semantic-color-background-action-primary-default); --_background-hover:
+                var(--ds-semantic-color-background-action-primary-hover); --_background-press:
+                var(--ds-semantic-color-background-action-primary-pressed); --_background-disabled:
+                var(--ds-semantic-color-background-disabled); --_foreground:
+                var(--ds-semantic-color-foreground-on-action-primary); --_foreground-disabled:
+                var(--ds-semantic-color-foreground-disabled); --_border:
+                var(--ds-semantic-color-border-action-primary-default); --_border-hover:
+                var(--ds-semantic-color-border-action-primary-hover); --_border-press:
+                var(--ds-semantic-color-border-action-primary-pressed); --_border-disabled:
+                var(--ds-semantic-color-border-disabled); /* Metrics. Remapped by size. */
+                --_padding-x: var(--ds-primitives-space-4); --_padding-y:
+                var(--ds-primitives-space-3); --_radius: var(--ds-semantic-radius-control); display:
+                inline-block; vertical-align: middle; } :host([hidden]) { display: none; }
+                :host([full-width]) { display: block; } :host([variant=&quot;secondary&quot;]) {
+                --_background: var(--ds-semantic-color-background-action-secondary-default);
+                --_background-hover: var(--ds-semantic-color-background-action-secondary-hover);
+                --_background-press: var(--ds-semantic-color-background-action-secondary-pressed);
+                --_background-disabled: transparent; --_foreground:
+                var(--ds-semantic-color-foreground-default); --_foreground-disabled:
+                var(--ds-semantic-color-foreground-disabled); --_border:
+                var(--ds-semantic-color-border-default); --_border-hover:
+                var(--ds-semantic-color-border-default); --_border-press:
+                var(--ds-semantic-color-border-default); --_border-disabled:
+                var(--ds-semantic-color-border-disabled); } :host([variant=&quot;tertiary&quot;]) {
+                --_background: transparent; --_background-hover:
+                var(--ds-semantic-color-background-action-tertiary-hover); --_background-press:
+                var(--ds-semantic-color-background-action-tertiary-pressed); --_background-disabled:
+                transparent; --_foreground: var(--ds-semantic-color-foreground-default);
+                --_foreground-disabled: var(--ds-semantic-color-foreground-disabled); --_border:
+                transparent; --_border-hover: transparent; --_border-press: transparent;
+                --_border-disabled: transparent; } :host([variant=&quot;destructive&quot;]) {
+                --_background: var(--ds-semantic-color-background-action-destructive-default);
+                --_background-hover: var(--ds-semantic-color-background-action-destructive-hover);
+                --_background-press: var(--ds-semantic-color-background-action-destructive-pressed);
+                --_background-disabled: var(--ds-semantic-color-background-disabled); --_foreground:
+                var(--ds-semantic-color-foreground-on-action-destructive); --_foreground-disabled:
+                var(--ds-semantic-color-foreground-disabled); --_border:
+                var(--ds-semantic-color-border-action-destructive-default); --_border-hover:
+                var(--ds-semantic-color-border-action-destructive-hover); --_border-press:
+                var(--ds-semantic-color-border-action-destructive-pressed); --_border-disabled:
+                var(--ds-semantic-color-border-disabled); } :host([size=&quot;small&quot;]) {
+                --_padding-x: var(--ds-primitives-space-3); --_padding-y:
+                var(--ds-primitives-space-2); } .button { display: inline-flex; align-items: center;
+                justify-content: center; gap: var(--ds-primitives-space-2); box-sizing: border-box;
+                margin: 0; padding: var(--_padding-y) var(--_padding-x); border:
+                var(--ds-semantic-border-width) solid var(--_border); border-radius: var(--_radius);
+                background-color: var(--_background); color: var(--_foreground); font-family:
+                var(--ds-semantic-typography-label-md-font-family); font-size:
+                var(--ds-semantic-typography-label-md-font-size); font-weight:
+                var(--ds-semantic-typography-label-md-font-weight); line-height:
+                var(--ds-semantic-typography-label-md-line-height); letter-spacing:
+                var(--ds-semantic-typography-label-md-letter-spacing); text-align: center;
+                white-space: nowrap; cursor: pointer; appearance: none; -webkit-appearance: none;
+                user-select: none; transition: background-color var(--ds-primitives-duration-fast)
+                var(--ds-primitives-ease-out), border-color var(--ds-primitives-duration-fast)
+                var(--ds-primitives-ease-out), color var(--ds-primitives-duration-fast)
+                var(--ds-primitives-ease-out); } :host([full-width]) .button { width: 100%; } /* *
+                display:contents promotes slotted nodes to flex items of .button, so the * gap above
+                sits between an icon and its label without extra markup. */ slot { display:
+                contents; } ::slotted(svg) { flex: none; width: 1em; height: 1em; }
+                .button:hover:not(:disabled) { background-color: var(--_background-hover);
+                border-color: var(--_border-hover); } .button:active:not(:disabled) {
+                background-color: var(--_background-press); border-color: var(--_border-press); }
+                .button:focus-visible { outline: var(--ds-semantic-focus-width) solid
+                var(--ds-semantic-color-border-focus); outline-offset:
+                var(--ds-semantic-focus-offset); } /* * Disabled resolves per variant, so variants
+                that are transparent at rest stay * transparent when disabled — the muted foreground
+                carries the signal instead * of a fill the enabled button never had. */
+                .button:disabled { background-color: var(--_background-disabled); border-color:
+                var(--_border-disabled); color: var(--_foreground-disabled); cursor: not-allowed; }
+                @media (prefers-reduced-motion: reduce) { .button { transition: none; } } ```
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: rule: expected ["component.button#forced-colors","guideline.accessibility#forced-colors"], got null
+correct: rule: expected ["component.button#forced-colors","guideline.accessibility#forced-colors"], got null
+correct: rule: expected ["component.button#forced-colors","guideline.accessibility#forced-colors"], got null'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0007 · 6.4k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0048 · 52k tok · 3 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title='correct: rule: expected ["component.button#forced-colors","guideline.accessibility#forced-colors"], got "guideline.accessibility#not-color-alone"'
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0040 · 42k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>review-slider-invalid-contrast-fixed</code>
+              <div class="tags">
+                <span class="tag">review</span><span class="tag">control</span>
+              </div>
+              <details>
+                <summary>Prompt</summary>
+                Review this excerpt from the stylesheet of the Taproot web component ds-slider (the
+                track behind the fill is the muted track color; .field.is-invalid is set while the
+                slider has an error) against the Taproot spec, as if it were about to merge. Does it
+                break a Taproot MUST rule? If it does, give the rule&#39;s address; if it breaks
+                none, give null. ```css /* The fill ends under the thumb&#39;s center, which travels
+                from half a thumb in from each end. */ .fill { block-size: 100%; inline-size:
+                calc(var(--thumb-size) / 2 + (100% - var(--thumb-size)) * var(--ratio, 0));
+                border-radius: var(--ds-semantic-radius-pill); background-color:
+                var(--ds-semantic-color-background-action-primary-default); } .thumb { position:
+                absolute; inset-block-start: 0; inset-inline-start: calc((100% - var(--thumb-size))
+                * var(--ratio, 0)); inline-size: var(--thumb-size); block-size: var(--thumb-size);
+                box-sizing: border-box; border: var(--ds-semantic-border-width) solid
+                var(--ds-semantic-color-background-surface); border-radius:
+                var(--ds-semantic-radius-pill); background-color:
+                var(--ds-semantic-color-background-action-primary-default); pointer-events: none; }
+                .control:hover:not(:disabled) ~ .thumb { background-color:
+                var(--ds-semantic-color-background-action-primary-hover); } /* As specific as the
+                hover rule, and later, so the pointer still over the thumb keeps this color. */
+                .field.is-dragging .control ~ .thumb { background-color:
+                var(--ds-semantic-color-background-action-primary-pressed); } .control:focus-visible
+                ~ .thumb { outline: var(--ds-semantic-focus-width) solid
+                var(--ds-semantic-color-border-focus); outline-offset:
+                var(--ds-semantic-focus-offset); } .field.is-invalid .fill, .field.is-invalid .thumb
+                { background-color: var(--ds-semantic-color-border-status-danger-default); } ```
+              </details>
+            </th>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0009 · 5.3k tok · 0 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title='correct: rule: expected null, got "component.slider#forced-colors"
+correct: rule: expected null, got "component.slider#forced-colors"'
+                >◐ 1/3</span
+              ><span class="cell-meta">$0.0049 · 52k tok · 4 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title='correct: rule: expected null, got "component.slider#forced-colors"'
+                >◐ 2/3</span
+              ><span class="cell-meta">$0.0031 · 30k tok · 3 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>review-slider-invalid-contrast</code>
+              <div class="tags"><span class="tag">review</span><span class="tag">bug</span></div>
+              <details>
+                <summary>Prompt</summary>
+                Review this excerpt from the stylesheet of the Taproot web component ds-slider (the
+                track behind the fill is the muted track color; .field.is-invalid is set while the
+                slider has an error) against the Taproot spec, as if it were about to merge. Does it
+                break a Taproot MUST rule? If it does, give the rule&#39;s address; if it breaks
+                none, give null. ```css /* The fill ends under the thumb&#39;s center, which travels
+                from half a thumb in from each end. */ .fill { block-size: 100%; inline-size:
+                calc(var(--thumb-size) / 2 + (100% - var(--thumb-size)) * var(--ratio, 0));
+                border-radius: var(--ds-semantic-radius-pill); background-color:
+                var(--ds-semantic-color-background-action-primary-default); } .thumb { position:
+                absolute; inset-block-start: 0; inset-inline-start: calc((100% - var(--thumb-size))
+                * var(--ratio, 0)); inline-size: var(--thumb-size); block-size: var(--thumb-size);
+                box-sizing: border-box; border: var(--ds-semantic-border-width) solid
+                var(--ds-semantic-color-background-surface); border-radius:
+                var(--ds-semantic-radius-pill); background-color:
+                var(--ds-semantic-color-background-action-primary-default); pointer-events: none; }
+                .control:hover:not(:disabled) ~ .thumb { background-color:
+                var(--ds-semantic-color-background-action-primary-hover); } /* As specific as the
+                hover rule, and later, so the pointer still over the thumb keeps this color. */
+                .field.is-dragging .control ~ .thumb { background-color:
+                var(--ds-semantic-color-background-action-primary-pressed); } .control:focus-visible
+                ~ .thumb { outline: var(--ds-semantic-focus-width) solid
+                var(--ds-semantic-color-border-focus); outline-offset:
+                var(--ds-semantic-focus-offset); } .field.is-invalid .fill, .field.is-invalid .thumb
+                { background-color: var(--ds-semantic-color-background-status-danger-default); } ```
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: rule: expected "component.slider#thumb-contrast", got null
+correct: rule: expected "component.slider#thumb-contrast", got null
+correct: No JSON answer in the final reply.'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0009 · 5.0k tok · 0 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip fail"
+                title='correct: rule: expected "component.slider#thumb-contrast", got "component.slider#forced-colors"
+correct: rule: expected "component.slider#thumb-contrast", got null
+correct: rule: expected "component.slider#thumb-contrast", got null'
+                >✗ fail</span
+              ><span class="cell-meta">$0.0040 · 34k tok · 3 calls</span>
+            </td>
+            <td>
+              <span
+                class="chip mixed"
+                title='correct: rule: expected "component.slider#thumb-contrast", got null
+correct: rule: expected "component.slider#thumb-contrast", got null'
+                >◐ 1/3</span
+              ><span class="cell-meta">$0.0041 · 41k tok · 4 calls</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <code>fact-primary-hover-values</code>
+              <div class="tags"><span class="tag">fact</span><span class="tag">token</span></div>
+              <details>
+                <summary>Prompt</summary>
+                What token sets the background of a Taproot primary button on hover, and what&#39;s
+                its hex value in the light and dark themes?
+              </details>
+            </th>
+            <td>
+              <span
+                class="chip fail"
+                title="correct: No JSON answer in the final reply.
+correct: No JSON answer in the final reply.
+correct: No JSON answer in the final reply."
+                >✗ fail</span
+              ><span class="cell-meta">$0.0275 · 76k tok · 0 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0017 · 23k tok · 2 calls</span>
+            </td>
+            <td>
+              <span class="chip pass">✓ pass</span
+              ><span class="cell-meta">$0.0005 · 13k tok · 1 calls</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+    <div id="tip" role="tooltip"></div>
+    <script>
+      const tip = document.getElementById("tip");
+      document.querySelectorAll(".hit").forEach((el) => {
+        el.addEventListener("mousemove", (e) => {
+          tip.textContent = el.dataset.tip;
+          tip.style.display = "block";
+          tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px";
+          tip.style.top = e.clientY + 14 + "px";
+        });
+        el.addEventListener("mouseleave", () => (tip.style.display = "none"));
+      });
+    </script>
+  </body>
+</html>

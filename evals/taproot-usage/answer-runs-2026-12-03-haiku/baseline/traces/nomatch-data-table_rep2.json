@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I need a data table with sortable columns and pagination. Which Taproot component is that?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm which Taproot component provides sortable columns and pagination. I don't have Taproot's component catalog in this session, and I haven't searched the project yet. Guessing a name like `taproot-table` could send you to a component that doesn't exist.\n\nTo find it, I can search the project's Taproot package or docs for \"table\", \"sort\", and \"pagination\" and report the matching component. If you can paste the component list or docs link, I can also map your requirements to the right name.\n\n{\"components\": []}"
+  }
+]

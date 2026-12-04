@@ -1,0 +1,6 @@
+I'll look for the Taproot spec in the project before judging the excerpt against it.
+
+
+<tool_call>
+{"name": "Bash", "input": {"command": "cd /tmp/taproot-eval-project && find . -maxdepth 4 -not -path '*/node_modules*' -not -path '*/.git*' \\( -iname '*taproot*' -o -iname '*spec*' -o -iname '*.md' -o -iname '*dialog*' \\) 2>/dev/null | head -100"}}
+</tool_call>

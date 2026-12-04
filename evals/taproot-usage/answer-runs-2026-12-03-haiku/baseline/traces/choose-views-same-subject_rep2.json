@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "A project page has Overview, Activity, and Members. Only one shows at a time and the address shouldn't change. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "Use the **Tabs** component. It shows one panel at a time and keeps the selection in component state, so the URL doesn't change. If you need the active tab in the URL, you'd need to add routing yourself.\n\nI haven't checked the Taproot docs or source in this project, so confirm the exact name and props there.\n\n{\"components\": [\"component.tabs\"]}"
+  }
+]
