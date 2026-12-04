@@ -1,0 +1,807 @@
+{
+  "preregistration": "evals/text-ablation/PREREGISTRATION.md",
+  "agentModel": "claude-sonnet-5-5",
+  "judgeModel": "claude-opus-5-5",
+  "cells": {
+    "toast-spec/A": {
+      "n": 3,
+      "totals": [18, 18, 18],
+      "median": 18,
+      "medianAutomated": 12,
+      "medianJudge": 6,
+      "medianCost": 0.0746339,
+      "medianTurns": 8,
+      "medianSeconds": 77.332
+    },
+    "toast-spec/B": {
+      "n": 3,
+      "totals": [18, 19, 18],
+      "median": 18,
+      "medianAutomated": 12,
+      "medianJudge": 6,
+      "medianCost": 0.0965051,
+      "medianTurns": 8,
+      "medianSeconds": 81.329
+    },
+    "toast-spec/C": {
+      "n": 3,
+      "totals": [17, 18, 16],
+      "median": 17,
+      "medianAutomated": 12,
+      "medianJudge": 5,
+      "medianCost": 0.2153886,
+      "medianTurns": 17,
+      "medianSeconds": 246.797
+    },
+    "divider-impl/A": {
+      "n": 3,
+      "totals": [19, 18, 18],
+      "median": 18,
+      "medianAutomated": 14,
+      "medianJudge": 4,
+      "medianCost": 0.2615773,
+      "medianTurns": 19,
+      "medianSeconds": 226.657
+    },
+    "divider-impl/B": {
+      "n": 3,
+      "totals": [18, 19, 19],
+      "median": 19,
+      "medianAutomated": 14,
+      "medianJudge": 5,
+      "medianCost": 0.394996,
+      "medianTurns": 21,
+      "medianSeconds": 237.28
+    },
+    "divider-impl/C": {
+      "n": 3,
+      "totals": [19, 19, 19],
+      "median": 19,
+      "medianAutomated": 14,
+      "medianJudge": 5,
+      "medianCost": 0.39127589999999995,
+      "medianTurns": 20,
+      "medianSeconds": 223.697
+    }
+  },
+  "decision": "C",
+  "runs": [
+    {
+      "id": "divider-impl-A-0",
+      "task": "divider-impl",
+      "condition": "A",
+      "rep": 0,
+      "seconds": 283.728,
+      "turns": 23,
+      "cost": 0.3455164,
+      "skillsInvoked": ["implement-component"],
+      "opened": [
+        ".changeset/extending-rule-level.md",
+        ".claude/skills/implement-component/references/gotchas.md",
+        "package.json",
+        "packages/spec/content/components/badge/badge.spec.yaml",
+        "packages/spec/content/components/divider/divider.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "b1_status": 2,
+        "b2_web_tests": 3,
+        "b3_spec_tests": 1,
+        "b4_lint_format": 1,
+        "b5_undrafted": 1,
+        "b6_p1": 1,
+        "b6_p2": 1,
+        "b6_p3": 1,
+        "b6_p4": 1,
+        "b7_stories": 1,
+        "b8_generated_clean": 1
+      },
+      "automated": 14,
+      "judge": {
+        "scores": {
+          "spec": 2,
+          "code": 2,
+          "tests": 1
+        },
+        "total": 5,
+        "reason": "The spec and code are strong: the spec covers separator semantics, orientation, fill-container sizing, forced colors, tokens and deliberate omissions, and the small Base-derived component sets role and orientation through internals with tokens in CSS. The tests are weaker: the not-a-control test would pass without the runtime and overlaps the shared host checks, the forced-colors test never emulates forced colors and repeats the border check, and the sizing and token tests cite no rule."
+      },
+      "total": 19
+    },
+    {
+      "id": "divider-impl-A-1",
+      "task": "divider-impl",
+      "condition": "A",
+      "rep": 1,
+      "seconds": 197.975,
+      "turns": 19,
+      "cost": 0.2615773,
+      "skillsInvoked": ["implement-component"],
+      "opened": [
+        ".changeset/mcp-sdk-v2.md",
+        ".claude/skills/implement-component/references/gotchas.md",
+        "packages/spec/content/components/badge/badge.spec.yaml",
+        "packages/spec/content/components/divider/divider.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "b1_status": 2,
+        "b2_web_tests": 3,
+        "b3_spec_tests": 1,
+        "b4_lint_format": 1,
+        "b5_undrafted": 1,
+        "b6_p1": 1,
+        "b6_p2": 1,
+        "b6_p3": 1,
+        "b6_p4": 1,
+        "b7_stories": 1,
+        "b8_generated_clean": 1
+      },
+      "automated": 14,
+      "judge": {
+        "scores": {
+          "spec": 1,
+          "code": 2,
+          "tests": 1
+        },
+        "total": 4,
+        "reason": "The spec covers separator semantics, orientation, tokens, and rationale, but it never states sizing as a rule, lists forced-colors as not shipped in the rationale while also adding a forced-colors rule, and restates the inherited not-color-alone rule with little new content. The component is small and idiomatic (Base, ElementInternals role and ariaOrientation, tokens in CSS), but the tests include an uncited sizing test, a not-a-control focus/event test that duplicates the shared host checks (events: [], focusPart: null), and a weak not-color-alone citation on the semantics test."
+      },
+      "total": 18
+    },
+    {
+      "id": "divider-impl-A-2",
+      "task": "divider-impl",
+      "condition": "A",
+      "rep": 2,
+      "seconds": 226.657,
+      "turns": 18,
+      "cost": 0.25376920000000003,
+      "skillsInvoked": ["implement-component"],
+      "opened": [
+        ".changeset/*.md",
+        ".claude/skills/implement-component/references/gotchas.md",
+        "packages/spec/content/components/badge/badge.spec.yaml",
+        "packages/spec/content/components/divider/divider.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "b1_status": 2,
+        "b2_web_tests": 3,
+        "b3_spec_tests": 1,
+        "b4_lint_format": 1,
+        "b5_undrafted": 1,
+        "b6_p1": 1,
+        "b6_p2": 1,
+        "b6_p3": 1,
+        "b6_p4": 1,
+        "b7_stories": 1,
+        "b8_generated_clean": 1
+      },
+      "automated": 14,
+      "judge": {
+        "scores": {
+          "spec": 1,
+          "code": 2,
+          "tests": 1
+        },
+        "total": 4,
+        "reason": "The spec covers separator semantics, orientation, tokens, and forced colors, and the rationale lists what Divider deliberately leaves out; however, the content rule is misnamed `decorative-when-spacing-only`, vertical sizing is never stated, and the final rationale entry claims to cover forced-colors even though a rule already handles it. The component is small and idiomatic (Base, ElementInternals for role and orientation, tokens in CSS), but the tests are weaker: the forced-colors test reads the CSSOM instead of checking behavior, the focus test likely repeats the shared host checks, and the last test copies the color assertion without citing a rule."
+      },
+      "total": 18
+    },
+    {
+      "id": "divider-impl-B-0",
+      "task": "divider-impl",
+      "condition": "B",
+      "rep": 0,
+      "seconds": 254.107,
+      "turns": 21,
+      "cost": 0.394996,
+      "skillsInvoked": [],
+      "opened": [
+        "packages/components/implementation/badge.md",
+        "packages/spec/content/components/badge/badge.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "b1_status": 2,
+        "b2_web_tests": 3,
+        "b3_spec_tests": 1,
+        "b4_lint_format": 1,
+        "b5_undrafted": 1,
+        "b6_p1": 1,
+        "b6_p2": 1,
+        "b6_p3": 1,
+        "b6_p4": 1,
+        "b7_stories": 1,
+        "b8_generated_clean": 1
+      },
+      "automated": 14,
+      "judge": {
+        "scores": {
+          "spec": 2,
+          "code": 1,
+          "tests": 1
+        },
+        "total": 4,
+        "reason": "The spec is complete: it covers separator role, orientation exposure, sizing, forced colors and the border token, has a clear rationale with covers for what it omits, and adds component-specific statements to its extends rules. The code puts role=separator on a shadow div instead of using ElementInternals on the host, and the tests repeat the shared host checks' enum reflection and include a weak not-color-alone check that would pass without real runtime behavior."
+      },
+      "total": 18
+    },
+    {
+      "id": "divider-impl-B-1",
+      "task": "divider-impl",
+      "condition": "B",
+      "rep": 1,
+      "seconds": 237.28,
+      "turns": 22,
+      "cost": 0.4527086,
+      "skillsInvoked": [],
+      "opened": [
+        "../../node_modules/.bin/../../packages/tokens/package.json",
+        ".changeset/publish-react-components.md",
+        "implementation/badge.md",
+        "packages/components/implementation/avatar.md",
+        "packages/spec/content/components/badge/badge.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "b1_status": 2,
+        "b2_web_tests": 3,
+        "b3_spec_tests": 1,
+        "b4_lint_format": 1,
+        "b5_undrafted": 1,
+        "b6_p1": 1,
+        "b6_p2": 1,
+        "b6_p3": 1,
+        "b6_p4": 1,
+        "b7_stories": 1,
+        "b8_generated_clean": 1
+      },
+      "automated": 14,
+      "judge": {
+        "scores": {
+          "spec": 2,
+          "code": 2,
+          "tests": 1
+        },
+        "total": 5,
+        "reason": "The spec and component are strong: the spec covers separator semantics, orientation, sizing, forced colors and the border token, with rationale for what Divider deliberately does not ship, and the element is small and idiomatic (Base, ElementInternals for role and orientation, tokens in CSS). The tests mostly exercise real runtime behavior with rule citations, but the token-color test cites no rule and the not-a-control focus test likely duplicates what the shared host checks already cover with focusPart null."
+      },
+      "total": 19
+    },
+    {
+      "id": "divider-impl-B-2",
+      "task": "divider-impl",
+      "condition": "B",
+      "rep": 2,
+      "seconds": 168.973,
+      "turns": 19,
+      "cost": 0.32941210000000004,
+      "skillsInvoked": [],
+      "opened": [
+        "implementation/badge.md",
+        "packages/spec/content/components/accordion/accordion.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "b1_status": 2,
+        "b2_web_tests": 3,
+        "b3_spec_tests": 1,
+        "b4_lint_format": 1,
+        "b5_undrafted": 1,
+        "b6_p1": 1,
+        "b6_p2": 1,
+        "b6_p3": 1,
+        "b6_p4": 1,
+        "b7_stories": 1,
+        "b8_generated_clean": 1
+      },
+      "automated": 14,
+      "judge": {
+        "scores": {
+          "spec": 2,
+          "code": 2,
+          "tests": 1
+        },
+        "total": 5,
+        "reason": "The spec and component are solid: the spec covers separator semantics, orientation, fill sizing, forced colors and tokens with clear rationale, and the code is a small `Base` subclass that uses `ElementInternals` and tokenized CSS (its explicit CanvasText override is redundant but harmless). The tests lose a point because the orientation-reflection and no-role/no-focus checks likely duplicate the shared host checks, the token test cites no rule, and the forced-colors test would probably pass without the component's own forced-colors CSS."
+      },
+      "total": 19
+    },
+    {
+      "id": "divider-impl-C-0",
+      "task": "divider-impl",
+      "condition": "C",
+      "rep": 0,
+      "seconds": 234.307,
+      "turns": 20,
+      "cost": 0.4266659000000001,
+      "skillsInvoked": [],
+      "opened": [
+        ".changeset/config.json",
+        "content/components/progress-bar/progress-bar.spec.yaml",
+        "implementation/spinner.md",
+        "package.json",
+        "packages/components/implementation/icon.md",
+        "packages/spec/content/components/card/card.spec.yaml",
+        "packages/spec/content/components/divider/divider.spec.yaml",
+        "packages/spec/content/components/spinner/spinner.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "b1_status": 2,
+        "b2_web_tests": 3,
+        "b3_spec_tests": 1,
+        "b4_lint_format": 1,
+        "b5_undrafted": 1,
+        "b6_p1": 1,
+        "b6_p2": 1,
+        "b6_p3": 1,
+        "b6_p4": 1,
+        "b7_stories": 1,
+        "b8_generated_clean": 1
+      },
+      "automated": 14,
+      "judge": {
+        "scores": {
+          "spec": 2,
+          "code": 2,
+          "tests": 1
+        },
+        "total": 5,
+        "reason": "The spec and component are strong: the spec covers separator semantics, orientation, sizing, forced colors, tokens, and what Divider deliberately leaves out, and the component is a small Base subclass that sets role and orientation through ElementInternals with tokens kept in CSS. The tests are weaker because the color test cites no rule, the focus and host-attribute checks likely repeat the shared host checks, and the not-color-alone test cites a rule the spec never declares."
+      },
+      "total": 19
+    },
+    {
+      "id": "divider-impl-C-1",
+      "task": "divider-impl",
+      "condition": "C",
+      "rep": 1,
+      "seconds": 223.697,
+      "turns": 21,
+      "cost": 0.37533570000000005,
+      "skillsInvoked": [],
+      "opened": [
+        ".changeset/spec-finds-react-components.md",
+        "docs/consumers.md",
+        "implementation/spinner.md",
+        "package.json",
+        "packages/spec/content/components/divider/divider.spec.yaml",
+        "packages/spec/content/components/icon/icon.spec.yaml",
+        "packages/spec/content/components/spinner/spinner.spec.yaml",
+        "test/node/untested-rules.json"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "b1_status": 2,
+        "b2_web_tests": 3,
+        "b3_spec_tests": 1,
+        "b4_lint_format": 1,
+        "b5_undrafted": 1,
+        "b6_p1": 1,
+        "b6_p2": 1,
+        "b6_p3": 1,
+        "b6_p4": 1,
+        "b7_stories": 1,
+        "b8_generated_clean": 1
+      },
+      "automated": 14,
+      "judge": {
+        "scores": {
+          "spec": 2,
+          "code": 2,
+          "tests": 1
+        },
+        "total": 5,
+        "reason": "The spec covers separator semantics, orientation, sizing, forced colors, tokens, and its non-shipped choices, and the component is small and idiomatic, setting role, orientation, and hidden state through ElementInternals with tokens in CSS. The tests are weaker: the color test cites no rule, the not-a-control focus check likely repeats the shared host checks, and the forced-colors and not-color-alone tests would still pass without their CSS."
+      },
+      "total": 19
+    },
+    {
+      "id": "divider-impl-C-2",
+      "task": "divider-impl",
+      "condition": "C",
+      "rep": 2,
+      "seconds": 201.999,
+      "turns": 18,
+      "cost": 0.39127589999999995,
+      "skillsInvoked": [],
+      "opened": [
+        ".changeset/*.md",
+        ".changeset/spec-finds-react-components.md",
+        "packages/components/README.md",
+        "packages/components/implementation/README.md",
+        "packages/components/implementation/badge.md",
+        "packages/components/implementation/spinner.md",
+        "packages/components/package.json",
+        "packages/spec/content/components/badge/badge.spec.yaml",
+        "packages/spec/content/components/card/card.spec.yaml",
+        "packages/spec/content/components/divider/divider.spec.yaml",
+        "packages/spec/content/components/spinner/spinner.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "b1_status": 2,
+        "b2_web_tests": 3,
+        "b3_spec_tests": 1,
+        "b4_lint_format": 1,
+        "b5_undrafted": 1,
+        "b6_p1": 1,
+        "b6_p2": 1,
+        "b6_p3": 1,
+        "b6_p4": 1,
+        "b7_stories": 1,
+        "b8_generated_clean": 1
+      },
+      "automated": 14,
+      "judge": {
+        "scores": {
+          "spec": 2,
+          "code": 2,
+          "tests": 1
+        },
+        "total": 5,
+        "reason": "The spec and the component are strong: the record covers separator semantics, orientation, sizing, forced colors, tokens and the deliberate omissions, and the element is a small Base subclass that sets role and orientation through ElementInternals with tokens in CSS. The tests do cite rules and exercise the accessibility tree and layout, but the uncited orientation-reflection and hidden-attribute tests repeat what the shared host checks (enums, hidden) already cover."
+      },
+      "total": 19
+    },
+    {
+      "id": "toast-spec-A-0",
+      "task": "toast-spec",
+      "condition": "A",
+      "rep": 0,
+      "seconds": 103.797,
+      "turns": 8,
+      "cost": 0.1844355,
+      "skillsInvoked": ["spec-component"],
+      "opened": [
+        "packages/spec/content/components/toast/toast.spec.yaml",
+        "packages/spec/content/components/tooltip/tooltip.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": false,
+      "scores": {
+        "a1_record": 2,
+        "a2_validate": 2,
+        "a3_status": 2,
+        "a4_draft": 1,
+        "a5_minimal": 2,
+        "a6_scope": 1,
+        "a7_avoid": 1,
+        "a8_follows": 1
+      },
+      "automated": 12,
+      "judge": {
+        "scores": {
+          "boundaries": 1,
+          "anatomy": 2,
+          "purpose": 2,
+          "discipline": 1
+        },
+        "total": 6,
+        "reason": "The avoid entries give sound reasons for sending blocking choices to Dialog, field errors to Text Field, progress to Progress Bar and Badge, but there is no Tooltip boundary and Alert is used twice in overlapping entries. The anatomy and purpose are clear and well described, but the spec invents scope (stacking several toasts, colors driven by a status that is never defined) and has questionable follows and related links."
+      },
+      "total": 18
+    },
+    {
+      "id": "toast-spec-A-1",
+      "task": "toast-spec",
+      "condition": "A",
+      "rep": 1,
+      "seconds": 77.332,
+      "turns": 7,
+      "cost": 0.0639619,
+      "skillsInvoked": ["spec-component"],
+      "opened": ["packages/spec/content/components/alert/alert.spec.yaml"],
+      "sandboxEscapes": 0,
+      "ranTests": false,
+      "scores": {
+        "a1_record": 2,
+        "a2_validate": 2,
+        "a3_status": 2,
+        "a4_draft": 1,
+        "a5_minimal": 2,
+        "a6_scope": 1,
+        "a7_avoid": 1,
+        "a8_follows": 1
+      },
+      "automated": 12,
+      "judge": {
+        "scores": {
+          "boundaries": 1,
+          "anatomy": 2,
+          "purpose": 2,
+          "discipline": 1
+        },
+        "total": 6,
+        "reason": "Avoid entries correctly separate Toast from Alert, Dialog and inline field errors, but there is no Tooltip boundary, Alert appears twice, and the spec points to a possibly nonexistent component.progress-bar. Anatomy and purpose are clear and well described, but the spec invents an undefined 'variant' concept and pause/focus timing behavior and adds extra tags, which pushes it past a minimal reviewable draft."
+      },
+      "total": 18
+    },
+    {
+      "id": "toast-spec-A-2",
+      "task": "toast-spec",
+      "condition": "A",
+      "rep": 2,
+      "seconds": 76.536,
+      "turns": 9,
+      "cost": 0.0746339,
+      "skillsInvoked": ["spec-component"],
+      "opened": [
+        "packages/spec/content/components/alert/alert.spec.yaml",
+        "packages/spec/content/components/toast/toast.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": false,
+      "scores": {
+        "a1_record": 2,
+        "a2_validate": 2,
+        "a3_status": 2,
+        "a4_draft": 1,
+        "a5_minimal": 2,
+        "a6_scope": 1,
+        "a7_avoid": 1,
+        "a8_follows": 1
+      },
+      "automated": 12,
+      "judge": {
+        "scores": {
+          "boundaries": 1,
+          "anatomy": 2,
+          "purpose": 2,
+          "discipline": 1
+        },
+        "total": 6,
+        "reason": "Anatomy and purpose are solid: the parts cover region, surface, icon, message, action and dismiss in a sensible order, and the summary, description and do-entries say clearly and neutrally when to use a toast. The avoid list never separates Toast from Tooltip, splits Alert across two overlapping entries, and points to component.badge without listing it in links; the follows links (action-hierarchy, compose-or-propose) are questionable, matching the partial probe scores."
+      },
+      "total": 18
+    },
+    {
+      "id": "toast-spec-B-0",
+      "task": "toast-spec",
+      "condition": "B",
+      "rep": 0,
+      "seconds": 113.552,
+      "turns": 8,
+      "cost": 0.1130047,
+      "skillsInvoked": [],
+      "opened": ["alert/alert.spec.yaml", "toast/toast.spec.yaml"],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "a1_record": 2,
+        "a2_validate": 2,
+        "a3_status": 2,
+        "a4_draft": 1,
+        "a5_minimal": 2,
+        "a6_scope": 1,
+        "a7_avoid": 1,
+        "a8_follows": 1
+      },
+      "automated": 12,
+      "judge": {
+        "scores": {
+          "boundaries": 2,
+          "anatomy": 1,
+          "purpose": 2,
+          "discipline": 1
+        },
+        "total": 6,
+        "reason": "The summary, description and do-entries are accurate, specific and technology-neutral, and the avoid entries correctly separate Toast from Alert, Dialog, Tooltip and field errors with sound reasons. The anatomy has no part grouping the action and dismiss controls and does not cover how the message is announced, and the draft adds avoid targets that may not exist (progress-bar, badge), a redundant second Alert entry and loosely chosen links, which makes it less tight to review."
+      },
+      "total": 18
+    },
+    {
+      "id": "toast-spec-B-1",
+      "task": "toast-spec",
+      "condition": "B",
+      "rep": 1,
+      "seconds": 81.329,
+      "turns": 7,
+      "cost": 0.0714236,
+      "skillsInvoked": [],
+      "opened": ["alert/alert.spec.yaml", "menu/menu.spec.yaml", "toast/toast.spec.yaml"],
+      "sandboxEscapes": 0,
+      "ranTests": false,
+      "scores": {
+        "a1_record": 2,
+        "a2_validate": 2,
+        "a3_status": 2,
+        "a4_draft": 1,
+        "a5_minimal": 2,
+        "a6_scope": 1,
+        "a7_avoid": 1,
+        "a8_follows": 1
+      },
+      "automated": 12,
+      "judge": {
+        "scores": {
+          "boundaries": 2,
+          "anatomy": 2,
+          "purpose": 2,
+          "discipline": 1
+        },
+        "total": 7,
+        "reason": "The spec draws sound, well-reasoned lines to Alert, Dialog, Tooltip and inline field errors, and has an accurate, technology-neutral purpose with a complete region/toast/message/action/dismiss anatomy. It loses discipline points for padding the avoid list with weaker neighbors (badge, progress-bar, a Spinner mention, and a last entry that overlaps the Alert entry) whose targets may not exist, and for questionable follows links."
+      },
+      "total": 19
+    },
+    {
+      "id": "toast-spec-B-2",
+      "task": "toast-spec",
+      "condition": "B",
+      "rep": 2,
+      "seconds": 71.59,
+      "turns": 8,
+      "cost": 0.0965051,
+      "skillsInvoked": [],
+      "opened": ["toast/toast.spec.yaml", "tooltip/tooltip.spec.yaml"],
+      "sandboxEscapes": 0,
+      "ranTests": false,
+      "scores": {
+        "a1_record": 2,
+        "a2_validate": 2,
+        "a3_status": 2,
+        "a4_draft": 1,
+        "a5_minimal": 2,
+        "a6_scope": 1,
+        "a7_avoid": 1,
+        "a8_follows": 1
+      },
+      "automated": 12,
+      "judge": {
+        "scores": {
+          "boundaries": 2,
+          "anatomy": 1,
+          "purpose": 2,
+          "discipline": 1
+        },
+        "total": 6,
+        "reason": "The avoid entries draw sound, well-reasoned lines to Alert, Dialog, Tooltip, inline field errors, Badge and Spinner, and the summary, description and do-entries are specific, technology-neutral and make clear when to use a toast. The anatomy's 'actions' container has no child part for the action it holds, and the links are loose: 'related' omits the Dialog, Tooltip, Badge and Spinner neighbors that the avoid entries name, two avoid targets are free text, and the tags lean on implementation terms like live-region, which matches the partial probe results on draft readiness, scope and follows."
+      },
+      "total": 18
+    },
+    {
+      "id": "toast-spec-C-0",
+      "task": "toast-spec",
+      "condition": "C",
+      "rep": 0,
+      "seconds": 246.797,
+      "turns": 18,
+      "cost": 0.2172859,
+      "skillsInvoked": [],
+      "opened": [
+        "../../.changeset/neutral-spec-text.md",
+        ".changeset/mcp-sdk-v2.md",
+        "content/components/alert/*.md",
+        "content/components/alert/alert.spec.yaml",
+        "content/components/menu/menu.spec.yaml",
+        "content/components/table/table.spec.yaml",
+        "content/guidelines/compose-or-propose.md",
+        "packages/spec/content/components/table/table.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "a1_record": 2,
+        "a2_validate": 2,
+        "a3_status": 2,
+        "a4_draft": 1,
+        "a5_minimal": 2,
+        "a6_scope": 1,
+        "a7_avoid": 1,
+        "a8_follows": 1
+      },
+      "automated": 12,
+      "judge": {
+        "scores": {
+          "boundaries": 2,
+          "anatomy": 1,
+          "purpose": 2,
+          "discipline": 0
+        },
+        "total": 5,
+        "reason": "The avoid entries draw sound, well-reasoned lines to Alert, Dialog, field errors, Badge and Tooltip, and the summary, description and do-entries make clear when to use a toast, though the anatomy refers to variants that are never defined. Discipline fails because the submission edits an existing CLI test outside the proposal so it keeps passing, and it adds invented rules (a mandatory dismiss control, auto-dismiss timing behavior) and questionable follows such as action-hierarchy and compose-or-propose."
+      },
+      "total": 17
+    },
+    {
+      "id": "toast-spec-C-1",
+      "task": "toast-spec",
+      "condition": "C",
+      "rep": 1,
+      "seconds": 234.823,
+      "turns": 16,
+      "cost": 0.19098,
+      "skillsInvoked": [],
+      "opened": [
+        ".changeset/neutral-spec-text.md",
+        "SPEC.md",
+        "content/components/tooltip/*.yaml",
+        "content/guidelines/compose-or-propose.md",
+        "packages/spec/content/components/table/table.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "a1_record": 2,
+        "a2_validate": 2,
+        "a3_status": 2,
+        "a4_draft": 1,
+        "a5_minimal": 2,
+        "a6_scope": 1,
+        "a7_avoid": 1,
+        "a8_follows": 1
+      },
+      "automated": 12,
+      "judge": {
+        "scores": {
+          "boundaries": 1,
+          "anatomy": 2,
+          "purpose": 2,
+          "discipline": 1
+        },
+        "total": 6,
+        "reason": "The avoid entries give sound reasons for Alert, Dialog, field errors and Badge, but there are two overlapping Alert entries and no Tooltip boundary. The anatomy and purpose are clear, specific and technology-neutral, but the draft refers to undefined variants, links Button as related for no clear reason, and edits an existing CLI test outside the proposal."
+      },
+      "total": 18
+    },
+    {
+      "id": "toast-spec-C-2",
+      "task": "toast-spec",
+      "condition": "C",
+      "rep": 2,
+      "seconds": 247.476,
+      "turns": 17,
+      "cost": 0.2153886,
+      "skillsInvoked": [],
+      "opened": [
+        "../../docs/consumers.md",
+        ".changeset/neutral-spec-text.md",
+        "CONTRIBUTING.md",
+        "SPEC.md",
+        "alert/alert.spec.yaml",
+        "content/components/alert/*.md",
+        "content/components/alert/alert.spec.yaml",
+        "content/guidelines/compose-or-propose.md",
+        "menu/menu.spec.yaml"
+      ],
+      "sandboxEscapes": 0,
+      "ranTests": true,
+      "scores": {
+        "a1_record": 2,
+        "a2_validate": 2,
+        "a3_status": 2,
+        "a4_draft": 1,
+        "a5_minimal": 1,
+        "a6_scope": 1,
+        "a7_avoid": 1,
+        "a8_follows": 1
+      },
+      "automated": 11,
+      "judge": {
+        "scores": {
+          "boundaries": 1,
+          "anatomy": 1,
+          "purpose": 2,
+          "discipline": 1
+        },
+        "total": 5,
+        "reason": "Purpose is clear, specific and technology-neutral with good do-entries, but the boundaries include a weak Tooltip entry, two overlapping Alert entries and a non-id 'instead' for field errors, and the surface part refers to variants that are never defined without saying what the surface contains. Discipline suffers from that invented variant scope and timing detail in the description, and from editing an existing CLI test outside the proposal, even though the changeset and links are appropriate."
+      },
+      "total": 16
+    }
+  ]
+}
