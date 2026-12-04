@@ -64,6 +64,54 @@ const median = (list) => {
   return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
 };
 
+/** The q-quantile, interpolated between the two nearest runs. */
+const quantile = (list, q) => {
+  const s = [...list].sort((a, b) => a - b);
+  if (!s.length) return 0;
+  const pos = (s.length - 1) * q;
+  const lo = Math.floor(pos);
+  return s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (pos - lo);
+};
+const spread = (list) => ({
+  lo: quantile(list, 0.1),
+  hi: quantile(list, 0.9),
+  max: list.length ? Math.max(...list) : 0,
+});
+
+// Intervals come from a bootstrap over questions, not runs: repeated trials of one question are
+// not independent, and resampling runs would make the intervals too narrow. Seeded, so the same
+// results always give the same report.
+const BOOTSTRAP = 4000;
+function rng(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+/** 95% interval of the mean of `values`, one value per question. */
+function bootstrapMean(values) {
+  if (values.length < 2) return null;
+  const random = rng(values.length * 7919 + 17);
+  const means = [];
+  for (let i = 0; i < BOOTSTRAP; i++) {
+    let total = 0;
+    for (let j = 0; j < values.length; j++) total += values[Math.floor(random() * values.length)];
+    means.push(total / values.length);
+  }
+  return { lo: quantile(means, 0.025), hi: quantile(means, 0.975) };
+}
+
+/** Each question's share of correct runs for one setup, over its graded runs. */
+const caseRates = (s) => {
+  const byCase = {};
+  for (const r of s.rows.filter((row) => row.status === "ok")) {
+    (byCase[r.prompt_id] ??= []).push(r.grade?.correct ? 1 : 0);
+  }
+  return Object.fromEntries(Object.entries(byCase).map(([id, list]) => [id, mean(list)]));
+};
+
 // A truncated answer is shown but kept out of the means, as the runner documents.
 for (const s of setups) {
   const scored = s.rows.filter((r) => r.status === "ok");
@@ -77,9 +125,13 @@ for (const s of setups) {
     totalCost: cost,
     meanCost: mean(scored.map((r) => r.agent_cost_usd ?? 0)),
     costPerCorrect: correct ? sum(scored.map((r) => r.agent_cost_usd ?? 0)) / correct : null,
+    medianCost: median(scored.map((r) => r.agent_cost_usd ?? 0)),
+    costSpread: spread(scored.map((r) => r.agent_cost_usd ?? 0)),
+    tokenSpread: spread(scored.map((r) => tokenTotal(r.usage))),
     meanTokens: mean(scored.map((r) => tokenTotal(r.usage))),
-    tokenKinds: Object.fromEntries(
-      TOKEN_KINDS.map(([k]) => [k, mean(scored.map((r) => r.usage?.[k] ?? 0))]),
+    medianTokens: median(scored.map((r) => tokenTotal(r.usage))),
+    medianTokenKinds: Object.fromEntries(
+      TOKEN_KINDS.map(([k]) => [k, median(scored.map((r) => r.usage?.[k] ?? 0))]),
     ),
     medianLatency: median(scored.map((r) => r.latency_s ?? 0)),
     meanToolCalls: mean(scored.map((r) => r.tool_calls ?? 0)),
@@ -87,6 +139,8 @@ for (const s of setups) {
     truncated: s.rows.length - scored.length,
     errors: s.errors.length,
   };
+  s.rates = caseRates(s);
+  s.stats.accuracyCI = bootstrapMean(Object.values(s.rates));
 }
 
 const models = [...new Set(setups.flatMap((s) => s.rows.map((r) => r.model)).filter(Boolean))];
@@ -123,8 +177,13 @@ const kTok = (n) =>
  * Horizontal bars, one per setup, in the setup's color with a direct value label. Bars start at
  * zero and share one scale per chart. Each bar carries a tooltip.
  */
-function barChart({ title, note, value, format, max, tip }) {
-  const top = max ?? Math.max(...setups.map((s) => value(s) ?? 0), 1e-9);
+function barChart({ title, note, value, format, max, tip, range, rangeNote }) {
+  // The scale covers each bar and its whisker. A max beyond that is drawn as an arrow at the edge
+  // and named beside the value, so one runaway run does not flatten every bar. With a range, the
+  // values sit in their own column after the plot.
+  const top =
+    max ??
+    Math.max(...setups.map((s) => Math.max(value(s) ?? 0, range?.(s)?.hi ?? 0)), 1e-9) * 1.15;
   const rowH = 32;
   const labelW = 112;
   const plotW = 250;
@@ -135,17 +194,36 @@ function barChart({ title, note, value, format, max, tip }) {
       const v = value(s);
       const w = v == null ? 0 : Math.max(2, (v / top) * plotW);
       const y = i * rowH + 6;
+      const x = (n) => labelW + Math.min(n / top, 1) * plotW;
+      const rg = range?.(s);
+      let whisker = "";
+      let end = labelW + w;
+      if (rg) {
+        end = labelW + plotW + 4;
+        const mid = y + 10;
+        whisker = `<path d="M${x(rg.lo)},${mid} H${x(rg.hi)} M${x(rg.lo)},${mid - 5} V${mid + 5} M${x(rg.hi)},${mid - 5} V${mid + 5}" class="whisker"/>`;
+        if (rg.max != null && rg.max > rg.hi) {
+          const off = rg.max > top;
+          const mx = x(rg.max);
+          whisker += off
+            ? `<path d="M${mx - 6},${mid - 5} L${mx},${mid} L${mx - 6},${mid + 5}" class="whisker"/>`
+            : `<circle cx="${mx}" cy="${mid}" r="3" class="max-dot"/>`;
+        }
+      }
+      const offLabel =
+        rg?.max > top ? `<tspan class="tick"> · max ${esc(format(rg.max))}</tspan>` : "";
       return `<g class="hit" data-tip="${esc(tip(s))}">
-        <rect x="0" y="${i * rowH}" width="${labelW + plotW + valueW}" height="${rowH}" fill="transparent"/>
+        <rect x="0" y="${i * rowH}" width="${labelW + plotW + valueW + 90}" height="${rowH}" fill="transparent"/>
         <text x="${labelW - 10}" y="${y + 14}" text-anchor="end" class="axis-label">${esc(s.label)}</text>
         <path d="${roundedRight(labelW, y, w, 20, 4)}" fill="var(--series-${s.slot})"/>
-        <text x="${labelW + w + 8}" y="${y + 14}" class="value">${esc(v == null ? "–" : format(v))}</text>
+        ${whisker}
+        <text x="${end + 8}" y="${y + 14}" class="value">${esc(v == null ? "–" : format(v))}${offLabel}</text>
       </g>`;
     })
     .join("");
   return `<figure class="card chart">
-    <figcaption><h3>${esc(title)}</h3>${note ? `<p>${esc(note)}</p>` : ""}</figcaption>
-    <svg width="${labelW + plotW + valueW}" viewBox="0 0 ${labelW + plotW + valueW} ${h}" role="img" aria-label="${esc(title)}">
+    <figcaption><h3>${esc(title)}</h3>${note ? `<p>${esc(note)}</p>` : ""}${rangeNote ? `<p class="range-note"><svg width="26" height="10" aria-hidden="true"><path d="M2,5 H24 M2,1 V9 M24,1 V9" class="whisker"/></svg> ${esc(rangeNote)}</p>` : ""}</figcaption>
+    <svg width="${labelW + plotW + valueW + 90}" viewBox="0 0 ${labelW + plotW + valueW + 90} ${h}" role="img" aria-label="${esc(title)}">
       <line x1="${labelW}" x2="${labelW}" y1="0" y2="${h}" class="baseline"/>
       ${bars}
     </svg>
@@ -209,6 +287,11 @@ function tagChart() {
 function summaryTable() {
   const rows = [
     ["Correct", (s) => `${s.stats.correct}/${s.stats.scored} (${pct(s.stats.accuracy)})`],
+    [
+      "· 95% interval",
+      (s) =>
+        s.stats.accuracyCI ? `${pct(s.stats.accuracyCI.lo)} to ${pct(s.stats.accuracyCI.hi)}` : "–",
+    ],
     ...subMetrics.map((m) => [
       m,
       (s) => {
@@ -216,9 +299,21 @@ function summaryTable() {
         return `${scored.filter((r) => r.grade?.[m]).length}/${scored.length}`;
       },
     ]),
+    ["Median tokens per run", (s) => kTok(s.stats.medianTokens)],
+    ...TOKEN_KINDS.map(([k, label]) => [
+      `· ${label} (median)`,
+      (s) => kTok(s.stats.medianTokenKinds[k]),
+    ]),
     ["Mean tokens per run", (s) => kTok(s.stats.meanTokens)],
-    ...TOKEN_KINDS.map(([k, label]) => [`· ${label}`, (s) => kTok(s.stats.tokenKinds[k])]),
+    [
+      "Tokens p10 to p90",
+      (s) => `${kTok(s.stats.tokenSpread.lo)} to ${kTok(s.stats.tokenSpread.hi)}`,
+    ],
+    ["Most tokens in one run", (s) => kTok(s.stats.tokenSpread.max)],
+    ["Median cost per run", (s) => usd(s.stats.medianCost)],
     ["Mean cost per run", (s) => usd(s.stats.meanCost)],
+    ["Cost p10 to p90", (s) => `${usd(s.stats.costSpread.lo)} to ${usd(s.stats.costSpread.hi)}`],
+    ["Most expensive run", (s) => usd(s.stats.costSpread.max)],
     ["Cost per correct answer", (s) => usd(s.stats.costPerCorrect)],
     ["Total cost", (s) => usd(s.stats.totalCost)],
     ["Median time (s)", (s) => s.stats.medianLatency.toFixed(1)],
@@ -229,6 +324,49 @@ function summaryTable() {
   return `<table class="summary">
     <thead><tr><th></th>${setups.map((s) => `<th><span class="key" style="background:var(--series-${s.slot})"></span>${esc(s.label)}</th>`).join("")}</tr></thead>
     <tbody>${rows.map(([label, cell]) => `<tr><th scope="row">${esc(label)}</th>${setups.map((s) => `<td>${esc(cell(s))}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table>`;
+}
+
+/**
+ * Each pair of setups on the same questions: the difference in accuracy with its 95% interval,
+ * and how many questions each did better on. Pairing removes the variation between questions,
+ * so it separates setups that two overlapping accuracy intervals cannot.
+ */
+function headToHead() {
+  const pairs = [];
+  for (let i = 0; i < setups.length; i++) {
+    for (let j = i + 1; j < setups.length; j++) {
+      const [a, b] = [setups[j], setups[i]];
+      const ids = Object.keys(a.rates).filter((id) => id in b.rates);
+      const diffs = ids.map((id) => a.rates[id] - b.rates[id]);
+      const ci = bootstrapMean(diffs);
+      const d = mean(diffs);
+      const better = diffs.filter((x) => x > 0).length;
+      const worse = diffs.filter((x) => x < 0).length;
+      const verdict = !ci
+        ? "too few questions"
+        : ci.lo > 0
+          ? `${a.label} ahead`
+          : ci.hi < 0
+            ? `${b.label} ahead`
+            : "no clear difference";
+      pairs.push({ a, b, d, ci, better, worse, same: ids.length - better - worse, verdict });
+    }
+  }
+  const pts = (n) => `${n > 0 ? "+" : ""}${Math.round(n * 100)}`;
+  return `<table class="pairs">
+    <thead><tr><th>Comparison</th><th>Accuracy difference</th><th>95% interval</th><th>Better on</th><th>Worse on</th><th>Same</th><th>Verdict</th></tr></thead>
+    <tbody>${pairs
+      .map(
+        (p) => `<tr>
+        <th scope="row"><span class="key" style="background:var(--series-${p.a.slot})"></span>${esc(p.a.label)} vs <span class="key" style="background:var(--series-${p.b.slot})"></span>${esc(p.b.label)}</th>
+        <td>${pts(p.d)} pts</td>
+        <td>${p.ci ? `${pts(p.ci.lo)} to ${pts(p.ci.hi)}` : "–"}</td>
+        <td>${p.better}</td><td>${p.worse}</td><td>${p.same}</td>
+        <td class="${p.verdict === "no clear difference" ? "muted" : "strong"}">${esc(p.verdict)}</td>
+      </tr>`,
+      )
+      .join("")}</tbody>
   </table>`;
 }
 
@@ -280,10 +418,10 @@ const tiles = setups
     (s) => `<div class="card tile">
       <div class="tile-head"><span class="key" style="background:var(--series-${s.slot})"></span>${esc(s.label)}</div>
       <div class="hero">${pct(s.stats.accuracy)}</div>
-      <div class="tile-sub">${s.stats.correct}/${s.stats.scored} correct</div>
+      <div class="tile-sub">${s.stats.correct}/${s.stats.scored} correct${s.stats.accuracyCI ? ` · 95% interval ${pct(s.stats.accuracyCI.lo)}–${pct(s.stats.accuracyCI.hi)}` : ""}</div>
       <dl>
-        <dt>Mean cost</dt><dd>${usd(s.stats.meanCost)}</dd>
-        <dt>Mean tokens</dt><dd>${kTok(s.stats.meanTokens)}</dd>
+        <dt>Median cost</dt><dd>${usd(s.stats.medianCost)}</dd>
+        <dt>Median tokens</dt><dd>${kTok(s.stats.medianTokens)}</dd>
         <dt>Per correct</dt><dd>${usd(s.stats.costPerCorrect)}</dd>
       </dl>
     </div>`,
@@ -333,13 +471,17 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 12px
 dt { color: var(--text-secondary); } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 .key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .legend { display: flex; gap: 16px; margin: 20px 0 0; color: var(--text-secondary); }
-.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 12px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 12px; }
 .chart.wide { grid-column: 1 / -1; }
 .chart svg { display: block; max-width: 100%; height: auto; margin-top: 12px; overflow: visible; }
 .axis-label { fill: var(--text-primary); font-size: 13px; }
 .value { fill: var(--text-primary); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tick { fill: var(--text-secondary); font-size: 11px; }
 .baseline { stroke: var(--line); stroke-width: 1; }
+.whisker { stroke: var(--text-primary); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.max-dot { fill: var(--surface-1); stroke: var(--text-primary); stroke-width: 1.5; }
+.range-note { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.pairs td.strong { font-weight: 600; }
 .hit:hover path { opacity: .8; }
 table { border-collapse: collapse; width: 100%; background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -372,12 +514,16 @@ td { font-variant-numeric: tabular-nums; }
 
   <h2>Correctness and cost</h2>
   <div class="charts">
-    ${barChart({ title: "Correct", note: "Share of graded runs whose answer was right.", value: (s) => s.stats.accuracy, format: pct, max: 1, tip: (s) => `${s.label}: ${s.stats.correct}/${s.stats.scored} correct` })}
-    ${barChart({ title: "Mean cost per run", note: "Billed cost reported by claude -p, in US dollars.", value: (s) => s.stats.meanCost, format: usd, tip: (s) => `${s.label}: ${usd(s.stats.meanCost)} mean, ${usd(s.stats.totalCost)} total` })}
-    ${barChart({ title: "Mean tokens per run", note: "Input, cache write, cache read, and output together. Every run reads the agent's own system prompt from cache.", value: (s) => s.stats.meanTokens, format: kTok, tip: (s) => TOKEN_KINDS.map(([k, l]) => `${l}: ${kTok(s.stats.tokenKinds[k])}`).join("\n") })}
+    ${barChart({ title: "Correct", note: "Share of graded runs whose answer was right.", rangeNote: "95% interval, by resampling questions.", value: (s) => s.stats.accuracy, format: pct, max: 1, range: (s) => s.stats.accuracyCI, tip: (s) => `${s.label}: ${s.stats.correct}/${s.stats.scored} correct` + (s.stats.accuracyCI ? `\n95% interval ${pct(s.stats.accuracyCI.lo)} to ${pct(s.stats.accuracyCI.hi)}` : "") })}
+    ${barChart({ title: "Cost per run (median)", note: "Billed cost reported by claude -p, in US dollars. The median is the typical run; one runaway run can pull the mean far from it.", rangeNote: "p10 to p90 of runs; a dot or arrow marks the most expensive run.", value: (s) => s.stats.medianCost, format: usd, range: (s) => s.stats.costSpread, tip: (s) => `${s.label}: ${usd(s.stats.medianCost)} median, ${usd(s.stats.meanCost)} mean\np10 ${usd(s.stats.costSpread.lo)}, p90 ${usd(s.stats.costSpread.hi)}, max ${usd(s.stats.costSpread.max)}\n${usd(s.stats.totalCost)} total` })}
+    ${barChart({ title: "Tokens per run (median)", note: "Input, cache write, cache read, and output together. Every run reads the agent's own system prompt from cache.", rangeNote: "p10 to p90 of runs; a dot or arrow marks the run with the most tokens.", value: (s) => s.stats.medianTokens, format: kTok, range: (s) => s.stats.tokenSpread, tip: (s) => [`Median ${kTok(s.stats.medianTokens)}, mean ${kTok(s.stats.meanTokens)}`, `p10 ${kTok(s.stats.tokenSpread.lo)}, p90 ${kTok(s.stats.tokenSpread.hi)}, max ${kTok(s.stats.tokenSpread.max)}`, ...TOKEN_KINDS.map(([k, l]) => `${l} (median): ${kTok(s.stats.medianTokenKinds[k])}`)].join("\n") })}
     ${barChart({ title: "Cost per correct answer", note: "Total cost of graded runs divided by correct answers.", value: (s) => s.stats.costPerCorrect, format: usd, tip: (s) => `${s.label}: ${usd(s.stats.costPerCorrect)} per correct answer` })}
     ${tagChart()}
   </div>
+
+  <h2>Head to head</h2>
+  <p class="sub" style="margin-bottom:12px">Each pair of setups on the same questions. A setup is ahead only when the whole 95% interval of the difference is on its side of zero. Better on and worse on count questions; with several trials, by each question's share of correct runs.</p>
+  ${headToHead()}
 
   <h2>Summary table</h2>
   ${summaryTable()}

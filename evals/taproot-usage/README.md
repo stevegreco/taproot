@@ -123,8 +123,10 @@ For either suite, write the HTML report. It needs no network and opens from disk
 node evals/taproot-usage/report.mjs [flow-folder] [--out file.html]
 ```
 
-It shows, for each setup: the share of runs graded correct, mean tokens per run (split into input,
-cache write, cache read, and output), mean cost, cost per correct answer, time, and tool calls.
+It shows, for each setup: the share of runs graded correct, tokens per run (split into input,
+cache write, cache read, and output), cost per run, cost per correct answer, time, and tool calls.
+The charts plot the median run, so one runaway run does not hide the typical one; the table also
+gives the means.
 Then correctness by case tag, and every case with its grade, cost, and tokens. Hover a failed
 case for the grader's explanation. Costs are what `claude -p` reports. Every run, even with no
 tools, reads the agent's own system prompt from cache, so cache reads dominate the token totals.

@@ -34,6 +34,9 @@ describe("report.mjs", () => {
       for (const row of rows(flow, "baseline")) expect(html).toContain(row.prompt_id);
       expect(html).toContain("Cost per correct answer");
       expect(html).toContain("Mean tokens per run");
+      expect(html).toContain("Median tokens per run");
+      expect(html).toContain("Head to head");
+      expect(html).toContain("95% interval");
     });
   }
 
