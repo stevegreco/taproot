@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "A project page has Overview, Activity, and Members. Only one shows at a time and the address shouldn't change. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "Use the **Tabs** component. Its panels switch in place, so only one is visible at a time and the URL doesn't change. Avoid a tab variant that links to separate routes, since that would change the address.\n\n{\"components\": [\"component.tabs\"]}"
+  }
+]

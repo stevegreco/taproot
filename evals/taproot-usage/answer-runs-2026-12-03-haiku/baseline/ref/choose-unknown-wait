@@ -1,0 +1,5 @@
+I haven't checked the Taproot component list in this project, so I can't confirm the exact name. For a search that's waiting on a server response, a **spinner** (or loader) is the usual choice for an indeterminate wait, since we don't know the duration. A **skeleton** placeholder for the results area also works if you want the layout to hold its shape while loading.
+
+If you want the exact name, I can search the project's Taproot imports or component docs for "spinner", "loader", or "skeleton".
+
+{"components": ["component.spinner"]}

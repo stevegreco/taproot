@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Our FAQ page is really long. People should be able to open whichever questions they care about, even several at once. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "The right pattern is an **accordion**: each question is a collapsible panel, and it should allow multiple panels open at once. Taproot's accordion typically supports this with a multiple-open setting, but I haven't verified the exact component name or option in your version. I can search `/tmp/taproot-eval-project` for the Taproot docs or component source to confirm.\n\n{\"components\": [\"component.accordion\"]}"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: event. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "On the Taproot dialog web component, someone presses Escape with unsaved work. Which event do I listen for and call preventDefault on to keep it open?"
+  },
+  {
+    "role": "assistant",
+    "content": "For a native `<dialog>`, listen for the **`cancel`** event. The browser fires it when Escape is pressed, and calling `event.preventDefault()` keeps the dialog open:\n\n```js\nconst dialog = document.querySelector('tp-dialog'); // or your dialog element\n\ndialog.addEventListener('cancel', (event) => {\n  if (hasUnsavedChanges()) {\n    event.preventDefault();\n    // optionally show a \"discard changes?\" prompt here\n  }\n});\n```\n\nI haven't checked Taproot's dialog source, so I can't confirm whether its component forwards this event unchanged or fires a custom event. If `cancel` doesn't fire on the element, look at the component's docs or source for its close-request event. If you point me to the Taproot dialog file in `/tmp/taproot-eval-project`, I can verify it.\n\n```json\n{\"event\": \"cancel\"}\n```"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Checkout offers three shipping speeds and I want people to compare them all at a glance before picking one. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm which Taproot component to use from here. I haven't looked at the Taproot source or docs for this project, so I don't know its exact component names. Taproot may offer a radio group, selectable cards, or a table, but I'd be guessing at the names.\n\nFor this pattern, the best fit is a **selectable card group**: three side-by-side cards, each showing the speed, price, and delivery window, with one selectable. Users can compare all three at once and pick one. A plain radio list would hide the comparison, and a table would make selection less obvious.\n\nIf you point me to the Taproot package or its docs, or let me search the project's `node_modules` or design-system folder, I can find the exact component name and wire it into checkout.\n\n```json\n{\"components\": []}\n```"
+  }
+]

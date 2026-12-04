@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Our signup form has a 'send me product news' option that gets saved with everything else when they press Create account. Which Taproot component fits that option?"
+  },
+  {
+    "role": "assistant",
+    "content": "For a \"send me product news\" opt-in that's saved with the rest of the signup form, the best fit is a **checkbox**, not a switch. Checkboxes are the standard control for an optional consent choice inside a form that's submitted together, and a switch usually implies an immediate setting change. I haven't checked this against your project's Taproot version, so confirm the exact name in your component docs or import path. Leave the box unchecked by default so the opt-in is explicit, and keep the label specific, such as \"Send me product news,\" so the user knows what they're agreeing to.\n\n{\"components\": [\"component.checkbox\"]}"
+  }
+]

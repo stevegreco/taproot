@@ -1,0 +1,41 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: rule, level. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "A designer wants clicking outside a Taproot dialog to close it. Which rule covers that? Give its address and level."
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"dialog close when clicking outside (dismiss on outside click / light dismiss)\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.dialog — Dialog: Use Dialog for a focused task or confirmation that temporarily blocks the surrounding view.\n  → get component.dialog with implementation one of \"web\", \"react\"\n- component.tooltip — Tooltip: Use Tooltip to show the name of an icon-only control when a person points at it or focuses it.\n  → get component.tooltip with implementation \"web\"\n- component.alert — Alert: Use Alert for a short status message in the flow of the page, announced only when you ask.\n  → get component.alert with implementation \"web\""
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__rules",
+    "content": "{\n  \"query\": \"outside\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- **MUST** component.card#one-destination: With a destination, the title is the card's one link. Activating the title, or pointer activation anywhere on the surface outside the actions, follows the destination. The surface is not a separate tab stop.\n- **MUST** component.slider#value-in-range: The value is always between min and max and lands on a step. A value given outside the range moves to the nearest end, and a value between steps moves to the nearest step.\n- **MUST** component.slider#programmatic-no-events: Setting the value from outside, or a form reset, does not report input or change."
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__rules",
+    "content": "{\n  \"id\": \"component.dialog\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- **MUST** component.dialog#visible-title: Supply a visible title that names the task or decision.\n- **MUST** component.dialog#explicit-exit: Provide an explicit cancel or close action, including when standard dismissal is disabled.\n- **MUST** component.dialog#modal-background: While open, prevent interaction with the surrounding view.\n- **MUST** component.dialog#initial-focus: Move focus inside on opening. Focus the title by default so opening cannot accidentally activate a destructive choice. Consumers may designate a suitable control for initial focus.\n- **MUST** component.dialog#contain-focus: Forward and reverse sequential focus navigation stay within the open dialog.\n- **MUST** component.dialog#restore-focus: On close, return focus to the element that had it before opening if that element still exists and can receive focus. Otherwise the consumer chooses a logical next workflow position.\n- **MUST** component.dialog#cancellation: An unhandled Escape or standard platform cancel gesture requests dismissal only when dismissible is true. Preventing the cancel event leaves the dialog open. Controls within the dialog may consume Escape for their own interaction, and Escape during text composition does not request dismissal. Dismissal affects only the active modal conversation. Clicking the backdrop never closes the dialog.\n- **MUST** component.dialog#close-notification: Report close once after each open dialog closes. Closing an already closed dialog does nothing.\n- **MUST** component.dialog#content-scroll: Keep the dialog within the available viewport, allow overflowing dialog content to scroll, and prevent scrolling the surrounding view while open.\n- **MUST** component.dialog#accessible-modal: Expose dialog role, modal state, title, and any supplied description to assistive technology.\n- **MUST** component.dialog#visible-focus (extends guideline.accessibility#visible-focus): Keyboard focus is visibly indicated, including when the title receives initial focus.\n  - Applies when: A part of the component takes keyboard focus.\n- **MUST** guideline.accessibility#forced-colors: Under forced colors, every boundary, indicator, and focus ring that carries meaning stays visible, and each state stays distinguishable without the theme's colors.\n- **MUST** guideline.accessibility#not-color-alone: Meaning never depends on color alone. Text, shape, or position carries it too.\n- **SHOULD** component.dialog#action-emphasis: Assign emphasis to actions by consequence and importance.\n\nRationale, references, and examples are left out. Call `get` with a rule address, such as component.dialog#action-emphasis, to read it in full."
+  },
+  {
+    "role": "assistant",
+    "content": "The rule is **`component.dialog#cancellation`**, level **MUST**. It says that clicking the backdrop never closes the dialog. Dismissal comes only from an unhandled Escape or the platform cancel gesture, and only when `dismissible` is true.\n\nSo the designer's request conflicts with the spec. A dialog can still close on outside click only if the spec is changed. Otherwise, the close path should be an explicit cancel or close action, which `component.dialog#explicit-exit` (MUST) requires anyway.\n\n```json\n{\"rule\": \"component.dialog#cancellation\", \"level\": \"MUST\"}\n```"
+  }
+]

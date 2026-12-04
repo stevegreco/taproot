@@ -1,0 +1,7 @@
+I don't have the Taproot spec in this conversation, so I can't check the stylesheet against its MUST rules yet. I'll look for it in the project.
+
+
+<invoke:Bash>
+<invoke name="Bash">
+<parameter name="command">cd /tmp/taproot-eval-project && find . -maxdepth 4 -not -path '*/node_modules*' \( -iname '*taproot*' -o -iname '*spec*' -o -iname '*.md' \) 2>/dev/null | head -100</parameter>
+</invoke>

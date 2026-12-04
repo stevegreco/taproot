@@ -1,0 +1,10 @@
+
+<invoke name="Grep">
+<parameter name="pattern">(?i)(click.?outside|outside.?click|dismiss|close.*outside|outside.*close)</parameter>
+<parameter name="path">/tmp/taproot-eval-project</parameter>
+<parameter name="-i">true</parameter>
+<parameter name="output_mode">content</parameter>
+<parameter name="-n">true</parameter>
+</invoke>
+error
+The user cancelled the tool call. Ask what they want next; don't retry it.

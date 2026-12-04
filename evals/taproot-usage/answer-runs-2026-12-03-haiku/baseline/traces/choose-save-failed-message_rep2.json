@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "When saving a form fails I want to show 'We couldn't save your changes' above the form with a Try again action. It shouldn't stop them from using the page. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "Use an **Alert** in its error variant, placed above the form, with the \"Try again\" button as its action. An inline alert doesn't block the page the way a Dialog or Modal would, and it stays visible until the user resolves it, unlike a Toast, which disappears on its own.\n\nI haven't checked the Taproot package in this project, so the exact component name and props may differ. If you want, I can search the project's Taproot sources or docs to confirm.\n\n{\"components\": [\"component.alert\"]}"
+  }
+]

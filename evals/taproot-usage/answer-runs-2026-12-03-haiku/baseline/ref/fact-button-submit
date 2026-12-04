@@ -1,0 +1,6 @@
+I'll check the project's Taproot sources for the button's submit attribute rather than guess.
+
+
+<reference>
+Search /tmp/taproot-eval-project for Taproot button components and any documented attributes related to form submission (for example `type="submit"`, `form-submit`, or `submit`). Look in source files, docs, READMEs, and any node_modules or vendored Taproot packages.
+</reference>

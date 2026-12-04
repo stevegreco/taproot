@@ -1,0 +1,13 @@
+A progress bar is the usual fit for "X of N rows done." I haven't checked your project's Taproot version, so the component name below is my best guess. Confirm it against your installed Taproot docs or exports.
+
+Basic approach:
+
+- Use a determinate progress bar with `value = done` and `max = total`, so the bar fills as rows complete.
+- Add a text label such as `1,240 of 5,000 rows imported (25%)` next to it, so the numbers are readable without the bar.
+- If the total isn't known yet, such as while the CSV is still being parsed, use an indeterminate state instead of a bar stuck at 0%.
+- Update the value as each batch of rows finishes, not per row, to avoid unnecessary re-renders on large files.
+- Announce the progress to assistive tech. Most progress components set `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax`. If yours doesn't, add them yourself.
+
+If you share the file where the import UI lives, I can wire it up with the actual Taproot API.
+
+{"components": ["component.progress"]}

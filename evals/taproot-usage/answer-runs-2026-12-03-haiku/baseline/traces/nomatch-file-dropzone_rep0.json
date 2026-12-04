@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I want a drag-and-drop area for uploading files. Which Taproot component does that?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm which Taproot component handles drag-and-drop uploads. I don't have a reliable list of Taproot's components, and I haven't looked through the project yet. I'd rather not guess a component name that may not exist.\n\nTo find out, you could:\n- Search the Taproot package in `node_modules` or the docs for \"upload,\" \"dropzone,\" or \"file input.\"\n- Check the design system's component index or Storybook, if the project has one.\n\nIf you can share the component list or the Taproot docs, or point me to the directory where Taproot is installed, I can find the right component and show you how to use it.\n\n{\"components\": []}"
+  }
+]

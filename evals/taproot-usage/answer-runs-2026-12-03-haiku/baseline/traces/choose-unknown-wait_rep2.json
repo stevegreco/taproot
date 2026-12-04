@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Search results come back from the server and we have no idea how long that takes. What Taproot component shows we're working on it?"
+  },
+  {
+    "role": "assistant",
+    "content": "I haven't checked this project's Taproot component library yet, so I can't confirm which components it ships. For server search with unknown latency, the usual choice is a **loading indicator** (a spinner or indeterminate progress bar) shown while the request is pending. If the result layout is predictable, a **skeleton** placeholder can also work, since it reduces layout shift when results arrive.\n\nIf you want, I can search the project's Taproot imports and component definitions to find the exact names and use the right one in your search UI.\n\n{\"components\": [\"component.spinner\"]}"
+  }
+]

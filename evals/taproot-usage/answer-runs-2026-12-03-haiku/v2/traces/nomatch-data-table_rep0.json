@@ -1,0 +1,59 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I need a data table with sortable columns and pagination. Which Taproot component is that?"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"data table with sortable columns and pagination\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.table — Table: Use Table to show records in rows and columns, so people can scan, compare, and find values across many items.\n  → get component.table"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"pagination\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "No results for \"pagination\". Try other words, browse with the `list` tool, or read guideline.compose-or-propose to compose or propose one."
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__get",
+    "content": "{\n  \"target\": \"component.table\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "# Table\n\nUse Table to show records in rows and columns, so people can scan, compare, and find values across many items.\n\n**Status: draft.** Still being specified. A draft component has no implementation yet, so do not build with it.\n\nRows of records with the same fields, arranged in labeled columns. Each row is one record and each column is one field, so a value is read by its row and its column header together.\n\n## When to use\n\n- List records that share the same fields, such as invoices, users, or files, so people can compare them down a column.\n- Show a record's values where people look up one value by two labels, such as a price by plan and by feature.\n\n## When not to use\n\n- Show a few subjects that each need media, a summary, or their own actions, more than shared fields. Use [Card](component.card) instead. Cards give each subject room of its own. A table only helps when the items share fields that people compare down a column.\n- Arrange content side by side for layout, such as a form beside a preview. Instead: Product layout styled with semantic tokens. A table tells assistive technology that cells relate by row and column. Layout content has no such relation, so reading it as a table misleads.\n- Show the label and value pairs of one record. Instead: A list of labels and values in product markup. One record has no rows to compare. A two-column table adds headers that say nothing.\n- Edit values in place cell by cell, as in a spreadsheet. Instead: A data grid, which the system does not have yet. Editing cells needs a composite keyboard model that moves focus between cells. A table keeps the page's normal reading and focus order.\n\n## Anatomy\n\n| Part | Role | Description |\n| --- | --- | --- |\n| container | container | The whole table, with its caption, header row, and body. Scrolls sideways on its own when the columns are wider than the space. |\n| caption | label | Names what the table lists. It is the table's accessible name, shown or hidden. |\n| header-row | container | The row of column headers, above the body. |\n| column-header | label | Names one column, and labels every cell below it. |\n| body | container | The rows of records, below the header row. |\n| row | container | One record, as a cell for each column in column order. |\n| row-header | label | Optional first cell of a row that names the record, such as an invoice number, and labels the other cells in its row. |\n| cell | container | One value of one record. Holds text, or a small component such as a Badge or a Link. |\n\n## Rules\n\nIncludes the rules of guideline.accessibility, which this component follows. Cite each rule by the address shown.\n\n### Behavior\n\n- **MUST** guideline.accessibility#not-a-control: The component is not focusable and does not activate.\n  - Applies when: The component is not interactive.\n\n### Accessibility\n\n- **MUST** guideline.accessibility#visible-focus: Keyboard focus is visibly indicated on every focusable part, in every variant and state.\n  - Applies when: A part of the component takes keyboard focus.\n- **MUST** guideline.accessibility#forced-colors: Under forced colors, every boundary, indicator, and focus ring that carries meaning stays visible, and each state stays distinguishable without the theme's colors.\n- **MUST** guideline.accessibility#not-color-alone: Meaning never depends on color alone. Text, shape, or position carries it too.\n\n## Links\n\n### alternative\n\n- [Card](component.card) — Show a few subjects that each need media, a summary, or their own actions, more than shared fields. Cards give each subject room of its own. A table only helps when the items share fields that people compare down a column.\n\n### follows\n\n- [Accessibility](guideline.accessibility)\n- [Compose or propose](guideline.compose-or-propose)\n\n### related\n\n- [Card](component.card)\n"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__links",
+    "content": "{\n  \"id\": \"component.table\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "## alternative\n\n- component.card: Show a few subjects that each need media, a summary, or their own actions, more than shared fields. (Cards give each subject room of its own. A table only helps when the items share fields that people compare down a column.)\n\n## follows\n\n- guideline.accessibility\n- guideline.compose-or-propose\n\n## related\n\n- component.card"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__get",
+    "content": "{\n  \"target\": \"guideline.compose-or-propose\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "# Compose or propose\n\nCompose a new interface need from tokens and existing components first, and open an issue or RFC only when the system itself has to change.\n\nMost interface needs are met by composing what the system already publishes. Change the system\nonly when composition cannot express the need without copying or overriding a component.\n\n## Compose first\n\nWork through these in order and stop at the first one that meets the need:\n\n1. A published variant, size, or parameter of an existing component.\n2. Existing components placed together in product markup, such as a Badge beside a Button or a\n   Link after an action group.\n3. Product layout and chrome styled with semantic tokens. Use a primitive token only when no\n   semantic role expresses the choice.\n\nA composition that meets the need stays in product code. It does not need an issue, a record, or\na review.\n\n## Do not fork a component\n\nComposition stops being composition when product code rebuilds what a component owns. Do not:\n\n- Copy a component's styles or structure to make a variant that the contract does not publish.\n- Restyle a component's internal parts, or override the tokens it reads, to create a variant,\n  state, or size the contract does not publish.\n- Define component tokens in product code.\n- Use one component to do another's job, such as a Badge as a control or a Link styled as a\n  Button. The action hierarchy pattern says which control fits which job.\n- Rebuild a component's states, focus ring, or accessible name handling in a new element.\n\nWhen one of these is the only way to meet the need, the system is missing something. Propose it.\n\n## Propose a change\n\nOpen an issue on the design system when the change fits the components and tokens it already has:\n\n- A variant, size, or parameter on an existing component.\n- A bug in a component, one of its implementations, a token, or its documentation.\n- A composition used in more than one place that should become a pattern.\n- A new component whose behavior comes from a standard platform control plus tokens, such as an\n  icon or a field shell.\n\nSome changes alter how the system works, not only what it contains. Say so in the issue, so the\ndesign question is settled before anyone writes code:\n\n- A component that owns focus management, an overlay, or a composite keyboard model, such as a\n  Dialog, Select, Menu, or Tabs.\n- A new token tier, or a semantic role category that does not exist yet.\n\n## Links\n\n### followed-by\n\n- [Accordion](component.accordion)\n- [Alert](component.alert)\n- [Avatar](component.avatar)\n- [Card](component.card)\n- [Dialog](component.dialog)\n- [Divider](component.divider)\n- [Menu](component.menu)\n- [Progress bar](component.progress-bar)\n- [Radio group](component.radio-group)\n- [Select](component.select)\n- [Slider](component.slider)\n- [Spinner](component.spinner)\n- [Switch](component.switch)\n- [Table](component.table)\n- [Tabs](component.tabs)\n- [Text area](component.text-area)\n- [Text field](component.text-field)\n- [Tooltip](component.tooltip)\n\n### related\n\n- [Badge](component.badge)\n- [Button](component.button)\n- [Page setup](guideline.page-setup)\n- [Action hierarchy](pattern.action-hierarchy)\n"
+  },
+  {
+    "role": "assistant",
+    "content": "The Taproot component for this is **Table** (`component.table`). It is a good fit for the data, but it does not cover sorting or pagination yet, and it can't be built with today.\n\n- **Draft status:** Table is marked draft, which means it has no implementation yet. Don't build with it until it's stable.\n- **No sorting or pagination in the contract:** The anatomy covers the container, caption, header row, column headers, body, rows, and cells. It doesn't specify sort or page controls. Searching for \"pagination\" returned no component.\n- **Composing it:** Under Taproot's compose-first guidance, you'd put the controls in product markup. Sort controls would sit inside the column headers, and page controls would go below the table. Those controls would likely be Buttons (`component.button`), but I haven't read the Button contract, so check it before you build.\n- **Proposing it:** If you want sorting or pagination to be part of the system, open an issue on the design system. Pagination and sort state are behavior questions, so describe the design in the issue before writing code.\n\n{\"components\": [\"component.table\", \"component.button\"]}"
+  }
+]

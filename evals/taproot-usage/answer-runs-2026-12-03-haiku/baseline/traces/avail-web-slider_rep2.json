@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: available, tag. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Is there a Taproot slider web component I can use today? If so, what's its tag name?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm from here. I haven't searched `/tmp/taproot-eval-project` or checked the Taproot package, so I don't know whether a slider component exists or what its tag would be. Guessing a tag name like `<tp-slider>` could send you to a component that doesn't exist.\n\nTo find out, I can search the project's dependencies and source for a slider component, or check the Taproot docs or changelog if you point me to them. If you'd rather check yourself, look for \"slider\" or \"range\" in the component list in the Taproot docs, or in the package's `custom-elements.json` if it ships one.\n\n```json\n{\"available\": null, \"tag\": null}\n```"
+  }
+]

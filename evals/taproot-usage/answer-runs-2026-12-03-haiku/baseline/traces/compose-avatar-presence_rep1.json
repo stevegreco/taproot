@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I want to show a person's picture and whether they're online. Which Taproot components do I use?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm the exact Taproot component names from here. I haven't read the Taproot source or docs in this project, and I don't want to guess names that may not exist.\n\nThe usual pattern in design systems is an **avatar** component that renders the picture, with a **status indicator** (often a dot or badge) layered on top for online/offline. Taproot may name these differently, or combine them into one component.\n\nTo find the right ones, I can search the project for Taproot's package or component exports, or check its docs or Storybook. If you tell me where the Taproot package lives, I'll look there.\n\n{\"components\": []}"
+  }
+]

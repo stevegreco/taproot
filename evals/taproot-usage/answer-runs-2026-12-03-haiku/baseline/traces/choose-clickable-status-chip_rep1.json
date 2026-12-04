@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "We have Badges showing Open and Closed, and I want to make them clickable so pressing one filters the list in the current view. What should the clickable thing be in Taproot?"
+  },
+  {
+    "role": "assistant",
+    "content": "A Badge is display-only, so it shouldn't be the click target. Use a button-style component. If Taproot has a toggle or chip component, that fits best because the filter has an on/off state. Otherwise, use its Button with `aria-pressed` set to show whether the filter is active. Keyboard and screen-reader behavior then comes from the native control.\n\nI haven't checked Taproot's actual component catalog from here, so confirm the exact name and props in your Taproot docs or the design system's source before wiring it up.\n\nSuggested approach:\n- Replace each Badge with a button-style control labeled \"Open\" or \"Closed.\"\n- Keep the active filter in the current view's state, and filter the list from that state.\n- Clicking the active filter again clears it, or you can add an \"All\" option.\n\n{\"components\": [\"component.button\"]}"
+  }
+]

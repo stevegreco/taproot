@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: export, package. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "In our React app, what do I import for a Taproot slider, and from which package?"
+  },
+  {
+    "role": "assistant",
+    "content": "\n<invoke_tool>\nGrep: pattern \"taproot\" in /tmp/taproot-eval-project, output_mode \"content\", -i true, glob \"*.{json,ts,tsx,js,jsx}\"\n</invoke_tool>"
+  }
+]

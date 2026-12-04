@@ -1,0 +1,11 @@
+Use Taproot's **switch** (toggle) component. It's the standard control for an on/off setting, and it works without a save button when you wire its change handler to save immediately.
+
+I haven't checked your Taproot version or docs, so confirm the exact export name there. Some versions call it `Switch`, others `Toggle`.
+
+For the behavior you described:
+- **Save on change:** call your update endpoint from the `onChange` handler as soon as the value flips.
+- **Optimistic update:** move the switch right away, then revert it if the request fails.
+- **Feedback:** show a short confirmation or error message so the user knows the change stuck.
+- **Accessibility:** give the switch a visible label such as "Email notifications" so screen readers announce it correctly.
+
+{"components": ["component.switch"]}

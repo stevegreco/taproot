@@ -1,0 +1,32 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Our signup form has a 'send me product news' option that gets saved with everything else when they press Create account. Which Taproot component fits that option?"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"checkbox opt-in option in a form\"\n}"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"switch toggle on/off setting\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.checkbox — Checkbox: Use Checkbox to turn one independent option on or off, with a label, hint, and error.\n  → get component.checkbox with implementation one of \"web\", \"react\"\n- component.radio-group — Radio group: Use Radio group to choose exactly one option from a short visible list.\n  → get component.radio-group with implementation \"web\"\n- pattern.form-field — Form field: Give every form control the same label, hint, error, required, disabled, and form behavior.\n  → get pattern.form-field"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.switch — Switch: Use Switch to turn a setting on or off and apply the change immediately.\n  → get component.switch with implementation one of \"web\", \"react\"\n- component.checkbox — Checkbox: Use Checkbox to turn one independent option on or off, with a label, hint, and error.\n  → get component.checkbox with implementation one of \"web\", \"react\""
+  },
+  {
+    "role": "assistant",
+    "content": "**Use Checkbox** (`component.checkbox`), not Switch.\n\n- **Checkbox** turns one independent option on or off, with a label, hint, and error. It fits an option that is saved with the rest of the form when the user presses Create account.\n- **Switch** turns a setting on or off and applies the change immediately. Your opt-in isn't applied until submit, so a Switch would set the wrong expectation.\n\nI took the summaries from search and did not open the full checkbox record, so I haven't checked its rules. Run `get component.checkbox --impl web` (or `--impl react`) before you build it.\n\n{\"components\": [\"component.checkbox\"]}"
+  }
+]

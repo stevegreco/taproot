@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: attribute, value. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Using the web components, how do I make a Taproot button submit its form? Give me the exact attribute and value."
+  },
+  {
+    "role": "assistant",
+    "content": "I haven't checked this against the Taproot source or docs in this project, so treat this as the standard web component pattern rather than confirmed Taproot behavior. Taproot buttons are typically rendered as native `<button>` elements, and a native button inside a `<form>` submits it when its `type` is `submit`:\n\n```html\n<form action=\"/save\" method=\"post\">\n  <taproot-button type=\"submit\">Save</taproot-button>\n</form>\n```\n\nIf your Taproot button renders a native `<button>` inside its shadow root, the `type` attribute may need to be forwarded or the component may need a `form` or `submit` property instead. I can check the component's source in `/tmp/taproot-eval-project` to confirm the exact attribute.\n\n```json\n{\"attribute\": \"type\", \"value\": \"submit\"}\n```"
+  }
+]

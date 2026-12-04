@@ -1,0 +1,3 @@
+Use an inline **Alert** (error variant) placed above the form, with a **Try again** button inside it. An inline alert doesn't block the page, so the user can keep editing and navigating. I haven't checked this against your project's Taproot version, so confirm the exact name and the error variant in its docs or exports before you rely on it.
+
+{"components": ["component.alert"]}

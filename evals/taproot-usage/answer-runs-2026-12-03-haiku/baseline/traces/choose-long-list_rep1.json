@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I need a country field on an address form, about 200 countries, and people can only pick one. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm from here which Taproot components this project has, so I'd rather not name one and risk a wrong import. For a single-choice field with about 200 options, the usual pattern is a searchable select (combobox), so users can type to filter instead of scrolling a long list. A plain native dropdown also works but is harder to use at that length.\n\nIf you point me to the Taproot package or its component docs, or let me search the repo for the component index, I can confirm the exact name and show how to wire up the country list.\n\n{\"components\": []}"
+  }
+]

@@ -1,0 +1,6 @@
+Picking up with a smaller search. The earlier calls returned nothing, so I'll check whether the project directory has any files at all.
+
+
+<invoke_tool name="Bash">
+<parameter name="command">cd /tmp/taproot-eval-project 2>/dev/null && find . -maxdepth 3 -not -path '*/node_modules*' -not -path '*/.git/*' | head -50; echo "exit=$?"</parameter>
+</invoke>

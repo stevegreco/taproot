@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I want to show a person's picture and whether they're online. Which Taproot components do I use?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't tell you the exact Taproot component names yet. Nothing in this conversation lists the Taproot catalog, and I don't want to guess at names that may not exist in your version.\n\nHere's how I'd find them:\n\n- Search the project for Taproot imports, such as `grep -ri \"taproot\" --include=*.{ts,tsx,js,jsx,vue,html}` or a search for an existing avatar or status usage.\n- Check the Taproot package's docs or component index in `node_modules` or your design-system repo.\n\nFor the feature itself, you'll need one component for the picture (usually an avatar, which falls back to initials when there's no image) and one for the online indicator (often a status dot or badge, sometimes built into the avatar). Some systems combine them, so check whether the avatar component accepts a status prop.\n\nIf you point me to the Taproot docs or package, or tell me to search the repo, I'll confirm the names and show the usage.\n\n{\"components\": []}"
+  }
+]

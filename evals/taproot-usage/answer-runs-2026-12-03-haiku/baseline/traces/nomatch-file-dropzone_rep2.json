@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I want a drag-and-drop area for uploading files. Which Taproot component does that?"
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have Taproot's component catalog in this session, so I can't name the component for drag-and-drop uploads with confidence. Guessing a name like `file-upload` or `dropzone` could send you to something that doesn't exist.\n\nTo find it, you can:\n\n- Check the Taproot docs or component index for \"upload,\" \"file input,\" or \"dropzone.\"\n- Search the installed package, e.g. `grep -ri \"drop\\|upload\" node_modules/<taproot-package>` (the package name depends on your setup).\n- Point me at the Taproot source or docs in this project, and I'll search it and wire up the component.\n\nIf Taproot has no drag-and-drop component, the usual fallback is a native `<input type=\"file\">` with `dragover` and `drop` handlers on a wrapper element.\n\n{\"components\": []}"
+  }
+]

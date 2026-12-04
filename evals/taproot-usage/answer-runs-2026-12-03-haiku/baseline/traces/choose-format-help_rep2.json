@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I want a little tooltip explaining the required password format on our password field. Is that right in Taproot, or which component should carry that help?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't verify this against your Taproot version from here, so treat this as a likely answer rather than a confirmed one. Taproot probably has a tooltip component for a short hint like this, and a form field component that accepts helper or description text. A password format explanation is usually better as visible helper text under the field than as a tooltip, since tooltips are hidden until hover or focus and don't work well on touch screens or for keyboard users who need the requirements before they type. If you want the tooltip anyway, attach it to an info icon next to the label and make sure it can be reached by keyboard and read by screen readers.\n\nTo confirm, check the Taproot docs or the component index in your installed package for the exact names and props, especially whether the field component has a `helperText` or `description` slot. If you tell me where Taproot is installed, or paste the component list, I can look at the exact API and wire it up.\n\n{\"components\": [\"component.tooltip\"]}"
+  }
+]

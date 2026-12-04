@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Checkout offers three shipping speeds and I want people to compare them all at a glance before picking one. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "For side-by-side comparison of three shipping speeds, use a **table** component. Put speed, price, estimated delivery date, and carrier in columns, with one row per option. A radio-style selection in the first column or a \"Select\" button per row lets people choose from the same view.\n\nIf you want a more visual layout on mobile, a **card group** with one card per option also works, but cards make it harder to scan the differences.\n\nI haven't checked this project's Taproot component library, so the exact name may differ. I can search the repo for the table and radio/card components if you want me to confirm.\n\n{\"components\": [\"component.table\"]}"
+  }
+]

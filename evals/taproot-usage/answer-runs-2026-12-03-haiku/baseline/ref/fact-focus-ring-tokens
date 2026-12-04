@@ -1,0 +1,11 @@
+I couldn't find the focus ring tokens. Every search and listing I ran returned no output, so I can't tell whether the project has them or where they're defined. I haven't guessed token names, since a made-up name would look authoritative and be wrong.
+
+Next steps:
+- Tell me where the Taproot tokens live (for example, a `tokens/` directory or a JSON/CSS export), and I'll search there.
+- Or I can retry the search on `/tmp/taproot-eval-project` if you think the directory was temporarily unavailable.
+
+Once I can read the token source, I'll list the width and offset tokens and check which components consume them.
+
+```json
+{"width_token": null, "offset_token": null}
+```

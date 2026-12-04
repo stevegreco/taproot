@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: attribute, value. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Using the web components, how do I make a Taproot button submit its form? Give me the exact attribute and value."
+  },
+  {
+    "role": "assistant",
+    "content": "I haven't checked the Taproot source or docs in this project, so I can't confirm its exact attribute. If Taproot buttons follow the standard form-associated pattern used by most web component libraries, the attribute is `type` with the value `submit`:\n\n```html\n<form action=\"/save\" method=\"post\">\n  <input name=\"email\" />\n  <taproot-button type=\"submit\">Save</taproot-button>\n</form>\n```\n\nIf the button sits outside the form, you can associate it by id with the `form` attribute, assuming Taproot supports it:\n\n```html\n<form id=\"signup\" action=\"/save\" method=\"post\">...</form>\n<taproot-button type=\"submit\" form=\"signup\">Save</taproot-button>\n```\n\nTo confirm, I can search the project's Taproot package or docs for the button's documented `type` and `form` properties.\n\n{\"attribute\": \"type\", \"value\": \"submit\"}"
+  }
+]

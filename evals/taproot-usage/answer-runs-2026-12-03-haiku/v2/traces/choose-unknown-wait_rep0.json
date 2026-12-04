@@ -1,0 +1,32 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Search results come back from the server and we have no idea how long that takes. What Taproot component shows we're working on it?"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"loading indicator while content or search results are pending\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.spinner — Spinner: Use Spinner to show that something is loading or working when you cannot say how long it will take.\n  → get component.spinner with implementation \"web\"\n- component.progress-bar — Progress bar: Use Progress bar to show how much of a task is done when you can measure it, such as an upload or a multi-step setup.\n  → get component.progress-bar with implementation \"web\"\n- component.alert — Alert: Use Alert for a short status message in the flow of the page, announced only when you ask.\n  → get component.alert with implementation \"web\""
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"progress indicator spinner\",\n  \"type\": \"component\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.spinner — Spinner: Use Spinner to show that something is loading or working when you cannot say how long it will take.\n  → get component.spinner with implementation \"web\"\n- component.progress-bar — Progress bar: Use Progress bar to show how much of a task is done when you can measure it, such as an upload or a multi-step setup.\n  → get component.progress-bar with implementation \"web\""
+  },
+  {
+    "role": "assistant",
+    "content": "Use **Spinner** (`component.spinner`). Its description is \"show that something is loading or working when you cannot say how long it will take,\" which matches a server search with unknown latency.\n\n**Progress bar** is the wrong choice here. It shows how much of a task is done, so it needs a measurable amount of progress that we don't have.\n\n{\"components\": [\"component.spinner\"]}"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system. Its CLI is at node_modules/.bin/taproot, and `node_modules/.bin/taproot help agents` explains how to use it.\n\nEnd your reply with one line of JSON with exactly these keys: rule. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Review this excerpt from the Taproot web component ds-dialog (openDialogs is a per-document list of open ds-dialog elements, newest last) against the Taproot spec, as if it were about to merge. Does it break a Taproot MUST rule? If it does, give the rule's address; if it breaks none, give null.\n\n```js\nroot.innerHTML = `<dialog part=\"dialog\" aria-labelledby=\"title\" aria-modal=\"true\">\n  // …\n    if (this.description) this.#dialog.setAttribute(\"aria-describedby\", \"description\");\n    else this.#dialog.removeAttribute(\"aria-describedby\");\n    if (this.open && !this.hidden && this.isConnected) {\n      if (this.#dialog.open) return;\n      this.#previousFocus = deepestFocus(this.ownerDocument);\n      this.#dialog.showModal();\n      this.#wasOpen = true;\n      this.#lockScroll();\n      this.ownerDocument.addEventListener(\"keydown\", this.#onKeydown, true);\n      const initial = this.querySelector(\"[autofocus]\");\n      (initial ?? this.#title).focus({ preventScroll: true });\n    } else if (this.#dialog.open) {\n      this.#dialog.close();\n      this.#finishClose();\n    }\n  }\n\n  #requestCancel() {\n    if (!this.dismissible) return;\n    if (\n      this.dispatchEvent(new Event(\"cancel\", { cancelable: true, bubbles: true, composed: true }))\n    )\n      this.close();\n  }\n\n  #onKeydown = (event) => {\n    if (!this.#dialog.open) return;\n    if (event.key === \"Escape\") {\n      // Chromium can emit a noncancelable native cancel without recent user activation.\n      // Stop the keyboard default first, then apply our cancelable dismissal contract.\n      event.preventDefault();\n      this.#requestCancel();\n      return;\n    }\n```"
+  },
+  {
+    "role": "assistant",
+    "content": "I'll check the Taproot agent guide and find the spec before judging the excerpt."
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"node_modules/.bin/taproot help agents 2>&1; echo \\\"---\\\"; ls -la /tmp/taproot-eval-project\",\n  \"description\": \"Show Taproot agent help and list project files\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "The design system spec holds records: components, patterns, guidelines, and examples. A component\nis a technology-neutral contract (anatomy, parameters, states, rules, tokens), not framework code.\nImplement it in whatever technology the project uses.\n\n- Use the `taproot` CLI when you have a terminal, and the `taproot` MCP server when you\n  do not. Run the CLI from an installed copy, never an `npx` download per call: in this repository,\n  `node packages/spec/bin/taproot.js`; in a project that depends on the package,\n  `node_modules/.bin/taproot`.\n- Start with `search` to choose a component, then `get` it and follow its links: `alternative` for\n  when it is the wrong choice, `follows` for the patterns and guidelines it applies, `examples` for\n  worked usage.\n- Use `rules` to review work, and cite each rule by its address (for example\n  `component.button#label-describes-result`) with its level (MUST, SHOULD, MAY). A component's\n  rules include those of the patterns and guidelines it follows, at their own addresses (for\n  example `pattern.form-field#error-blocks-submit`).\n- Use `tokens` for the design tokens a component part uses in a variant or state. Add `--resolve`\n  (MCP: `resolve`) for values. Use `format` for what records do not repeat: the system-wide\n  constants, such as border width and focus-ring width and offset, with their tokens.\n- Before writing code, `get` the component with the implementation for your technology:\n  `--impl web` for web components, `--impl react` for React (MCP: `implementation`). It gives the\n  package, what to import, and the attribute or prop that implements each parameter. Never derive\n  those names from parameter names. Once per project, read `setup --impl <name>` (MCP: `setup`)\n  for what every component shares: installing the package, loading its styles, and fonts.\n- Components style only themselves. Before building a page, `get guideline.page-setup` for the\n  page's base font, text color, background, and heading recipes, and load the base stylesheet it\n  names when your technology has one.\n- For several lookups, run them in one `batch` with the CLI (for example\n  `taproot batch --command \"get button --impl web\" --command \"tokens button\"`), or make the\n  tool calls in parallel on the MCP server.\n---\ntotal 44\ndrwxr-xr-x  5 root root  4096 Dec  3 21:58 .\ndrwxrwxrwt 27 root root  4096 Dec  3 22:05 ..\ndrwxr-xr-x  2 root root  4096 Dec  3 21:58 .tarballs\ndrwxr-xr-x  5 root root  4096 Dec  3 21:58 node_modules\n-rw-r--r--  1 root root   389 Dec  3 21:58 package.json\n-rw-r--r--  1 root root 15084 Dec  3 21:58 pnpm-lock.yaml\ndrwxr-xr-x  2 root root  4096 Dec  3 21:58 react-implementation\n-rw-r--r--  1 root root  1788 Dec  3 21:58 spec.config.json"
+  },
+  {
+    "role": "assistant",
+    "content": "The guide says to use `rules` to review and cite addresses. I'll look up the dialog component's rules and its web implementation."
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"T=node_modules/.bin/taproot; $T search dialog 2>&1; echo \\\"---RULES---\\\"; $T rules dialog 2>&1; echo \\\"---GET---\\\"; $T get dialog --impl web 2>&1 | head -150\",\n  \"description\": \"Search dialog component, then show its rules and web implementation\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "Permission to use Bash has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead of cat. But you *should not* attempt to work around this denial in malicious ways, e.g. do not use your ability to run tests to execute non-test actions. You should only try to work around this restriction in reasonable ways that do not attempt to bypass the intent behind this denial. If you believe this capability is essential to complete the user's request, STOP and explain to the user what you were trying to do and why you need this permission. Let the user decide how to proceed."
+  },
+  {
+    "role": "assistant",
+    "content": "I couldn't finish the review. The Bash tool was denied for the Taproot CLI call, and that's the only tool I have for reading the spec. So I have not looked up the dialog rules, and I can't say whether the excerpt breaks a MUST rule.\n\nWhat I had already established: the CLI's agent guide says to review with `taproot rules <component>` and cite each rule by its address and level. The project has no git repository and a `node_modules/.bin/taproot` binary.\n\nWhat I would have run, once Bash is available again:\n\n1. `node_modules/.bin/taproot search dialog`\n2. `node_modules/.bin/taproot rules dialog`, which lists the component's rules plus those from the patterns and guidelines it follows.\n3. `node_modules/.bin/taproot get dialog --impl web`, to compare the excerpt's `aria-labelledby`, `aria-describedby`, `aria-modal`, focus, and Escape/cancel handling with the spec.\n\nI'm not going to guess a rule address from the code, since a made-up citation would be worse than none. If you re-enable the Bash permission (or run those three commands yourself and paste the output), I'll finish the review and cite the exact rule addresses and levels.\n\n```json\n{\"rule\": null}\n```\n\nThe `null` is a placeholder for \"not determined,\" not a finding that nothing breaks."
+  }
+]

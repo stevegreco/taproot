@@ -1,0 +1,9 @@
+I can't give you a verdict yet. The Taproot spec isn't in this conversation, and I haven't opened the project directory to find it, so I can't check the stylesheet against any MUST rule or cite an address.
+
+I can say that the stylesheet is internally consistent. The variant and size rules remap the `--_*` tokens, `.button` consumes them, and the disabled state resolves per variant, as its comment describes. Nothing in it is an obvious violation, but that is not the same as passing the spec.
+
+To finish the review, I can search `/tmp/taproot-eval-project` for the spec (for example `*taproot*`, `*spec*`, or `ds-button` docs) and check each MUST rule that applies to a button's variants, sizes, disabled state, focus, and motion. If the spec lives somewhere else, point me to it.
+
+```json
+{"rule": null}
+```

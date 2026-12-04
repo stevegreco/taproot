@@ -1,0 +1,23 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: width_token, offset_token. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Which Taproot tokens set the focus ring's width and offset across the system?"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__format",
+    "content": "{\n  \"resolve\": true\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "# Spec format\n\nFormat version 1. SPEC.md in the spec package is the full reference.\n\n## Token bindings\n\nA component record's `tokens` maps each anatomy part to conditions, and each condition to properties and token references.\n\n- **Conditions:** `base`, a parameter value (`variant.primary`), a state (`hover`), a preference value (`reducedMotion.reduce`), or several of those joined with ` + `.\n- **Properties:** `background`, `foreground`, `border`, `border-width`, `radius`, `gap`, `padding-horizontal`, `padding-vertical`, `focus-ring`, `font-family`, `font-size`, `font-weight`, `line-height`, `letter-spacing`, `motion`, `motion-duration`, `motion-easing`, `shadow`, `size`, `height`, `track`. `track` is the unfilled path behind an indicator. Other lowercase, hyphenated names are allowed.\n- **Keywords,** where no token applies: `transparent`, `none`, `inherit` (the value comes from the surrounding content), `linear` (for `motion-easing`).\n\n## System-wide constants\n\nEvery component uses these, so a component record does not have to bind them. Use these tokens wherever a part needs one.\n\n| Constant | Token | light | dark |\n| --- | --- | --- | --- |\n| border-width | `semantic.border.width` | `1px` | `1px` |\n| focus-ring-width | `semantic.focus.width` | `2px` | `2px` |\n| focus-ring-offset | `semantic.focus.offset` | `2px` | `2px` |\n\n## Anatomy roles\n\n`interactive-surface`, `label`, `description`, `indicator`, `container`."
+  },
+  {
+    "role": "assistant",
+    "content": "The system-wide focus ring is set by two tokens:\n\n- **Width:** `semantic.focus.width`, which resolves to `2px` in both light and dark.\n- **Offset:** `semantic.focus.offset`, which resolves to `2px` in both light and dark.\n\nThese are system-wide constants, so component records don't need to bind them. Any part that needs a focus ring should use these tokens.\n\n```json\n{\"width_token\": \"semantic.focus.width\", \"offset_token\": \"semantic.focus.offset\"}\n```"
+  }
+]

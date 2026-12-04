@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Our FAQ page is really long. People should be able to open whichever questions they care about, even several at once. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "An **Accordion** is the usual fit: each question is a collapsible section, and you can let several stay open at once. Check that the Taproot Accordion supports multiple open panels (often a prop like `multiple` or `type=\"multiple\"`). If it only allows one open at a time, you'd need to adjust its configuration or use a disclosure/collapsible component for each item.\n\nI haven't looked at your Taproot docs or the project files, so I can't confirm the exact component name or prop in your version. If you point me to the Taproot component library or docs, I can verify it and wire up the FAQ.\n\n{\"components\": [\"component.accordion\"]}"
+  }
+]

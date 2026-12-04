@@ -1,0 +1,9 @@
+I can't confirm which Taproot component handles drag-and-drop uploads. I don't have a reliable list of Taproot's components, and I haven't looked through the project yet. I'd rather not guess a component name that may not exist.
+
+To find out, you could:
+- Search the Taproot package in `node_modules` or the docs for "upload," "dropzone," or "file input."
+- Check the design system's component index or Storybook, if the project has one.
+
+If you can share the component list or the Taproot docs, or point me to the directory where Taproot is installed, I can find the right component and show you how to use it.
+
+{"components": []}

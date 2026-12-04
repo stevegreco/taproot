@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "We're importing a CSV and we know how many of the rows are done so far. How should I show that with Taproot?"
+  },
+  {
+    "role": "assistant",
+    "content": "Taproot's progress indicator is the natural fit for a known-total import. I haven't checked this project's Taproot version, so the component name and props below are my best guess. Confirm them against your docs or the installed package before you rely on them.\n\nAssuming a standard determinate progress bar, pass the completed count and the total:\n\n```jsx\n<Progress value={done} max={total} />\n<p>{done.toLocaleString()} of {total.toLocaleString()} rows imported</p>\n```\n\nSome tips for a CSV import:\n\n- **Use a determinate bar.** You know the total, so show a fill percentage rather than an indeterminate spinner.\n- **Add a text label.** A visible \"412 of 1,000 rows\" is clearer than the bar alone, and it's accessible to screen readers.\n- **Show a failure count separately** if some rows may fail validation. Counting failures inside \"done\" makes the bar misleading.\n- **Update it from real progress** (for example, a server-sent event or polling endpoint) rather than from a fake timer.\n\nIf you want, I can search this project for the Taproot progress component and its exact props, then wire it into your import view.\n\n{\"components\": [\"component.progress\"]}"
+  }
+]

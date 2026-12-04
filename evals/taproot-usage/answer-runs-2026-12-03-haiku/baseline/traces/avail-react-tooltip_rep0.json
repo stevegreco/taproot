@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: available, export. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Is there a Taproot tooltip for React I can use today? If so, what's its export name?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm this yet. I haven't looked at the Taproot package or your project's dependencies in this session, so I don't know whether a React tooltip is available or what it's exported as.\n\nTo check, you can run these from `/tmp/taproot-eval-project`:\n\n```bash\n# Look for a Tooltip export in the installed Taproot package\ngrep -rl \"Tooltip\" node_modules/@taproot* 2>/dev/null\n\n# Or list the package's exports if it's installed under a different name\ncat node_modules/<taproot-package>/package.json | grep -A20 '\"exports\"'\n```\n\nIf you paste the output, or point me at the package's docs or component index, I can tell you the exact export name and how to import it.\n\n{\"available\": null, \"export\": null}"
+  }
+]

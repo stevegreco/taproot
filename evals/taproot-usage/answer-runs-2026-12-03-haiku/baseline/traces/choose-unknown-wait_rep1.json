@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Search results come back from the server and we have no idea how long that takes. What Taproot component shows we're working on it?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm Taproot's component catalog from here. The project directory isn't a git repo and I haven't searched it yet. Based on common design-system conventions, the best fit for an unknown-duration server search is an indeterminate **spinner** (or loader) shown in the results area while the request is pending. If you want the layout to hold its shape while results load, a **skeleton** placeholder list works too.\n\nTo confirm the exact name, I can search the project's Taproot imports or the package's exports. Tell me if you want that.\n\n{\"components\": [\"component.spinner\"]}"
+  }
+]

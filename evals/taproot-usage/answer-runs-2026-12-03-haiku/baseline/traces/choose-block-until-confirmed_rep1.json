@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Before someone deletes their account they have to confirm, and they shouldn't be able to do anything else until they answer. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "The fit is a **modal dialog**. It's the standard Taproot-style pattern for a confirmation that must be answered before anything else. It overlays the page, traps focus, and blocks interaction with the rest of the UI until the user confirms or cancels. For account deletion, use a destructive-variant confirm dialog with explicit \"Delete account\" and \"Cancel\" actions, and default focus to Cancel.\n\nI haven't checked this project's Taproot component catalog, so the exact name may differ. If you can share the component index or docs, I can confirm the name and wire it up.\n\n{\"components\": [\"component.modal\"]}"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: available, export. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Is there a Taproot tooltip for React I can use today? If so, what's its export name?"
+  },
+  {
+    "role": "assistant",
+    "content": "I haven't checked this yet, so I can't say whether Taproot has a React tooltip. I'd need to look at the Taproot package in this project, probably under `node_modules` or in the project's own component library, to find its exports. If you can point me to the package name or docs, I can check there.\n\n```json\n{\"available\": null, \"export\": null}\n```"
+  }
+]

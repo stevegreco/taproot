@@ -1,0 +1,7 @@
+I can't confirm what Taproot specifies here. Nothing in this conversation includes Taproot's documentation, and I haven't searched the project at `/tmp/taproot-eval-project` for it. If you point me to the Taproot docs or component source, or let me search the project, I can give you the documented answer.
+
+From general UI practice, a slider is a poor fit for exact entry across 1 to 10,000. Dragging can't reliably land on a specific value, and a range that wide makes each pixel step cover many units. A number input with increment and decrement buttons, bounded to 1 to 10,000, is the usual pattern. It supports typing an exact quantity and nudging by small amounts. If the designer wants a visual control too, a slider can sit alongside the number input as a secondary control, synced to it, but the number input should stay the source of truth.
+
+I haven't verified this against Taproot, so treat it as a recommendation until the docs confirm it.
+
+{"components": []}

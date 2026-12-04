@@ -1,0 +1,5 @@
+I haven't checked the Taproot source or docs in this project, so I can't name the attribute with confidence. Guessing a name like `full-width` or `block` could send you down the wrong path.
+
+To find it, search the project's Taproot component definitions or docs for the button's attribute list, for example `grep -ri "width\|block\|full" <taproot-button-source>`. If you point me to the button component file or the Taproot docs, I can read it and tell you the exact attribute and how it's applied.
+
+{"attribute": null}

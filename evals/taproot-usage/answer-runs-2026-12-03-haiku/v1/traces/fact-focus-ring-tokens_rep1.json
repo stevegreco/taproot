@@ -1,0 +1,32 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system. Its CLI is at node_modules/.bin/taproot, and `node_modules/.bin/taproot help agents` explains how to use it.\n\nEnd your reply with one line of JSON with exactly these keys: width_token, offset_token. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Which Taproot tokens set the focus ring's width and offset across the system?"
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"node_modules/.bin/taproot help agents\",\n  \"description\": \"Show Taproot agent usage guide\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "The design system spec holds records: components, patterns, guidelines, and examples. A component\nis a technology-neutral contract (anatomy, parameters, states, rules, tokens), not framework code.\nImplement it in whatever technology the project uses.\n\n- Use the `taproot` CLI when you have a terminal, and the `taproot` MCP server when you\n  do not. Run the CLI from an installed copy, never an `npx` download per call: in this repository,\n  `node packages/spec/bin/taproot.js`; in a project that depends on the package,\n  `node_modules/.bin/taproot`.\n- Start with `search` to choose a component, then `get` it and follow its links: `alternative` for\n  when it is the wrong choice, `follows` for the patterns and guidelines it applies, `examples` for\n  worked usage.\n- Use `rules` to review work, and cite each rule by its address (for example\n  `component.button#label-describes-result`) with its level (MUST, SHOULD, MAY). A component's\n  rules include those of the patterns and guidelines it follows, at their own addresses (for\n  example `pattern.form-field#error-blocks-submit`).\n- Use `tokens` for the design tokens a component part uses in a variant or state. Add `--resolve`\n  (MCP: `resolve`) for values. Use `format` for what records do not repeat: the system-wide\n  constants, such as border width and focus-ring width and offset, with their tokens.\n- Before writing code, `get` the component with the implementation for your technology:\n  `--impl web` for web components, `--impl react` for React (MCP: `implementation`). It gives the\n  package, what to import, and the attribute or prop that implements each parameter. Never derive\n  those names from parameter names. Once per project, read `setup --impl <name>` (MCP: `setup`)\n  for what every component shares: installing the package, loading its styles, and fonts.\n- Components style only themselves. Before building a page, `get guideline.page-setup` for the\n  page's base font, text color, background, and heading recipes, and load the base stylesheet it\n  names when your technology has one.\n- For several lookups, run them in one `batch` with the CLI (for example\n  `taproot batch --command \"get button --impl web\" --command \"tokens button\"`), or make the\n  tool calls in parallel on the MCP server."
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"node_modules/.bin/taproot format 2>&1 | head -200\",\n  \"description\": \"Show Taproot system-wide format constants\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "# Spec format\n\nFormat version 1. SPEC.md in the spec package is the full reference.\n\n## Token bindings\n\nA component record's `tokens` maps each anatomy part to conditions, and each condition to properties and token references.\n\n- **Conditions:** `base`, a parameter value (`variant.primary`), a state (`hover`), a preference value (`reducedMotion.reduce`), or several of those joined with ` + `.\n- **Properties:** `background`, `foreground`, `border`, `border-width`, `radius`, `gap`, `padding-horizontal`, `padding-vertical`, `focus-ring`, `font-family`, `font-size`, `font-weight`, `line-height`, `letter-spacing`, `motion`, `motion-duration`, `motion-easing`, `shadow`, `size`, `height`, `track`. `track` is the unfilled path behind an indicator. Other lowercase, hyphenated names are allowed.\n- **Keywords,** where no token applies: `transparent`, `none`, `inherit` (the value comes from the surrounding content), `linear` (for `motion-easing`).\n\n## System-wide constants\n\nEvery component uses these, so a component record does not have to bind them. Use these tokens wherever a part needs one.\n\n| Constant | Token |\n| --- | --- |\n| border-width | `semantic.border.width` |\n| focus-ring-width | `semantic.focus.width` |\n| focus-ring-offset | `semantic.focus.offset` |\n\nRun `taproot format --resolve` for values.\n\n## Anatomy roles\n\n`interactive-surface`, `label`, `description`, `indicator`, `container`."
+  },
+  {
+    "role": "assistant",
+    "content": "The focus ring's width and offset are set by two system-wide tokens:\n\n- **Width:** `semantic.focus.width`\n- **Offset:** `semantic.focus.offset`\n\nThe spec's `format` reference lists these as the focus-ring constants that every component uses, so component records don't bind them. I didn't resolve them to values; `taproot format --resolve` would show those.\n\n```json\n{\"width_token\": \"semantic.focus.width\", \"offset_token\": \"semantic.focus.offset\"}\n```"
+  }
+]
