@@ -1,6 +1,6 @@
 /**
  * How an agent should use the spec. The MCP server sends this text as its instructions,
- * `taproot help agents` prints it, and AGENTS.md carries a copy that a test keeps equal.
+ * `taproot help agents` prints it. A copy in AGENTS.md, if one is added, must stay equal (a test checks).
  */
 export const AGENT_INSTRUCTIONS = `The design system spec holds records: components, patterns, guidelines, and examples. A component
 is a technology-neutral contract (anatomy, parameters, states, rules, tokens), not framework code.

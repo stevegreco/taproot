@@ -674,15 +674,15 @@ describe("taproot CLI, forgiving lookups", () => {
   });
 
   it("says when nothing fits, and marks weak hits", async () => {
-    const weak = await cli(["search", "toast", "notification"]);
+    const weak = await cli(["search", "hologram", "notification"]);
     expect(weak.code).toBe(0);
-    expect(weak.out).toMatch(/^No strong match for "toast notification"\./);
+    expect(weak.out).toMatch(/^No strong match for "hologram notification"\./);
     expect(weak.out).toContain("`taproot list`, or read guideline.compose-or-propose");
     expect(weak.out).toContain("(weak match)");
     const strong = await cli(["search", "loading"]);
     expect(strong.out).toMatch(/^- component\.spinner — /);
     expect(strong.out.split("\n")[0]).not.toContain("(weak match)");
-    const json = JSON.parse((await cli(["search", "toast", "notification", "--json"])).out);
+    const json = JSON.parse((await cli(["search", "hologram", "notification", "--json"])).out);
     expect(json.every((hit) => hit.weak)).toBe(true);
   });
 });

@@ -3,8 +3,8 @@
  * The definition of done for a component, by phase. Each phase is its own
  * skill and its own commit in the component's pull request, in order:
  *
- *   spec            a draft spec record (spec-component)
- *   implementation  runtime, tests, web API file, and stories (implement-component)
+ *   spec            a draft spec record
+ *   implementation  runtime, tests, web API file, and stories
  *
  *   pnpm component:status <name> [--phase spec|implementation] [--impl <name>]
  *   pnpm component:status --changed [--base <ref>]
@@ -195,6 +195,7 @@ if (inPhase("spec")) {
     );
   }
   if (specSource) await validation();
+  if (specSource) specTests();
 }
 
 if (inPhase("implementation")) {
@@ -249,6 +250,24 @@ if (inPhase("implementation")) {
 
 console.log(missing ? `\n${missing} required item(s) missing.` : "\nNo required items missing.");
 process.exit(missing ? 1 : 0);
+
+/**
+ * The spec package's tests. A new record can change what search and the docs catalog return, so a
+ * draft that validates can still fail CI.
+ */
+function specTests() {
+  const result = spawnSync("pnpm", ["exec", "vitest", "run", "--reporter", "dot"], {
+    cwd: path.join(root, "packages/spec"),
+    encoding: "utf8",
+  });
+  const failed = (result.stdout + result.stderr).match(/FAIL\s+.*$/gm) ?? [];
+  row(
+    result.status === 0,
+    "spec package tests",
+    result.status === 0 ? "" : "run `pnpm exec turbo run test --filter=@taproot-ds/spec`",
+  );
+  for (const line of failed.slice(0, 5)) console.log(`        ${line.trim()}`);
+}
 
 /** The record's `spec validate` issues, with `TODO:` placeholders counted apart. */
 async function validation() {

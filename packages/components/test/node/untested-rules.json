@@ -6,14 +6,9 @@
   "web/button": ["not-color-alone"],
   "web/card": ["not-color-alone"],
   "web/checkbox": [
-    "described-by-hint-and-error",
-    "disabled-prevents-interaction",
     "disabled-submits-nothing",
-    "error-blocks-submit",
     "error-marks-invalid",
     "invalid-not-color-alone",
-    "label-is-name",
-    "required-announced",
     "required-blocks-submit"
   ],
   "web/dialog": ["explicit-exit", "forced-colors", "not-color-alone"],
@@ -82,15 +77,10 @@
     "required-blocks-submit"
   ],
   "web/text-field": [
-    "described-by-hint-and-error",
-    "disabled-prevents-interaction",
     "disabled-submits-nothing",
-    "error-blocks-submit",
     "error-marks-invalid",
     "invalid-not-color-alone",
-    "label-is-name",
     "not-color-alone",
-    "required-announced",
     "required-blocks-submit"
   ],
   "web/tooltip": ["forced-colors", "not-color-alone"],

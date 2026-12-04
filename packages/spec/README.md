@@ -194,7 +194,7 @@ per call. `pnpm bench` times `taproot get button` against a 300 ms target. `pnpm
 time it, because a timing test fails on a busy machine.
 
 `taproot help agents` prints how an agent should use the spec. The MCP server sends the same text
-as its instructions, and AGENTS.md carries a copy that a test keeps equal.
+as its instructions.
 
 `validate` also checks each token reference against the token sets in the config, each constant's
 token, and each implementation file against its record. A snapshot build for the hosted server runs

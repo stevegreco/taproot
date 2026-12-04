@@ -40,7 +40,7 @@ function recordEvents(checkbox) {
 }
 
 describe("DsCheckbox", () => {
-  test("[label][error][required] associates the label, hint, error, and required state", () => {
+  test("[label-is-name] [described-by-hint-and-error] [required-announced] associates the label, hint, error, and required state", () => {
     const checkbox = render(`
       <${tagName}
         label="I agree to the terms"
@@ -73,7 +73,7 @@ describe("DsCheckbox", () => {
     expect(checkbox.checked).toBe(true);
   });
 
-  test("[hint][error] describes only the messages that have text", () => {
+  test("[described-by-hint-and-error] describes only the messages that have text", () => {
     const checkbox = render(`<${tagName} label="Updates" hint="Weekly"></${tagName}>`);
     const input = controlOf(checkbox);
 
@@ -150,7 +150,7 @@ describe("DsCheckbox", () => {
     expect(events).toEqual([]);
   });
 
-  test("[disabled] ignores pointer and keyboard while disabled, including from a fieldset", async () => {
+  test("[disabled-prevents-interaction] ignores pointer and keyboard while disabled, including from a fieldset", async () => {
     const fieldset = render(`
       <fieldset>
         <${tagName} label="Updates" disabled></${tagName}>
@@ -230,7 +230,7 @@ describe("DsCheckbox", () => {
     expect(getComputedStyle(input).outlineStyle).not.toBe("none");
   });
 
-  test("[form-value][error] submits its value only when checked and blocks submit while required, unchecked, or in error", () => {
+  test("[form-value] [error-blocks-submit] submits its value only when checked and blocks submit while required, unchecked, or in error", () => {
     const form = render(`
       <form>
         <${tagName} label="I agree" name="terms" required></${tagName}>
