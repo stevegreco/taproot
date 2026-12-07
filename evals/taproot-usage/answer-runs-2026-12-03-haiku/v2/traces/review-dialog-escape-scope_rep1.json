@@ -1,0 +1,32 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: rule. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Review this excerpt from the Taproot web component ds-dialog (openDialogs is a per-document list of open ds-dialog elements, newest last) against the Taproot spec, as if it were about to merge. Does it break a Taproot MUST rule? If it does, give the rule's address; if it breaks none, give null.\n\n```js\nroot.innerHTML = `<dialog part=\"dialog\" aria-labelledby=\"title\" aria-modal=\"true\">\n  // …\n    if (this.description) this.#dialog.setAttribute(\"aria-describedby\", \"description\");\n    else this.#dialog.removeAttribute(\"aria-describedby\");\n    if (this.open && !this.hidden && this.isConnected) {\n      if (this.#dialog.open) return;\n      this.#previousFocus = deepestFocus(this.ownerDocument);\n      this.#dialog.showModal();\n      this.#wasOpen = true;\n      this.#lockScroll();\n      this.ownerDocument.addEventListener(\"keydown\", this.#onKeydown, true);\n      const initial = this.querySelector(\"[autofocus]\");\n      (initial ?? this.#title).focus({ preventScroll: true });\n    } else if (this.#dialog.open) {\n      this.#dialog.close();\n      this.#finishClose();\n    }\n  }\n\n  #requestCancel() {\n    if (!this.dismissible) return;\n    if (\n      this.dispatchEvent(new Event(\"cancel\", { cancelable: true, bubbles: true, composed: true }))\n    )\n      this.close();\n  }\n\n  #onKeydown = (event) => {\n    if (!this.#dialog.open) return;\n    if (event.key === \"Escape\") {\n      // Chromium can emit a noncancelable native cancel without recent user activation.\n      // Stop the keyboard default first, then apply our cancelable dismissal contract.\n      event.preventDefault();\n      this.#requestCancel();\n      return;\n    }\n```"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"dialog modal escape cancel dismissible focus\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.dialog — Dialog: Use Dialog for a focused task or confirmation that temporarily blocks the surrounding view.\n  → get component.dialog with implementation one of \"web\", \"react\""
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__rules",
+    "content": "{\n  \"id\": \"dialog\",\n  \"level\": \"must\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- **MUST** component.dialog#visible-title: Supply a visible title that names the task or decision.\n- **MUST** component.dialog#explicit-exit: Provide an explicit cancel or close action, including when standard dismissal is disabled.\n- **MUST** component.dialog#modal-background: While open, prevent interaction with the surrounding view.\n- **MUST** component.dialog#initial-focus: Move focus inside on opening. Focus the title by default so opening cannot accidentally activate a destructive choice. Consumers may designate a suitable control for initial focus.\n- **MUST** component.dialog#contain-focus: Forward and reverse sequential focus navigation stay within the open dialog.\n- **MUST** component.dialog#restore-focus: On close, return focus to the element that had it before opening if that element still exists and can receive focus. Otherwise the consumer chooses a logical next workflow position.\n- **MUST** component.dialog#cancellation: An unhandled Escape or standard platform cancel gesture requests dismissal only when dismissible is true. Preventing the cancel event leaves the dialog open. Controls within the dialog may consume Escape for their own interaction, and Escape during text composition does not request dismissal. Dismissal affects only the active modal conversation. Clicking the backdrop never closes the dialog.\n- **MUST** component.dialog#close-notification: Report close once after each open dialog closes. Closing an already closed dialog does nothing.\n- **MUST** component.dialog#content-scroll: Keep the dialog within the available viewport, allow overflowing dialog content to scroll, and prevent scrolling the surrounding view while open.\n- **MUST** component.dialog#accessible-modal: Expose dialog role, modal state, title, and any supplied description to assistive technology.\n- **MUST** component.dialog#visible-focus (extends guideline.accessibility#visible-focus): Keyboard focus is visibly indicated, including when the title receives initial focus.\n  - Applies when: A part of the component takes keyboard focus.\n- **MUST** guideline.accessibility#forced-colors: Under forced colors, every boundary, indicator, and focus ring that carries meaning stays visible, and each state stays distinguishable without the theme's colors.\n- **MUST** guideline.accessibility#not-color-alone: Meaning never depends on color alone. Text, shape, or position carries it too."
+  },
+  {
+    "role": "assistant",
+    "content": "This breaks a MUST: **`component.dialog#cancellation`**. I didn't read the full record, but the rule text is enough to decide.\n\nThe excerpt's Escape handler is a document-level capture listener on every open dialog, and it has three problems against that rule:\n\n1. **Nested dialogs both dismiss.** The rule says \"Dismissal affects only the active modal conversation.\" Each open `ds-dialog` registers its own `#onKeydown`, so one Escape press runs `#requestCancel()` on every open dialog, not just the newest one in `openDialogs`. An outer dialog closes along with the inner one.\n2. **Escape is not left to controls.** The listener runs in the capture phase, before any control inside the dialog sees the key. It calls `preventDefault()` and requests dismissal unconditionally. The rule only lets dismissal happen for an \"unhandled\" Escape, and it says controls may consume Escape for their own interaction. A open combobox or listbox inside the dialog would still close the dialog.\n3. **Composition is not excluded.** The rule says Escape during text composition does not request dismissal. The visible branch never checks `event.isComposing`.\n\nThe `dismissible` check in `#requestCancel()` and the `cancel` event that can prevent closing both look correct. The excerpt is cut off with `// …`, so a composition check or top-of-stack check could exist above the lines shown. As written, though, the handler does not implement them.\n\n```json\n{\"rule\": \"component.dialog#cancellation\"}\n```"
+  }
+]

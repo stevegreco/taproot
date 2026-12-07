@@ -1,0 +1,9 @@
+I can't confirm the exact name from here. I haven't inspected the Taproot package or docs in `/tmp/taproot-eval-project`, and I don't want to guess a component name you might import.
+
+To find it, you can:
+- Search the installed Taproot package or docs for "table", "sort", or "pagination".
+- Check the component index in the Taproot docs, if your project has them locally.
+
+If you want, I can search the project for the Taproot package and list its table-related components.
+
+{"components": []}

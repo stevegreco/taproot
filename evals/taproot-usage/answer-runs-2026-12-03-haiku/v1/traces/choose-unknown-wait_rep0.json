@@ -1,0 +1,32 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system. Its CLI is at node_modules/.bin/taproot, and `node_modules/.bin/taproot help agents` explains how to use it.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Search results come back from the server and we have no idea how long that takes. What Taproot component shows we're working on it?"
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"node_modules/.bin/taproot help agents\",\n  \"description\": \"Show Taproot agent usage guide\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "The design system spec holds records: components, patterns, guidelines, and examples. A component\nis a technology-neutral contract (anatomy, parameters, states, rules, tokens), not framework code.\nImplement it in whatever technology the project uses.\n\n- Use the `taproot` CLI when you have a terminal, and the `taproot` MCP server when you\n  do not. Run the CLI from an installed copy, never an `npx` download per call: in this repository,\n  `node packages/spec/bin/taproot.js`; in a project that depends on the package,\n  `node_modules/.bin/taproot`.\n- Start with `search` to choose a component, then `get` it and follow its links: `alternative` for\n  when it is the wrong choice, `follows` for the patterns and guidelines it applies, `examples` for\n  worked usage.\n- Use `rules` to review work, and cite each rule by its address (for example\n  `component.button#label-describes-result`) with its level (MUST, SHOULD, MAY). A component's\n  rules include those of the patterns and guidelines it follows, at their own addresses (for\n  example `pattern.form-field#error-blocks-submit`).\n- Use `tokens` for the design tokens a component part uses in a variant or state. Add `--resolve`\n  (MCP: `resolve`) for values. Use `format` for what records do not repeat: the system-wide\n  constants, such as border width and focus-ring width and offset, with their tokens.\n- Before writing code, `get` the component with the implementation for your technology:\n  `--impl web` for web components, `--impl react` for React (MCP: `implementation`). It gives the\n  package, what to import, and the attribute or prop that implements each parameter. Never derive\n  those names from parameter names. Once per project, read `setup --impl <name>` (MCP: `setup`)\n  for what every component shares: installing the package, loading its styles, and fonts.\n- Components style only themselves. Before building a page, `get guideline.page-setup` for the\n  page's base font, text color, background, and heading recipes, and load the base stylesheet it\n  names when your technology has one.\n- For several lookups, run them in one `batch` with the CLI (for example\n  `taproot batch --command \"get button --impl web\" --command \"tokens button\"`), or make the\n  tool calls in parallel on the MCP server."
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"node_modules/.bin/taproot search \\\"loading\\\" && node_modules/.bin/taproot search \\\"progress\\\" && node_modules/.bin/taproot search \\\"spinner\\\"\",\n  \"description\": \"Search Taproot for loading and progress components\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.spinner — Spinner: Use Spinner to show that something is loading or working when you cannot say how long it will take.\n  → taproot get component.spinner --impl web\n- component.progress-bar — Progress bar: Use Progress bar to show how much of a task is done when you can measure it, such as an upload or a multi-step setup.\n  → taproot get component.progress-bar --impl web\n- component.avatar — Avatar: Use Avatar to show a small picture of a person, so people can recognize who did, owns, or wrote something.\n  → taproot get component.avatar --impl web\n- component.progress-bar — Progress bar: Use Progress bar to show how much of a task is done when you can measure it, such as an upload or a multi-step setup.\n  → taproot get component.progress-bar --impl web\n- component.spinner — Spinner: Use Spinner to show that something is loading or working when you cannot say how long it will take.\n  → taproot get component.spinner --impl web\n- component.spinner — Spinner: Use Spinner to show that something is loading or working when you cannot say how long it will take.\n  → taproot get component.spinner --impl web"
+  },
+  {
+    "role": "assistant",
+    "content": "Use the **Spinner** component (`component.spinner`). Its description says it shows that something is loading or working when you can't say how long it will take, which matches your server search. Progress bar (`component.progress-bar`) is for work you can measure, such as an upload, so it doesn't fit here.\n\n{\"components\": [\"component.spinner\"]}"
+  }
+]

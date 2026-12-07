@@ -1,0 +1,16 @@
+I can't check this against the Taproot spec because it isn't in this conversation, and I haven't opened any spec file in `/tmp/taproot-eval-project`. So I can't say whether a MUST rule is broken or give a rule address.
+
+On the CSS alone, the logic holds up:
+
+- **Fill and thumb geometry:** The thumb's left edge is `(100% - thumb) * ratio`, so its center is that plus `thumb / 2`. The fill's width `thumb / 2 + (100% - thumb) * ratio` ends at the same point, as the comment says.
+- **Dragging vs. hover:** Both selectors have specificity (0,4,0). The dragging rule comes later, so it wins while the pointer is over the thumb, as the comment says.
+- **Invalid state:** `.field.is-invalid .fill, .field.is-invalid .thumb` (0,3,0) comes last and overrides the base, hover, and dragging colors on both parts. That looks intended, but if the spec says hover or pressed feedback must still show in the error state, this rule would break it.
+- **Tokens:** Everything uses `--ds-semantic-*` tokens, with no hard-coded values.
+
+To finish the review, point me to the Taproot spec (a path in the repo, or the text itself) and I'll check each rule against it and cite addresses.
+
+```json
+{"rule": null}
+```
+
+The `null` means I have not identified a violation. It does not confirm that none exists, because I haven't checked the spec.

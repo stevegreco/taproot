@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I'm adding a volume control to a video player. People adjust by ear. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "A **slider** is the right fit for a volume control. It's a continuous range input, which suits adjusting by ear.\n\nBecause loudness is perceived logarithmically, a linear 0–100 slider mapped straight to gain will feel bunched at the top and jumpy at the bottom. Map the slider position to a dB or exponential curve instead, so equal slider movements sound like roughly equal volume changes. Setting `audio.volume` directly to the slider value is the common mistake here.\n\nI haven't checked the Taproot component catalog in this project, so the exact name `slider` is unverified. If you want, I can search the repo for the component's name and props.\n\n{\"components\": [\"component.slider\"]}"
+  }
+]

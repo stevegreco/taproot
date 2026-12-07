@@ -1,0 +1,3 @@
+A slider is the usual choice for volume, since it's a continuous value that people adjust by feel. I haven't checked this project's Taproot docs or component names, so the exact name may differ. If you want, I can search the repo for the slider component and confirm its props, such as min, max, step, and value.
+
+{"components": ["component.slider"]}

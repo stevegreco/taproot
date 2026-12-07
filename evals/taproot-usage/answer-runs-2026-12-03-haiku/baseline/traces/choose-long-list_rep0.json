@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I need a country field on an address form, about 200 countries, and people can only pick one. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "For about 200 countries with single selection, use a **searchable single-select** (a combobox or select with type-ahead filtering), not a radio group. Radios would take up a whole screen, and a plain native dropdown with no search is hard to use for a long list.\n\nI haven't checked the Taproot library in this project, so I can't confirm the exact component name. The likely candidate is a select or combobox component. If you point me to the Taproot docs or component source, or let me search `/tmp/taproot-eval-project` for it, I can confirm the name and wire it into the address form.\n\n{\"components\": [\"component.select\"]}"
+  }
+]

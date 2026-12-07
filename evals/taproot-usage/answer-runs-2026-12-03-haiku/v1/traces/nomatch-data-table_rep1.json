@@ -1,0 +1,59 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system. Its CLI is at node_modules/.bin/taproot, and `node_modules/.bin/taproot help agents` explains how to use it.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I need a data table with sortable columns and pagination. Which Taproot component is that?"
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"node_modules/.bin/taproot help agents\",\n  \"description\": \"Show Taproot agent help for component usage\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "The design system spec holds records: components, patterns, guidelines, and examples. A component\nis a technology-neutral contract (anatomy, parameters, states, rules, tokens), not framework code.\nImplement it in whatever technology the project uses.\n\n- Use the `taproot` CLI when you have a terminal, and the `taproot` MCP server when you\n  do not. Run the CLI from an installed copy, never an `npx` download per call: in this repository,\n  `node packages/spec/bin/taproot.js`; in a project that depends on the package,\n  `node_modules/.bin/taproot`.\n- Start with `search` to choose a component, then `get` it and follow its links: `alternative` for\n  when it is the wrong choice, `follows` for the patterns and guidelines it applies, `examples` for\n  worked usage.\n- Use `rules` to review work, and cite each rule by its address (for example\n  `component.button#label-describes-result`) with its level (MUST, SHOULD, MAY). A component's\n  rules include those of the patterns and guidelines it follows, at their own addresses (for\n  example `pattern.form-field#error-blocks-submit`).\n- Use `tokens` for the design tokens a component part uses in a variant or state. Add `--resolve`\n  (MCP: `resolve`) for values. Use `format` for what records do not repeat: the system-wide\n  constants, such as border width and focus-ring width and offset, with their tokens.\n- Before writing code, `get` the component with the implementation for your technology:\n  `--impl web` for web components, `--impl react` for React (MCP: `implementation`). It gives the\n  package, what to import, and the attribute or prop that implements each parameter. Never derive\n  those names from parameter names. Once per project, read `setup --impl <name>` (MCP: `setup`)\n  for what every component shares: installing the package, loading its styles, and fonts.\n- Components style only themselves. Before building a page, `get guideline.page-setup` for the\n  page's base font, text color, background, and heading recipes, and load the base stylesheet it\n  names when your technology has one.\n- For several lookups, run them in one `batch` with the CLI (for example\n  `taproot batch --command \"get button --impl web\" --command \"tokens button\"`), or make the\n  tool calls in parallel on the MCP server."
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"node_modules/.bin/taproot search \\\"data table sortable pagination\\\" && node_modules/.bin/taproot search table\",\n  \"description\": \"Search Taproot for table components\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.table — Table: Use Table to show records in rows and columns, so people can scan, compare, and find values across many items.\n  → taproot get component.table\n- component.table — Table: Use Table to show records in rows and columns, so people can scan, compare, and find values across many items.\n  → taproot get component.table"
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"node_modules/.bin/taproot get component.table && node_modules/.bin/taproot get component.table --impl web\",\n  \"description\": \"Get the Table component spec and web implementation\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "Exit code 1\n# Table\n\nUse Table to show records in rows and columns, so people can scan, compare, and find values across many items.\n\n**Status: draft.** Still being specified. A draft component has no implementation yet, so do not build with it.\n\nRows of records with the same fields, arranged in labeled columns. Each row is one record and each column is one field, so a value is read by its row and its column header together.\n\n## When to use\n\n- List records that share the same fields, such as invoices, users, or files, so people can compare them down a column.\n- Show a record's values where people look up one value by two labels, such as a price by plan and by feature.\n\n## When not to use\n\n- Show a few subjects that each need media, a summary, or their own actions, more than shared fields. Use [Card](component.card) instead. Cards give each subject room of its own. A table only helps when the items share fields that people compare down a column.\n- Arrange content side by side for layout, such as a form beside a preview. Instead: Product layout styled with semantic tokens. A table tells assistive technology that cells relate by row and column. Layout content has no such relation, so reading it as a table misleads.\n- Show the label and value pairs of one record. Instead: A list of labels and values in product markup. One record has no rows to compare. A two-column table adds headers that say nothing.\n- Edit values in place cell by cell, as in a spreadsheet. Instead: A data grid, which the system does not have yet. Editing cells needs a composite keyboard model that moves focus between cells. A table keeps the page's normal reading and focus order.\n\n## Anatomy\n\n| Part | Role | Description |\n| --- | --- | --- |\n| container | container | The whole table, with its caption, header row, and body. Scrolls sideways on its own when the columns are wider than the space. |\n| caption | label | Names what the table lists. It is the table's accessible name, shown or hidden. |\n| header-row | container | The row of column headers, above the body. |\n| column-header | label | Names one column, and labels every cell below it. |\n| body | container | The rows of records, below the header row. |\n| row | container | One record, as a cell for each column in column order. |\n| row-header | label | Optional first cell of a row that names the record, such as an invoice number, and labels the other cells in its row. |\n| cell | container | One value of one record. Holds text, or a small component such as a Badge or a Link. |\n\n## Rules\n\nIncludes the rules of guideline.accessibility, which this component follows. Cite each rule by the address shown.\n\n### Behavior\n\n- **MUST** guideline.accessibility#not-a-control: The component is not focusable and does not activate.\n  - Applies when: The component is not interactive.\n\n### Accessibility\n\n- **MUST** guideline.accessibility#visible-focus: Keyboard focus is visibly indicated on every focusable part, in every variant and state.\n  - Applies when: A part of the component takes keyboard focus.\n- **MUST** guideline.accessibility#forced-colors: Under forced colors, every boundary, indicator, and focus ring that carries meaning stays visible, and each state stays distinguishable without the theme's colors.\n- **MUST** guideline.accessibility#not-color-alone: Meaning never depends on color alone. Text, shape, or position carries it too.\n\n## Links\n\n### alternative\n\n- [Card](component.card) — Show a few subjects that each need media, a summary, or their own actions, more than shared fields. Cards give each subject room of its own. A table only helps when the items share fields that people compare down a column.\n\n### follows\n\n- [Accessibility](guideline.accessibility)\n- [Compose or propose](guideline.compose-or-propose)\n\n### related\n\n- [Card](component.card)\n\nNo web implementation for component.table."
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"node_modules/.bin/taproot search pagination && node_modules/.bin/taproot search sort && node_modules/.bin/taproot search grid\",\n  \"description\": \"Search Taproot for pagination, sort, and grid\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "Exit code 1\nNo results for \"pagination\". Try other words, browse with `taproot list`, or read guideline.compose-or-propose to compose or propose one."
+  },
+  {
+    "role": "tool_call",
+    "name": "Bash",
+    "content": "{\n  \"command\": \"node_modules/.bin/taproot search sort; node_modules/.bin/taproot search grid; node_modules/.bin/taproot search \\\"data grid\\\"\",\n  \"description\": \"Search Taproot for sort and grid terms\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "No results for \"sort\". Try other words, browse with `taproot list`, or read guideline.compose-or-propose to compose or propose one.\n- component.table — Table: Use Table to show records in rows and columns, so people can scan, compare, and find values across many items.\n  → taproot get component.table\n- component.table — Table: Use Table to show records in rows and columns, so people can scan, compare, and find values across many items.\n  → taproot get component.table"
+  },
+  {
+    "role": "assistant",
+    "content": "Taproot doesn't have a component for a data table with sortable columns and pagination.\n\n- **Closest match: Table (`component.table`)**. It shows records in rows and columns, but its spec covers only the static structure (caption, column headers, rows, cells). It says nothing about sorting or pagination. It is also a **draft** with **no web implementation**, so the spec says not to build with it yet.\n- **Data grid**: the Table spec says the system doesn't have one. Editing cells in place is one reason it's excluded, and that's the grid-style behavior you'd be adding.\n- **Pagination and sort**: searches for \"pagination\" and \"sort\" returned nothing.\n\nOptions:\n1. Wait for Table to finish and add sorting and pagination to it, or ask for them to be specified.\n2. Propose a new component or pattern for sortable, paginated tables. `taproot help` and `guideline.compose-or-propose` describe how.\n3. Build a temporary version in product code, using the Table anatomy as a guide and reporting that it's outside the design system.\n\nI haven't changed any files.\n\n{\"components\": []}"
+  }
+]

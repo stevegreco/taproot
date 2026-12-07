@@ -3,11 +3,11 @@
 These evals measure whether agents do better work with the Taproot spec tools than without them.
 Each task runs in three setups, with the same model:
 
-| Variant | Setup | What the agent has |
-| --- | --- | --- |
-| `baseline` | No spec tools (control) | Nothing extra |
-| `v1` | CLI | Bash, limited to `node_modules/.bin/taproot` |
-| `v2` | MCP | The taproot MCP server |
+| Variant    | Setup                   | What the agent has                           |
+| ---------- | ----------------------- | -------------------------------------------- |
+| `baseline` | No spec tools (control) | Nothing extra                                |
+| `v1`       | CLI                     | Bash, limited to `node_modules/.bin/taproot` |
+| `v2`       | MCP                     | The taproot MCP server                       |
 
 The evals call a model, so they cost usage. They run only when someone starts them, never in
 `pnpm test`. The grader's tests do run in `pnpm test`: they grade saved pages and call no model.
@@ -29,18 +29,19 @@ The evals call a model, so they cost usage. They run only when someone starts th
 
 ## Files
 
-| File | What it does |
-| --- | --- |
-| `run-suite.mjs` | Runs a whole suite: build, eval project, every setup, summary. `pnpm eval` calls it. |
-| `run-eval.mjs` | The runner: runs each case, grades it, writes results and transcripts. |
-| `taproot-case.mjs` | The answer suite: setups, the `claude -p` call, grading. |
-| `build-case.mjs` | The build suite: a fresh workspace per run, the HTML grader. |
-| `setup-project.mjs` | Builds the throwaway project the agents work in, from the packed packages. |
-| `check-cases.mjs` | Checks every expected answer in `cases.json` against the current spec and rewrites `cases.md`. Calls no model. |
-| `summarize-build.mjs` | Prints the build suite's results as Markdown tables. |
-| `test/` | Tests for the build grader, on pages saved in `build-runs/`. They call no model and run in `pnpm test`. |
-| `runs/` | The answer suite's results. |
-| `build-runs/` | The build suite's results. |
+| File                  | What it does                                                                                                                                             |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `run-suite.mjs`       | Runs a whole suite: build, eval project, every setup, summary. `pnpm eval` calls it.                                                                     |
+| `run-eval.mjs`        | The runner: runs each case, grades it, writes results and transcripts.                                                                                   |
+| `taproot-case.mjs`    | The answer suite: setups, the `claude -p` call, grading.                                                                                                 |
+| `build-case.mjs`      | The build suite: a fresh workspace per run, the HTML grader.                                                                                             |
+| `setup-project.mjs`   | Builds the throwaway project the agents work in, from the packed packages.                                                                               |
+| `check-cases.mjs`     | Checks every expected answer in `cases.json` against the current spec and rewrites `cases.md`. Calls no model.                                           |
+| `summarize-build.mjs` | Prints the build suite's results as Markdown tables.                                                                                                     |
+| `report.mjs`          | Writes `report.html` for a flow folder of either suite: correctness, tokens, and cost per setup, correctness by tag, and a row per case. Calls no model. |
+| `test/`               | Tests for the build grader, on pages saved in `build-runs/`. They call no model and run in `pnpm test`.                                                  |
+| `runs/`               | The answer suite's results.                                                                                                                              |
+| `build-runs/`         | The build suite's results.                                                                                                                               |
 
 ## Before a run
 
@@ -63,7 +64,8 @@ Use `pnpm eval answer` for the answer suite. The command:
 2. rebuilds the eval project with `setup-project.mjs`, which installs the packed packages outside
    the repository so the agents cannot read the source, and so they always see the current packages;
 3. runs `run-eval.mjs` for `baseline`, `v1`, and `v2`;
-4. for the build suite, prints the summary tables.
+4. for the build suite, prints the summary tables;
+5. writes `report.html` into the flow folder.
 
 Results go to `evals/taproot-usage/build-runs-<date>` or `answer-runs-<date>`, unless you pass
 `--flow`. A second run on the same day resumes the first. If the runner refuses to start because
@@ -115,8 +117,21 @@ For the build suite, print the tables:
 node evals/taproot-usage/summarize-build.mjs [flow-folder]
 ```
 
-The answer suite has no summary script in the repository. `runs/report.html` was made with an
-outside tool.
+For either suite, write the HTML report. It needs no network and opens from disk:
+
+```bash
+node evals/taproot-usage/report.mjs [flow-folder] [--out file.html]
+```
+
+It shows, for each setup: the share of runs graded correct, tokens per run (split into input,
+cache write, cache read, and output), cost per run, cost per correct answer, time, and tool calls.
+The charts plot the median run, so one runaway run does not hide the typical one; the table also
+gives the means.
+Then correctness by case tag, and every case with its grade, cost, and tokens. Hover a failed
+case for the grader's explanation. Costs are what `claude -p` reports. Every run, even with no
+tools, reads the agent's own system prompt from cache, so cache reads dominate the token totals.
+Truncated answers are counted but kept out of the means, and errored runs are counted separately.
+`runs/report.html` predates this script and was made with an outside tool.
 
 Write up a run that leads to decisions as a dated report in `docs/reviews/`, and fix or file each
 finding. [`docs/reviews/2026-11-17-spec-tools-build-eval.md`](../../docs/reviews/2026-11-17-spec-tools-build-eval.md)

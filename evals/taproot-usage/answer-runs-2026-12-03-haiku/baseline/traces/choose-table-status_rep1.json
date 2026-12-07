@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Each row in our invoices table needs to show Paid or Overdue. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm which Taproot component fits this from what I have here. I haven't looked at the project's Taproot setup or its component docs, so I'd be guessing at a name. Status labels like \"Paid\" or \"Overdue\" usually map to a badge or tag component, but I'd need to check the actual catalog to name it.\n\nIf you can point me to the Taproot docs, a `node_modules` entry for the package, or a file that already renders status in a table, I'll find the right component and show how to use it in the invoices table.\n\n{\"components\": []}"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I need a data table with sortable columns and pagination. Which Taproot component is that?"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"data table with sortable columns and pagination\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.table — Table: Use Table to show records in rows and columns, so people can scan, compare, and find values across many items.\n  → get component.table"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"table\",\n  \"type\": \"component\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.table — Table: Use Table to show records in rows and columns, so people can scan, compare, and find values across many items.\n  → get component.table"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__get",
+    "content": "{\n  \"target\": \"component.table\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "# Table\n\nUse Table to show records in rows and columns, so people can scan, compare, and find values across many items.\n\n**Status: draft.** Still being specified. A draft component has no implementation yet, so do not build with it.\n\nRows of records with the same fields, arranged in labeled columns. Each row is one record and each column is one field, so a value is read by its row and its column header together.\n\n## When to use\n\n- List records that share the same fields, such as invoices, users, or files, so people can compare them down a column.\n- Show a record's values where people look up one value by two labels, such as a price by plan and by feature.\n\n## When not to use\n\n- Show a few subjects that each need media, a summary, or their own actions, more than shared fields. Use [Card](component.card) instead. Cards give each subject room of its own. A table only helps when the items share fields that people compare down a column.\n- Arrange content side by side for layout, such as a form beside a preview. Instead: Product layout styled with semantic tokens. A table tells assistive technology that cells relate by row and column. Layout content has no such relation, so reading it as a table misleads.\n- Show the label and value pairs of one record. Instead: A list of labels and values in product markup. One record has no rows to compare. A two-column table adds headers that say nothing.\n- Edit values in place cell by cell, as in a spreadsheet. Instead: A data grid, which the system does not have yet. Editing cells needs a composite keyboard model that moves focus between cells. A table keeps the page's normal reading and focus order.\n\n## Anatomy\n\n| Part | Role | Description |\n| --- | --- | --- |\n| container | container | The whole table, with its caption, header row, and body. Scrolls sideways on its own when the columns are wider than the space. |\n| caption | label | Names what the table lists. It is the table's accessible name, shown or hidden. |\n| header-row | container | The row of column headers, above the body. |\n| column-header | label | Names one column, and labels every cell below it. |\n| body | container | The rows of records, below the header row. |\n| row | container | One record, as a cell for each column in column order. |\n| row-header | label | Optional first cell of a row that names the record, such as an invoice number, and labels the other cells in its row. |\n| cell | container | One value of one record. Holds text, or a small component such as a Badge or a Link. |\n\n## Rules\n\nIncludes the rules of guideline.accessibility, which this component follows. Cite each rule by the address shown.\n\n### Behavior\n\n- **MUST** guideline.accessibility#not-a-control: The component is not focusable and does not activate.\n  - Applies when: The component is not interactive.\n\n### Accessibility\n\n- **MUST** guideline.accessibility#visible-focus: Keyboard focus is visibly indicated on every focusable part, in every variant and state.\n  - Applies when: A part of the component takes keyboard focus.\n- **MUST** guideline.accessibility#forced-colors: Under forced colors, every boundary, indicator, and focus ring that carries meaning stays visible, and each state stays distinguishable without the theme's colors.\n- **MUST** guideline.accessibility#not-color-alone: Meaning never depends on color alone. Text, shape, or position carries it too.\n\n## Links\n\n### alternative\n\n- [Card](component.card) — Show a few subjects that each need media, a summary, or their own actions, more than shared fields. Cards give each subject room of its own. A table only helps when the items share fields that people compare down a column.\n\n### follows\n\n- [Accessibility](guideline.accessibility)\n- [Compose or propose](guideline.compose-or-propose)\n\n### related\n\n- [Card](component.card)\n"
+  },
+  {
+    "role": "assistant",
+    "content": "Taproot's closest component is **Table** (`component.table`), but you can't build with it yet. It's in **draft** status, so the spec says it has no implementation.\n\nThe spec also doesn't mention sortable columns or pagination. Its anatomy covers the caption, header row, column headers, body, rows, and cells, with no sort controls or pagination parts. The system has no data grid either. The spec's \"when not to use\" section points to a data grid for cell editing, not for sorting or paging.\n\nOptions:\n- **Wait** for Table to reach stable and check whether sorting and pagination are added.\n- **Build the table in product code** with native table markup and your own sort and pagination controls. Keep the caption, header cells, and row and column relationships so assistive technology still reads it as a table. Use Taproot's semantic tokens for styling. This is a product decision, so it's yours to make.\n\nI didn't pick a component to use, since none is ready to build with.\n\n{\"components\": []}"
+  }
+]

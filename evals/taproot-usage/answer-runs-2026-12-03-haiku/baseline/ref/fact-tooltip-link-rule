@@ -1,0 +1,7 @@
+I can't tell from here. The Taproot rule set isn't in this conversation, and I haven't read any files in `/tmp/taproot-eval-project` yet, so I can't name the rule, its address, or its level without guessing.
+
+To find it, I'd search the project for Taproot's rule definitions (a rules or lint config, or docs covering tooltips) and check what they say about interactive content in tooltips. If you can point me to the Taproot docs or rules file, I can answer from that directly.
+
+```json
+{"rule": null, "level": null}
+```

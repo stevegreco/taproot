@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I want to show a person's picture and whether they're online. Which Taproot components do I use?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'd use an **Avatar** for the picture and a **status indicator** (a small dot or badge) for online presence. Many design systems let you combine them by passing a status to the Avatar, so check whether Taproot's Avatar supports that before adding a separate indicator.\n\nI haven't checked the Taproot package in this project, so the exact names may differ. Searching the component exports or docs for \"avatar\" and \"status\" will confirm them.\n\n{\"components\": [\"component.avatar\", \"component.status-indicator\"]}"
+  }
+]

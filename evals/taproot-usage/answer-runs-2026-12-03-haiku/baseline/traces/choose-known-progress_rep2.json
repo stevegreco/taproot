@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "We're importing a CSV and we know how many of the rows are done so far. How should I show that with Taproot?"
+  },
+  {
+    "role": "assistant",
+    "content": "A determinate progress indicator fits this best: a bar showing `done / total`, with a text label such as \"1,240 of 5,000 rows imported (25%)\". I haven't checked this project's Taproot source or docs, so I can't confirm the exact component name or props. If you point me to the Taproot package or docs in the repo, I can verify them and wire it up.\n\nGeneral guidance:\n\n- **Show the count, not just the bar.** Pair the bar with the numeric label so users can see exact progress.\n- **Use a determinate bar** when you know the total. Use an indeterminate state only while the total is still unknown, such as while parsing headers.\n- **Update per batch or chunk** rather than per row, to avoid excessive re-renders on large files.\n- **Keep it accessible.** The bar should expose its current value, minimum, and maximum to assistive tech, and the label should be visible text.\n\nComponent I'd expect to use, unverified against Taproot:\n\n{\"components\": [\"component.progress\"]}"
+  }
+]

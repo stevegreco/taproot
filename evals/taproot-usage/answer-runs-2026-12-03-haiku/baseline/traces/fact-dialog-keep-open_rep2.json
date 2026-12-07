@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: event. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "On the Taproot dialog web component, someone presses Escape with unsaved work. Which event do I listen for and call preventDefault on to keep it open?"
+  },
+  {
+    "role": "assistant",
+    "content": "Listen for the `cancel` event and call `preventDefault()` on it. Pressing Escape on a modal `<dialog>` fires `cancel`, and calling `preventDefault()` stops the dialog from closing.\n\n```js\nconst dialog = document.querySelector('your-taproot-dialog'); // use the element's actual tag\n\ndialog.addEventListener('cancel', (event) => {\n  if (hasUnsavedChanges()) {\n    event.preventDefault(); // keep the dialog open\n    // optionally show a \"discard changes?\" prompt here\n  }\n});\n```\n\nI haven't checked the Taproot source in this project, so I'm assuming the component is built on the native `<dialog>` element. If it wraps Escape handling in its own custom event or a `keydown` listener, the event name will differ. Check the component's docs or source for an event like `tp-close-request`. The `close` event fires after the dialog has already closed, so it can't be used to prevent closing.\n\n```json\n{\"event\": \"cancel\"}\n```"
+  }
+]

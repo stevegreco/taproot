@@ -1,0 +1,7 @@
+I haven't checked this project's Taproot setup, so I can't confirm the exact component names. Most design systems handle this the same way, though.
+
+For a password requirement, I'd put the format rules in the field's **helper text** (the description slot under or beside the input), not in a tooltip. Requirements like "8+ characters, one number" are needed before the user submits, and a hover tooltip hides them from keyboard users, touch users, and some screen reader users. Helper text linked to the input with `aria-describedby` keeps them visible and announced. Use a tooltip only for optional extra detail, such as explaining why a rule exists.
+
+If you still want the tooltip, put it on an info icon next to the label and keep the essential rules in the helper text too. If you tell me the Taproot package name or where its components live, I can check the actual props and component names.
+
+{"components": ["component.tooltip"]}

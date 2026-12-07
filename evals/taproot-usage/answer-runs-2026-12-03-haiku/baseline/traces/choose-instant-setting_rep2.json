@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "On our settings page people should be able to turn email notifications on. It should take effect right away, with no save button. Which Taproot component should I use?"
+  },
+  {
+    "role": "assistant",
+    "content": "A **Switch** (toggle) is the right control for an on/off setting that applies immediately. Checkboxes are for form fields that get submitted, and a save button is what you're avoiding.\n\nI haven't checked the Taproot library in this project, so confirm the exact name and props in its docs. For instant apply, wire the switch's change handler to send the update right away, and keep the optimistic state in sync with the server response. If the request fails, revert the switch and show an error.\n\n```json\n{\"components\": [\"component.switch\"]}\n```"
+  }
+]

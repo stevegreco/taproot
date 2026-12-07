@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I'm adding a volume control to a video player. People adjust by ear. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "A **slider** is the usual fit for volume: it's a continuous value that people adjust by feel. I haven't checked your project's Taproot install, so confirm the exact name in its component list before using it. If you also want a mute toggle, that would be a separate button or toggle component.\n\n{\"components\": [\"component.slider\"]}"
+  }
+]

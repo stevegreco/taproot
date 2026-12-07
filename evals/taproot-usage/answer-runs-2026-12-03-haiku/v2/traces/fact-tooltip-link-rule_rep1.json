@@ -1,0 +1,32 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: rule, level. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "A teammate wants to put a link inside a Taproot tooltip bubble. Which rule does that break? Give its address and level."
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__rules",
+    "content": "{\n  \"id\": \"tooltip\"\n}"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"tooltip\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- **MUST** component.tooltip#label-names-trigger: The label is the trigger's accessible name. Assistive technology reads it once, as the name of the control, and does not read the bubble as separate text.\n- **MUST** component.tooltip#one-trigger: A tooltip names exactly one control, and that control is one a person can focus, such as a Button.\n- **MUST** component.tooltip#opens-on-hover-and-focus: The bubble opens when the pointer rests on the trigger for a moment, and at once when the trigger receives keyboard focus.\n- **MUST** component.tooltip#stays-while-hovered: The bubble stays open while the pointer is on the trigger or on the bubble, so the pointer can move onto the bubble without it closing.\n- **MUST** component.tooltip#escape-closes: Escape closes the bubble without moving focus or changing anything else. It stays closed until the pointer or focus leaves the trigger and comes back.\n- **MUST** component.tooltip#closes-on-leave: The bubble closes when the pointer has left both the trigger and the bubble, when focus leaves the trigger, or when the trigger is activated.\n- **MUST** component.tooltip#not-interactive: The bubble never takes focus and holds no links, buttons, or other controls.\n- **MUST** component.tooltip#stays-in-view: The bubble appears above all other content and is not clipped by a scrolling container. When there is no room on the side set by placement, it moves to the opposite side, and it never runs past the edge of the viewport.\n- **MUST** component.tooltip#does-not-shift-layout: Opening the bubble does not move or resize anything on the page. The trigger keeps its own size and position.\n- **MUST** guideline.accessibility#visible-focus: Keyboard focus is visibly indicated on every focusable part, in every variant and state.\n  - Applies when: A part of the component takes keyboard focus.\n- **MUST** guideline.accessibility#forced-colors: Under forced colors, every boundary, indicator, and focus ring that carries meaning stays visible, and each state stays distinguishable without the theme's colors.\n- **MUST** guideline.accessibility#not-color-alone: Meaning never depends on color alone. Text, shape, or position carries it too.\n- **SHOULD** component.tooltip#label-short: Write the label as a few words that name the action or the object, with no ending punctuation. It is the control's name, so the same words a text button would use fit.\n- **SHOULD** component.tooltip#one-open: Only one bubble is open at a time. Opening one closes any other.\n\nRationale, references, and examples are left out. Call `get` with a rule address, such as component.tooltip#one-trigger, to read it in full."
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.tooltip — Tooltip: Use Tooltip to show the name of an icon-only control when a person points at it or focuses it.\n  → get component.tooltip with implementation \"web\""
+  },
+  {
+    "role": "assistant",
+    "content": "The rule is **component.tooltip#not-interactive**, level **MUST**: \"The bubble never takes focus and holds no links, buttons, or other controls.\"\n\nA link in the bubble breaks it directly. If the teammate needs a link or other action, a tooltip is the wrong component. Taproot's `component.tooltip` is meant only for naming an icon-only control, and the spec's `alternative` links should point to a better fit, such as a popover, which I can check if you want.\n\n```json\n{\"rule\": \"component.tooltip#not-interactive\", \"level\": \"MUST\"}\n```"
+  }
+]

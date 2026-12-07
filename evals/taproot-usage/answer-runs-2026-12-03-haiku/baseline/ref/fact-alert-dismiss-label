@@ -1,0 +1,13 @@
+I can't confirm the attribute name from here. I don't have a reliable reference for Taproot's alert component, and I haven't opened the project's source or docs in this session.
+
+To find it, you can:
+
+- Search the installed Taproot package for the alert definition, for example `grep -ri "dismiss" node_modules/@taproot*/ --include=*.js --include=*.ts --include=*.md`.
+- Check the alert component's docs or custom element definition for an attribute that controls the close or dismiss button's label, often named something like `dismiss-label`, `close-label`, or `aria-label` on the button.
+- If the component is documented in a Storybook or design-system site, look for a "Attributes" or "Properties" table.
+
+If you paste the alert component's source or its docs section here, I can tell you which attribute sets that text.
+
+```json
+{"attribute": null}
+```

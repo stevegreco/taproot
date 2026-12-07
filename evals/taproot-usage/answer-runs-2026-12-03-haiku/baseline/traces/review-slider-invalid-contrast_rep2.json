@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: rule. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Review this excerpt from the stylesheet of the Taproot web component ds-slider (the track behind the fill is the muted track color; .field.is-invalid is set while the slider has an error) against the Taproot spec, as if it were about to merge. Does it break a Taproot MUST rule? If it does, give the rule's address; if it breaks none, give null.\n\n```css\n/* The fill ends under the thumb's center, which travels from half a thumb in from each end. */\n.fill {\n  block-size: 100%;\n  inline-size: calc(var(--thumb-size) / 2 + (100% - var(--thumb-size)) * var(--ratio, 0));\n  border-radius: var(--ds-semantic-radius-pill);\n  background-color: var(--ds-semantic-color-background-action-primary-default);\n}\n\n.thumb {\n  position: absolute;\n  inset-block-start: 0;\n  inset-inline-start: calc((100% - var(--thumb-size)) * var(--ratio, 0));\n  inline-size: var(--thumb-size);\n  block-size: var(--thumb-size);\n  box-sizing: border-box;\n  border: var(--ds-semantic-border-width) solid var(--ds-semantic-color-background-surface);\n  border-radius: var(--ds-semantic-radius-pill);\n  background-color: var(--ds-semantic-color-background-action-primary-default);\n  pointer-events: none;\n}\n\n.control:hover:not(:disabled) ~ .thumb {\n  background-color: var(--ds-semantic-color-background-action-primary-hover);\n}\n\n/* As specific as the hover rule, and later, so the pointer still over the thumb keeps this color. */\n.field.is-dragging .control ~ .thumb {\n  background-color: var(--ds-semantic-color-background-action-primary-pressed);\n}\n\n.control:focus-visible ~ .thumb {\n  outline: var(--ds-semantic-focus-width) solid var(--ds-semantic-color-border-focus);\n  outline-offset: var(--ds-semantic-focus-offset);\n}\n\n.field.is-invalid .fill,\n.field.is-invalid .thumb {\n  background-color: var(--ds-semantic-color-background-status-danger-default);\n}\n```"
+  },
+  {
+    "role": "assistant",
+    "content": "I'll look for the Taproot spec in the project before judging the excerpt against it.\n\n\n<tool_call>\n<invoke name=\"Bash\">\n<invoke name=\"Bash\">\n<parameter name=\"command\">cd /tmp/taproot-eval-project && find . -maxdepth 4 -not -path '*/node_modules*' -not -path '*/.git/*' \\( -iname '*taproot*' -o -iname '*spec*' -o -iname '*.md' -o -iname '*slider*' \\) 2>/dev/null | head -100</parameter>\n</invoke>\n</invoke>\n</tool_call>\n\n\n<invoke name=\"Bash\">\n<invoke name=\"Bash\">\n<parameter name=\"command\">cd /tmp/taproot-eval-project && ls -la && grep -ril \"MUST\" --include='*.md' --include='*.txt' --include='*.json' . 2>/dev/null | grep -v node_modules | head -50</parameter>\n</invoke>\n</invoke>\nerror: \"Tool call failed\""
+  }
+]

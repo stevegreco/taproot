@@ -1,0 +1,5 @@
+I can't confirm the exact Taproot component name from here. I don't have the Taproot catalog in this session, and I haven't checked the project files.
+
+For this use case, a comparison table or a row of selectable cards with the speed, price, and delivery estimate side by side would fit. Those are the usual patterns for "compare all options at a glance before picking one." If you point me to the Taproot package or its docs in the repo, I can find the matching component and wire it into checkout.
+
+{"components": []}

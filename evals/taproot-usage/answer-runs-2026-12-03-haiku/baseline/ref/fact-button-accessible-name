@@ -1,0 +1,7 @@
+Add an `aria-label` attribute to the button with a short description of its action, for example `<tp-button aria-label="Close dialog">`. Screen readers announce that text instead of relying on the icon, which they can't describe.
+
+If the label text already exists elsewhere on the page, you can use `aria-labelledby` to point at that element's ID instead. I haven't checked Taproot's docs for its button component, so if it exposes its own label prop, that prop may be the preferred option.
+
+```json
+{"attribute": "aria-label"}
+```

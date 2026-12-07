@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Runs a whole suite in one command: builds the packages, rebuilds the eval project so the agents
-// see the current packages, runs every setup, and prints the build suite's summary. From the
+// see the current packages, runs every setup, prints the build suite's summary, and writes the HTML
+// report (report.mjs) into the flow folder. From the
 // repository root:
 //   pnpm eval build [--model ID] [--flow DIR] [--reps N] [--concurrency N] [--approve-harness]
 //   pnpm eval answer [same options]
@@ -49,5 +50,6 @@ for (const variant of VARIANTS) {
 }
 
 if (suite === "build") run("node", ["evals/taproot-usage/summarize-build.mjs", flow]);
+run("node", ["evals/taproot-usage/report.mjs", flow]);
 console.error(`\nResults and transcripts: ${flow}`);
 process.exit(failed ? 1 : 0);

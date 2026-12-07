@@ -1,0 +1,5 @@
+I can't name the Taproot components for this header avatar yet. I haven't looked at the project's code or Taproot's component catalog, and I don't have a reliable list of Taproot component names to answer from memory.
+
+To find out, I need to search the project for the header component and the avatar it renders, then check which Taproot components wrap the picture and which one opens the account menu. If you point me to the header file, or tell me to search the project, I'll trace it and list each component with its file and line.
+
+{"components": []}

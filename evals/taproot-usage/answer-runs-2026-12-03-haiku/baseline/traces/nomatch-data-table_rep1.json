@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I need a data table with sortable columns and pagination. Which Taproot component is that?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm which Taproot component provides sortable columns and pagination. I don't have Taproot's component catalog in this conversation, and I haven't inspected the project yet, so naming one would be a guess.\n\nTo find it, I can search the project for Taproot's component definitions or docs (for example, `node_modules/` or a `taproot` import path) and look for a table component with sorting and pagination props. Or, if you have the Taproot docs open, the component index should list it. If Taproot has no table component, I can build one using its existing primitives.\n\n{\"components\": []}"
+  }
+]

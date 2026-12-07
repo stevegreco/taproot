@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: rule, level. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "A teammate wants to put a link inside a Taproot tooltip bubble. Which rule does that break? Give its address and level."
+  },
+  {
+    "role": "assistant",
+    "content": "I can't tell from here. The Taproot rule set isn't in this conversation, and I haven't read any files in `/tmp/taproot-eval-project` yet, so I can't name the rule, its address, or its level without guessing.\n\nTo find it, I'd search the project for Taproot's rule definitions (a rules or lint config, or docs covering tooltips) and check what they say about interactive content in tooltips. If you can point me to the Taproot docs or rules file, I can answer from that directly.\n\n```json\n{\"rule\": null, \"level\": null}\n```"
+  }
+]

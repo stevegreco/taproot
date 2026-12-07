@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: token, light, dark. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "What token sets the background of a Taproot primary button on hover, and what's its hex value in the light and dark themes?"
+  },
+  {
+    "role": "assistant",
+    "content": "\n<invoke/>\n<parameter name=\"command\">cd /tmp/taproot-eval-project && grep -rniE \"button.*primary|primary.*button|hover\" --include=*.css --include=*.scss --include=*.json --include=*.ts --include=*.js --include=*.md . 2>/dev/null | grep -v node_modules | head -100</parameter>\n</invoke>\n\nTool execution failed: Unknown tool: invoke/"
+  }
+]

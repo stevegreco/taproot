@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Before someone deletes their account they have to confirm, and they shouldn't be able to do anything else until they answer. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "The right component is a **modal dialog**. It blocks interaction with the rest of the page until the user answers the confirmation, which matches your requirement. Use an alert dialog variant if the library has one, since it's designed for destructive confirmations like account deletion.\n\nI haven't checked the project's Taproot library, so the exact name may differ. If you want, I can search the codebase for the component's actual name and usage.\n\n{\"components\": [\"component.modal\"]}"
+  }
+]

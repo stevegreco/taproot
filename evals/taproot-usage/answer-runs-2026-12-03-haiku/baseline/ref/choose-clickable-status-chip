@@ -1,0 +1,7 @@
+Use a **Button** (or a toggle-style button if Taproot has one) instead of the Badge. Badges are display-only, so wrapping one in a click handler makes it an interactive element without button semantics, keyboard focus, or pressed-state announcements.
+
+For a filter, a toggle button fits best: its pressed state shows whether the filter is active, and screen readers can announce that. If Taproot has a segmented control or tabs, that also works when Open and Closed are mutually exclusive. Pick a segmented control if only one filter can apply at a time, and toggle buttons if the user can combine them.
+
+I haven't checked this project's Taproot docs or source, so I can't confirm the exact component names or props. If you point me to the component library or docs, I can look up the right names and wire up the filtering.
+
+{"components": ["component.button"]}

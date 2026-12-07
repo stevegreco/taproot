@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "We're importing a CSV and we know how many of the rows are done so far. How should I show that with Taproot?"
+  },
+  {
+    "role": "assistant",
+    "content": "A progress bar is the usual fit for \"X of N rows done.\" I haven't checked your project's Taproot version, so the component name below is my best guess. Confirm it against your installed Taproot docs or exports.\n\nBasic approach:\n\n- Use a determinate progress bar with `value = done` and `max = total`, so the bar fills as rows complete.\n- Add a text label such as `1,240 of 5,000 rows imported (25%)` next to it, so the numbers are readable without the bar.\n- If the total isn't known yet, such as while the CSV is still being parsed, use an indeterminate state instead of a bar stuck at 0%.\n- Update the value as each batch of rows finishes, not per row, to avoid unnecessary re-renders on large files.\n- Announce the progress to assistive tech. Most progress components set `role=\"progressbar\"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax`. If yours doesn't, add them yourself.\n\nIf you share the file where the import UI lives, I can wire it up with the actual Taproot API.\n\n{\"components\": [\"component.progress\"]}"
+  }
+]

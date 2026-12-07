@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: tag, define_export. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "For the Taproot progress bar web component, what's the tag name, and which function do I import to register it?"
+  },
+  {
+    "role": "assistant",
+    "content": "I don't know Taproot's progress bar API well enough to answer reliably, and I haven't searched your project yet, so I don't have the tag name or import function.\n\nTo find them, I can search `/tmp/taproot-eval-project` for progress-bar definitions (for example, `customElements.define` calls or exports containing \"progress\"), then check the package's docs or index file for how it's registered. If you point me to the Taproot package directory or its docs, I can read those directly.\n\n{\"tag\": null, \"define_export\": null}"
+  }
+]

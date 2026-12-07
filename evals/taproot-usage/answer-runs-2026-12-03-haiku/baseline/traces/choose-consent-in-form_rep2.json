@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "Our signup form has a 'send me product news' option that gets saved with everything else when they press Create account. Which Taproot component fits that option?"
+  },
+  {
+    "role": "assistant",
+    "content": "A checkbox fits this option. It's a single opt-in toggle that gets submitted with the rest of the form, and it should be unchecked by default so people actually choose to subscribe.\n\nI haven't checked the component names in your Taproot setup, so `component.checkbox` is my best guess. If your library uses a different name, such as a switch or toggle, tell me and I'll use that instead.\n\n{\"components\": [\"component.checkbox\"]}"
+  }
+]

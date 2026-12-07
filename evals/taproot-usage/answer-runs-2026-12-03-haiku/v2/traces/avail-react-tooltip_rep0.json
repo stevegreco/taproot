@@ -1,0 +1,45 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: available, export. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "Is there a Taproot tooltip for React I can use today? If so, what's its export name?"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__search",
+    "content": "{\n  \"query\": \"tooltip\"\n}"
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__list",
+    "content": "{\n  \"implementation\": \"react\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.tooltip — Tooltip: Use Tooltip to show the name of an icon-only control when a person points at it or focuses it.\n  → get component.tooltip with implementation \"web\""
+  },
+  {
+    "role": "tool_result",
+    "content": "- component.badge — Badge: Use Badge for status or metadata. It is not a control.\n- component.button — Button: Use Button to trigger an action or to submit or reset a form.\n- component.checkbox — Checkbox: Use Checkbox to turn one independent option on or off, with a label, hint, and error.\n- component.dialog — Dialog: Use Dialog for a focused task or confirmation that temporarily blocks the surrounding view.\n- component.select — Select: Use Select to choose one value from a list with a label, hint, and error.\n- component.slider — Slider: Use Slider to choose one number from a continuous range when the approximate value matters more than the exact one.\n- component.switch — Switch: Use Switch to turn a setting on or off and apply the change immediately.\n- component.tabs — Tabs: Use Tabs to switch between a few related views of the same subject, one view visible at a time."
+  },
+  {
+    "role": "assistant",
+    "content": "The React implementation list doesn't include Tooltip. I'll check the Tooltip record directly for a React implementation."
+  },
+  {
+    "role": "tool_call",
+    "name": "mcp__taproot__get",
+    "content": "{\n  \"target\": \"component.tooltip\",\n  \"implementation\": \"react\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "No react implementation for component.tooltip."
+  },
+  {
+    "role": "assistant",
+    "content": "No, there isn't a Taproot tooltip for React you can use today. The Tooltip component exists in the spec (`component.tooltip`), but it has no React implementation, so there is no React export name to give you. The only implementation I could confirm is `web`, which the search result points to.\n\nOptions:\n- Use the web implementation of Tooltip, if your project can load web components.\n- Build a React tooltip yourself that follows the Tooltip contract (`component.tooltip`). Its rules still apply, such as showing the name of an icon-only control on hover and focus.\n\n```json\n{\"available\": false, \"export\": null}\n```"
+  }
+]

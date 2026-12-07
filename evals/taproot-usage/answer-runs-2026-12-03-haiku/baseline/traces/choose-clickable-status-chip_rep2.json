@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "We have Badges showing Open and Closed, and I want to make them clickable so pressing one filters the list in the current view. What should the clickable thing be in Taproot?"
+  },
+  {
+    "role": "assistant",
+    "content": "Badges are display-only, so the clickable element should be a **Button**, not a Badge. Use a toggle-style button (ghost or outline variant) that looks like the badge, and set `aria-pressed` to reflect whether that filter is active. That gives keyboard and screen-reader users the same behavior as mouse users.\n\nIf Taproot has a dedicated filter chip or tag component with selectable state, prefer that. I haven't checked the Taproot component docs in this session, so confirm the exact name and props there before wiring it up.\n\n{\"components\": [\"component.button\"]}"
+  }
+]

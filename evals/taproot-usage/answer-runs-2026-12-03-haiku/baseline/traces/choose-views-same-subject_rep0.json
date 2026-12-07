@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "A project page has Overview, Activity, and Members. Only one shows at a time and the address shouldn't change. Which Taproot component?"
+  },
+  {
+    "role": "assistant",
+    "content": "Use the **Tabs** component, in its in-page (state-driven) mode rather than a router-linked one. Each tab swaps the panel content without changing the URL. I haven't checked this project's Taproot version, so confirm the exact component name and props against its docs.\n\n{\"components\": [\"component.tabs\"]}"
+  }
+]

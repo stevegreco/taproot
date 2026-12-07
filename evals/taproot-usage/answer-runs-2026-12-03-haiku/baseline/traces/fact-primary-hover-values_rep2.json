@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON with exactly these keys: token, light, dark. Use null for a value that does not exist."
+  },
+  {
+    "role": "user",
+    "content": "What token sets the background of a Taproot primary button on hover, and what's its hex value in the light and dark themes?"
+  },
+  {
+    "role": "assistant",
+    "content": "\n<invoke:Grep>\n<parameter name=\"pattern\">(?i)primary.*hover|hover.*primary</parameter>\n<parameter name=\"path\">/tmp/taproot-eval-project</parameter>\n<parameter name=\"output_mode\">content</parameter>\n<parameter name=\"-n\">true</parameter>\n</invoke>\n[Tool Error: Tool \"Grep\" is not declared in this session]"
+  }
+]

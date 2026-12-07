@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "You are helping in a project that uses the Taproot design system.\n\nEnd your reply with one line of JSON: {\"components\": [\"component.<name>\"]}, listing each Taproot component to use. Use an empty list if Taproot has no component for this."
+  },
+  {
+    "role": "user",
+    "content": "I need a date picker with a calendar popup for a booking form. Which Taproot component is that?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't confirm the exact name of Taproot's date picker from here. I haven't looked at the project's Taproot files or docs, so naming a component now would be a guess. If you point me to the Taproot package or component docs, or let me search `/tmp/taproot-eval-project` for it, I can give you the exact component and its usage for the booking form.\n\n{\"components\": []}"
+  }
+]
