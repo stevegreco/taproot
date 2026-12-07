@@ -349,7 +349,10 @@ export function links(spec, { id: typed, kind, direction } = {}) {
       // A link from a parameter value names that value, such as `parameters.variant.destructive`.
       const from = link.from === id ? link.fromSection : link.from;
       const source = link.fromSection && link.from !== id ? `${from}#${link.fromSection}` : from;
-      let line = source ? `- ${source} → ${link.to}` : `- ${link.to}`;
+      // A draft may still change or be dropped, so it is labeled wherever it is reached.
+      const target =
+        spec.get(link.to.split("#")[0])?.status === "draft" ? `${link.to} (draft)` : link.to;
+      let line = source ? `- ${source} → ${target}` : `- ${target}`;
       if (link.situation) line += `: ${link.situation}`;
       if (link.why) line += ` (${link.why})`;
       lines.push(line);

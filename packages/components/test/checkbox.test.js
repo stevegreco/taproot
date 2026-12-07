@@ -73,7 +73,7 @@ describe("DsCheckbox", () => {
     expect(checkbox.checked).toBe(true);
   });
 
-  test("[described-by-hint-and-error] describes only the messages that have text", () => {
+  test("[described-by-hint-and-error] [error-marks-invalid] describes only the messages that have text", () => {
     const checkbox = render(`<${tagName} label="Updates" hint="Weekly"></${tagName}>`);
     const input = controlOf(checkbox);
 
@@ -230,7 +230,7 @@ describe("DsCheckbox", () => {
     expect(getComputedStyle(input).outlineStyle).not.toBe("none");
   });
 
-  test("[form-value] [error-blocks-submit] submits its value only when checked and blocks submit while required, unchecked, or in error", () => {
+  test("[form-value] [error-blocks-submit] [required-blocks-submit] submits its value only when checked and blocks submit while required, unchecked, or in error", () => {
     const form = render(`
       <form>
         <${tagName} label="I agree" name="terms" required></${tagName}>

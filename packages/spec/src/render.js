@@ -148,7 +148,8 @@ function renderAnnotations(state, record) {
 
 function linkText(state, link) {
   const from = link.fromSection ? `\`${link.fromSection}\` → ` : "";
-  const reference = from + referenceText(state, link.to);
+  const draft = state.records.get(recordIdOf(link.to))?.status === "draft" ? " (draft)" : "";
+  const reference = from + referenceText(state, link.to) + draft;
   const detail = [link.situation, link.why].filter(Boolean).join(" ");
   return detail ? `${reference} — ${detail}` : reference;
 }

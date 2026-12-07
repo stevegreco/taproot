@@ -52,7 +52,7 @@ describe("DsTextField", () => {
     );
   });
 
-  test("[described-by-hint-and-error] describes only the messages that have text", () => {
+  test("[described-by-hint-and-error] [error-marks-invalid] describes only the messages that have text", () => {
     const field = render(`<${tagName} label="Email" hint="Work email"></${tagName}>`);
     const input = controlOf(field);
 
@@ -71,7 +71,32 @@ describe("DsTextField", () => {
     expect(input.hasAttribute("aria-describedby")).toBe(false);
   });
 
-  test("[disabled-prevents-interaction] follows disabled fieldset state and keeps an explicit disabled field disabled", () => {
+  test("[disabled-prevents-interaction] ignores pointer and keyboard while disabled, including from a fieldset", async () => {
+    const fieldset = render(`
+      <fieldset disabled>
+        <${tagName} label="Email" value="a@example.com"></${tagName}>
+      </fieldset>
+    `);
+    const field = fieldset.querySelector(tagName);
+    const input = controlOf(field);
+    const events = [];
+    for (const type of ["input", "change"]) field.addEventListener(type, () => events.push(type));
+
+    await userEvent.click(input, { force: true });
+    await userEvent.keyboard("xyz");
+    expect(field.shadowRoot.activeElement).not.toBe(input);
+    expect(input.value).toBe("a@example.com");
+    expect(events).toEqual([]);
+
+    fieldset.disabled = false;
+    field.disabled = true;
+    await userEvent.click(input, { force: true });
+    await userEvent.keyboard("xyz");
+    expect(input.value).toBe("a@example.com");
+    expect(events).toEqual([]);
+  });
+
+  test("follows disabled fieldset state and keeps an explicit disabled field disabled", () => {
     const fieldset = render(`
       <fieldset>
         <${tagName} label="Email"></${tagName}>

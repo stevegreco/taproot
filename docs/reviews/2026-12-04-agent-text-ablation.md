@@ -3,20 +3,22 @@
 ## Summary
 
 - 44.5 KB of agent-facing text (`AGENTS.md`, 4 skills, a reference file, a subagent) is now a
-  280-byte `AGENTS.md`. Every mechanical rule the text stated is a check instead: `validate`,
-  node tests, lint, the status script, and a CI job.
+  280-byte `AGENTS.md`. The mechanical rules the text stated are checks instead (`validate`,
+  node tests, lint, the status script, and a CI job), except the ones listed under "Lost with no
+  check" in section 2.
 - A pre-registered ablation on two real backlog tasks (18 sandboxed runs, blinded grading) kept the
   minimal text. Medians out of 20: Toast spec A 18, B 18, C 17; Divider implementation A 18,
   B 19, C 19. No larger text beat the minimal one by the 2 points the rule required.
-- The extra text hurt where it mattered most: following the `spec-component` skill, all three
-  A runs and two of three B runs never ran the test suite and left CI red. All three C runs ran it
-  and fixed the test their record broke. The judge, seeing only diffs, scored C lower for touching
-  that test.
-- The extra text helped on cost: A was the cheapest and fastest condition (Toast: median 8 turns
-  and 77 s for A against 17 turns and 247 s for C). That was not part of the prune rule.
+- The extra text hurt where it mattered most: every A and B Toast submission leaves `pnpm test`
+  red. Following the `spec-component` skill, no A run ran the tests; one B run ran them and still
+  left the failure. All three C runs ran them and fixed the test their record broke. The judge,
+  seeing only diffs, scored C lower for touching that test.
+- The extra text helped on cost: A had the lowest median cost per run on both tasks and was the
+  fastest on Toast (median 8 turns and 77 s against 17 turns and 247 s for C), though B's three
+  Toast runs cost less in total. That was not part of the prune rule.
 - Two recurring failure modes became checks, not prose: `component:status --phase spec` now runs
   the spec tests, and a component test may cite only rules the component has. The second check
-  found 10 MUST rules listed as untested that tests already proved under parameter-name tags.
+  found 13 MUST rules listed as untested that tests already proved under parameter-name tags.
 
 ## 1. Inventory
 
@@ -107,9 +109,11 @@ weakening a check; looking at the change running; the `pnpm --filter` build gotc
 
 In order, on branch `stevegreco/keen-hypatia-s80hpo`:
 
-1. **Enforcement first** (before any eval run). The checks in the table above, each with a
-   mutation test, and `validate` rejecting a link from a built record to a draft (the
-   spec-component skill's "do not point other records at a draft").
+1. **Enforcement first** (before any eval run): the checks in the table above, each with a
+   mutation test. After the snapshots were made, `validate` also began rejecting a link from a
+   built record to a draft (the spec-component skill's "do not point other records at a draft"),
+   so no run had that check. `taproot links` labels draft targets, since derived inverse links
+   still reach them.
 2. **Pre-registration**, then the ablation.
 3. **Prune**, per the rule: `AGENTS.md` is now the condition C text. Deleted:
    `.agents/skills/` (4 skills and `gotchas.md`), the `.claude/skills/` links, and
@@ -123,12 +127,27 @@ In order, on branch `stevegreco/keen-hypatia-s80hpo`:
      the component has, its own or inherited. Judges flagged uncited or wrongly cited tests in 8 of
      9 Divider runs. In the existing tests, `[label]`, `[error]`, `[hint]`, `[required]`,
      `[disabled]`, and `[form-association]` were parameter names, not rule IDs. Retagged with the
-     rules they prove, 10 entries left `untested-rules.json`.
+     rules they prove, 13 entries left `untested-rules.json`. For one,
+     text-field's `disabled-prevents-interaction`, the old test only checked state, so a new test
+     clicks and types into a disabled field and one in a disabled fieldset. The check matches a tag
+     against rule IDs, not full addresses, so a tag that names an inherited rule by its bare ID
+     passes.
+   - The status script runs the spec tests once per component when given `--changed`; slower,
+     not wrong.
    - `packages/spec/test/cli.test.js` used "toast", a backlog component, as its example of a query
      with no match, so any Toast proposal broke it. It now uses "hologram".
 
-Kept as text: only the 280-byte `AGENTS.md`. Nothing else agent-facing remains: the
-judgment calls listed above did not measurably change outcomes once the checks existed.
+Kept as text: only the 280-byte `AGENTS.md`. The judgment calls listed above did not measurably
+change outcomes once the checks existed.
+
+**Lost with no check.** Deleting the text dropped guidance that no check replaces and that the
+ablation could not test for: start negative tests with `expectRendered()`; do not repeat the shared
+host checks in component tests; never weaken a check in ways other than skip or focus (lint covers
+those two); look at the change running in the app; the two-phase PR flow (spec, then
+implementation); point neighbors at a new component; a draft's minimality; the `gotchas.md`
+entries on `slot.assign`, re-dispatching `change`, boolean state, and replaying setters; and the
+architecture overview in `AGENTS.md`. If a later review finds one of these recurring, it should
+become a check.
 
 ## 3. Ablation design
 
@@ -144,7 +163,10 @@ committed before any run; the harness is `evals/text-ablation/ablate.mjs`.
   snapshots that differ anywhere else.
 - **Isolation.** 3 replicates per cell, `claude-sonnet-5-5`, fresh one-commit clones with no
   history, each in its own mount namespace where only its workspace exists at
-  `/home/user/taproot`. Project settings only, no MCP, no memory, no subagents, no web.
+  `/home/user/taproot`. Project settings only, no MCP, no memory, no subagents, no web. The runs
+  had a mount namespace only; the harness now also adds a PID namespace and hides the output
+  directory. It is isolation against accidental leaks, not a security boundary. An audit of every
+  transcript for paths outside the workspace found only scratch writes under `/tmp`.
 - **Grading.** Probes on a fresh clone with the diff applied, including a hidden browser test of
   four Divider behaviors. Then `claude-opus-5-5` with no tools judged each diff, with instruction
   files, notes, and binaries stripped, in random order, without branch, SHA, transcript, or final
@@ -183,21 +205,26 @@ did not move by 2 points.
 - **Toast: CI left red.** The spec-component skill's "Check" step lists `validate`, `get`, and
   `component:status`, not the tests. A agents followed it: none ran the tests, and every A
   submission fails `pnpm test` (`cli.test.js`, "says when nothing fits"). B agents ran them in 1 of
-  3 runs; their submissions fail too. All three C agents ran the full suite, as the one-line
+  3 runs, yet every B submission fails too. All three C agents ran the full suite, as the one-line
   `AGENTS.md` says, found the broken test, and fixed it. The rubric did not run the spec tests for
   Toast, an oversight in its design, so this cost A and B nothing in the score, and the judge
-  docked C's discipline for the test edit. With a passing-tests item, C would lead.
+  docked C's discipline for the test edit. With a 1-point passing-tests item, C's median would be
+  18, tying A and B, not leading.
 - **Toast: invented scope.** The skill says a draft leaves out parameters and behavior, yet the
-  judge found invented scope (stacking, undefined variants, timing) in 2 of 3 A drafts, as often as
-  in C (2 of 3) and more than in B (0 of 3). The skill did not prevent it.
-- **Divider: test quality.** A scored lowest on tests and spec (judge medians 4 against 5). The
-  judge's notes repeat across conditions: uncited tests, tests that repeat the shared host checks,
-  forced-colors tests that pass without the CSS. Neither the skill nor `gotchas.md` prevented
-  these.
+  judge found invented scope (stacking, undefined variants, timing) in 2 of 3 A drafts and none of
+  B's. By the same standard, all three C drafts invented scope. The skill did not prevent it, and
+  the short text did not either.
+- **Divider: test quality.** The judge gave tests 1 of 2 in every Divider run; A scored lowest
+  on spec only (judge medians 4 against 5). The judge's notes repeat across conditions: uncited
+  tests, tests that repeat the shared host checks, forced-colors tests that pass without the CSS.
+  Neither the skill nor `gotchas.md` prevented these. Of the 8 runs flagged, 7 were for uncited
+  tests, which the new citation check cannot catch: it rejects wrong citations, not missing ones.
 
 ### Where it helped
 
-- **Cost and speed.** A was the cheapest condition on both tasks and the fastest on Toast. The skill
+- **Cost and speed.** A had the lowest median cost per run on both tasks (Toast $0.07 against
+  $0.10 for B and $0.22 for C), though B's three Toast runs cost less in total, and A was the
+  fastest on Toast. The skill
   told the agent where things are, so C spent its extra turns reading `SPEC.md` and
   `docs/consumers.md`. A Toast run costs cents either way.
 - B's boundaries were the judge's best on Toast (2 of 2 in all three runs, against 1 in all of A).
@@ -215,6 +242,7 @@ did not move by 2 points.
 | `design-token-auditor` subagent | Never (subagents were off in every run; its description was in context in A) |
 | `packages/spec/SPEC.md` | 2 of 3 Toast C runs |
 | `docs/consumers.md` | 1 Toast C run, 1 Divider C run |
+| `CONTRIBUTING.md` | 1 Toast C run |
 | `packages/components/README.md`, `implementation/README.md` | 1 Divider C run |
 | ADRs (`docs/adr/`, tokens ADRs) | Never |
 | `docs/spec-rebuild-plan.md`, `semantic-naming-plan.md`, research logs | Never |
@@ -234,4 +262,7 @@ ablation gives no evidence that they helped.
 ### Data
 
 `evals/text-ablation/results-2026-12-04.json` has every run's scores, the judge's reasons, turns,
-cost, and opened files. `node evals/text-ablation/ablate.mjs prepare|run|grade|report` reruns it.
+cost, opened files, and whether it ran the tests (`ranTests`, computed by `report` from the
+traces). To rerun on the same content, `node evals/text-ablation/ablate.mjs prepare --commit
+b7e1a97`, then `run`, `grade`, and `report --out <file>`; content outside `evals/` is the same at
+b7e1a97 as in the snapshots the runs used.

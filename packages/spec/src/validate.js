@@ -323,7 +323,7 @@ function checkReferences(record, byId, validById, report) {
     if (found.data.status === "draft" && record.data.status !== "draft" && id !== record.data.id) {
       report({
         path: pointer,
-        message: `\`${target}\` is a draft, which is not built yet; point at it once it is implemented`,
+        message: `\`${target}\` is a draft; point at it once it is no longer a draft`,
       });
       continue;
     }
@@ -371,16 +371,18 @@ const TECHNOLOGY_TERMS = [
   [/<\/?[a-z][a-z0-9-]*[\s>/]/, "an element tag"],
   [/\baria-[a-z]+/, "an ARIA attribute"],
   [/:host\b|::part\b|::slotted\b|\bshadow (?:root|DOM)\b/i, "a shadow DOM term"],
-  [/\bslot(?:s|ted)?\b/i, "a slot"],
-  [/\b(?:React|Vue|Angular|Svelte|Lit|JSX|HTML|CSS|DOM|JavaScript|TypeScript)\b/, "a technology"],
+  // "Time slots" is plain English; a slotted child or a named slot is not.
+  [/\bslotted\b|\b(?:named|default) slots?\b|\bslot (?:name|attribute)\b/i, "a slot"],
+  [/\b(?:React|Vue|Angular|Svelte|JSX|HTML|CSS|DOM|JavaScript|TypeScript)\b/, "a technology"],
   [/\bcustom elements?\b|\bweb components?\b/i, "a technology"],
   [/`[^`]+`/, "code"],
   [/\b[a-z]+(?:-[a-z]+)+:\s*[\w#-]+;/, "a CSS declaration"],
 ];
-const NEUTRAL_EXEMPT = new Set(["/tokens", "/rationale", "/links", "/id"]);
+const NEUTRAL_EXEMPT = new Set(["/tokens", "/links", "/id", "/sources", "/known-issues"]);
 
 function checkNeutral(value, pointer, report) {
-  if (NEUTRAL_EXEMPT.has(pointer)) return;
+  // Rationale may compare implementations, at the top level or on a rule.
+  if (NEUTRAL_EXEMPT.has(pointer) || pointer.endsWith("/rationale")) return;
   if (typeof value === "string") {
     for (const [pattern, what] of TECHNOLOGY_TERMS) {
       const match = value.match(pattern);

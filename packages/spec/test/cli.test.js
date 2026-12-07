@@ -84,6 +84,22 @@ describe("taproot CLI, real content", () => {
     expect(r.out).toContain("- component.button → component.badge: ");
   });
 
+  it("labels links to drafts", async () => {
+    // A draft may link to a draft; validate rejects only links from a record that is not one.
+    const content = fs.mkdtempSync(path.join(os.tmpdir(), "taproot-draft-links-"));
+    for (const file of ["future.spec.yaml", "thing.spec.yaml"]) {
+      const source = fs.readFileSync(path.join(fixture("link-to-draft"), file), "utf8");
+      const draft =
+        file === "thing.spec.yaml"
+          ? source.replace(/^summary:/m, "status: draft\nsummary:")
+          : source;
+      fs.writeFileSync(path.join(content, file), draft);
+    }
+    const r = await cli(["links", "component.thing", "--content", content]);
+    expect(r.err).toBe("");
+    expect(r.out).toContain("- component.future (draft): Something new.");
+  });
+
   it("lists rules as addresses", async () => {
     const r = await cli(["rules", "--level", "must", "--topic", "accessibility"]);
     expect(r.code).toBe(0);

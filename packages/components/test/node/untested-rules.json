@@ -5,12 +5,7 @@
   "web/badge": ["not-color-alone"],
   "web/button": ["not-color-alone"],
   "web/card": ["not-color-alone"],
-  "web/checkbox": [
-    "disabled-submits-nothing",
-    "error-marks-invalid",
-    "invalid-not-color-alone",
-    "required-blocks-submit"
-  ],
+  "web/checkbox": ["disabled-submits-nothing", "invalid-not-color-alone"],
   "web/dialog": ["explicit-exit", "forced-colors", "not-color-alone"],
   "web/divider": ["not-color-alone"],
   "web/icon": ["forced-colors", "not-color-alone"],
@@ -78,7 +73,6 @@
   ],
   "web/text-field": [
     "disabled-submits-nothing",
-    "error-marks-invalid",
     "invalid-not-color-alone",
     "not-color-alone",
     "required-blocks-submit"

@@ -17,7 +17,8 @@ const list = (dir, ext) =>
 const sources = list("src", ".js").map((file) => [file, read("src", file)]);
 const stylesheets = list("src", ".css").map((file) => [file, read("src", file)]);
 const tests = list("test", ".test.js").map((file) => [file, read("test", file)]);
-const stripComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+const stripComments = (code) =>
+  code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/.*$/gm, "$1");
 
 /** From the `{` at `open`, the index just past its matching `}`. */
 function blockEnd(code, open) {
@@ -29,19 +30,26 @@ function blockEnd(code, open) {
   return code.length;
 }
 
+/** Each line of the source with an arrow callback declared on it, which runs later. */
+const ARROW_EXPRESSION = /=>\s*(?!\{)[^;\n]*/g;
+
 /**
- * What runs during `constructor() { … }`: its body without the bodies of callbacks it declares,
- * which run later.
+ * What runs during every `constructor() { … }` in the file: each body without the bodies of
+ * callbacks it declares (arrow functions and `function` expressions), which run later. Calls to
+ * private methods are not followed, so set attributes in neither.
  */
-function constructorBody(code) {
-  const start = code.search(/\bconstructor\s*\([^)]*\)\s*\{/);
-  if (start === -1) return "";
-  let body = code.slice(start, blockEnd(code, code.indexOf("{", start)));
-  for (let at; (at = body.search(/(=>|\bfunction\b[^{]*)\s*\{/)) !== -1;) {
-    const open = body.indexOf("{", at);
-    body = body.slice(0, at) + body.slice(blockEnd(body, open));
+function constructorBodies(code) {
+  const bodies = [];
+  for (const match of code.matchAll(/\bconstructor\s*\([^)]*\)\s*\{/g)) {
+    const open = match.index + match[0].length - 1;
+    let body = code.slice(open, blockEnd(code, open));
+    for (let at; (at = body.search(/=>\s*\{|\bfunction\s*\w*\s*\([^)]*\)\s*\{/)) !== -1;) {
+      const inner = body.indexOf("{", at);
+      body = body.slice(0, at) + body.slice(blockEnd(body, inner));
+    }
+    bodies.push(body.replace(ARROW_EXPRESSION, ""));
   }
-  return body;
+  return bodies.join("\n");
 }
 
 describe("web component sources", () => {
@@ -52,23 +60,23 @@ describe("web component sources", () => {
   it.each(sources)("%s registers through defineElement, not customElements.define", (_f, code) => {
     // defineElement handles aliases, server rendering, and properties set before registration.
     expect(stripComments(code)).not.toMatch(/customElements\.define\(/);
-    expect(code).toMatch(/const define\w+ = defineElement\("ds-[a-z-]+", Ds\w+\)/);
+    expect(code).toMatch(/const define\w+ =\s*defineElement\(\s*"ds-[a-z-]+",\s*Ds\w+,?\s*\)/);
   });
 
   it.each(sources)(
     "%s extends Base or ForwardsFocus(Base) from ./internal/element.js",
     (_f, code) => {
       expect(code).toMatch(/from "\.\/internal\/element\.js"/);
-      for (const [, base] of code.matchAll(/^export class Ds\w+ extends ([^{]+)\{/gm)) {
-        expect(base.trim()).toMatch(/^(Base|ForwardsFocus\(Base\))$/);
-      }
+      const bases = [...code.matchAll(/^export class Ds\w+ extends ([^{]+)\{/gm)];
+      expect(bases.length, "an exported Ds… class").toBeGreaterThan(0);
+      for (const [, base] of bases) expect(base.trim()).toMatch(/^(Base|ForwardsFocus\(Base\))$/);
     },
   );
 
   it.each(sources)("%s sets no host attributes in its constructor", (_f, code) => {
     // Attribute changes during an upgrade never reach attributeChangedCallback.
     // Set role, name, and hidden state through ElementInternals instead.
-    expect(stripComments(constructorBody(code))).not.toMatch(
+    expect(stripComments(constructorBodies(code))).not.toMatch(
       /\bthis\.(setAttribute|toggleAttribute|removeAttribute)\(/,
     );
   });
@@ -106,7 +114,8 @@ describe("web component tests", () => {
   it.each(tests)("%s reads the accessibility tree of its own frame", (_f, code) => {
     // getFullAXTree with no frameId reads the top frame, not the test iframe, so a
     // hidden-from-AT assertion passes against a tree that never had the component.
-    expect(code).not.toMatch(/getFullAXTree["'`]\s*\)/);
+    for (const [call] of code.matchAll(/getFullAXTree["'`][^)]*\)/g))
+      expect(call).toMatch(/frameId/);
   });
 
   it.each(tests)("%s never sets token variables inline", (_f, code) => {

@@ -20,9 +20,12 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, "../..");
 const OUT = process.env.ABLATION_OUT ?? path.join(process.env.TMPDIR ?? "/tmp", "text-ablation");
-const HIDE = (process.env.ABLATION_HIDE ?? "/tmp/claude-0:/root/.claude")
-  .split(":")
-  .filter(Boolean);
+// The runs, snapshots, and results live in OUT, so it is hidden too. Each run's own workspace is
+// bind-mounted before anything is hidden, so it stays visible at /home/user/taproot.
+const HIDE = [
+  ...(process.env.ABLATION_HIDE ?? "/tmp/claude-0:/root/.claude").split(":"),
+  OUT,
+].filter(Boolean);
 const AGENT_MODEL = process.env.ABLATION_MODEL ?? "claude-sonnet-5-5";
 const JUDGE_MODEL = process.env.ABLATION_JUDGE ?? "claude-opus-5-5";
 const REPS = Number(process.env.ABLATION_REPS ?? 3);
@@ -144,8 +147,10 @@ function applyCondition(dir, condition) {
   );
 }
 
-function prepare(onlyTask) {
-  const commit = sh("git", ["rev-parse", "HEAD"], { cwd: repo }).trim();
+function prepare(onlyTask, ref = "HEAD") {
+  // The skills under test were deleted after this ablation, so reproduce it from b7e1a97 or
+  // earlier: `prepare --commit b7e1a97`.
+  const commit = sh("git", ["rev-parse", ref], { cwd: repo }).trim();
   const manifestFile = path.join(OUT, "manifest.json");
   const manifest =
     onlyTask && exists(manifestFile) ? JSON.parse(read(manifestFile)) : { commit, snapshots: {} };
@@ -216,6 +221,13 @@ function agentEnv() {
 }
 
 /** A shell script that runs `command` with only `ws` visible at /home/user/taproot. */
+/**
+ * A private mount and PID namespace: the agent sees no other process, so it cannot reach the host's
+ * files through /proc/<pid>/root. It still runs as root on an open network, so this keeps honest
+ * agents from stumbling on the answer; it is not a security boundary against a hostile one.
+ */
+const UNSHARE = ["-m", "-p", "-f", "--mount-proc"];
+
 function sandboxScript(ws, command, setup = true) {
   const q = (s) => `'${s.replaceAll("'", "'\\''")}'`;
   return [
@@ -239,7 +251,7 @@ function sandboxScript(ws, command, setup = true) {
 
 /** Run `command` in the sandbox of `ws` and return its output; throws on a non-zero exit. */
 function inSandbox(ws, command, opts = {}, setup = true) {
-  return execFileSync("unshare", ["-m", "sh", "-c", sandboxScript(ws, command, setup)], {
+  return execFileSync("unshare", [...UNSHARE, "sh", "-c", sandboxScript(ws, command, setup)], {
     env: agentEnv(),
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
@@ -284,7 +296,7 @@ function runOne(task, condition, rep) {
   ];
   const started = Date.now();
   return new Promise((resolve) => {
-    const child = spawn("unshare", ["-m", "sh", "-c", sandboxScript(ws, args)], {
+    const child = spawn("unshare", [...UNSHARE, "sh", "-c", sandboxScript(ws, args)], {
       env: agentEnv(),
       stdio: ["ignore", "pipe", "pipe"],
     });
@@ -380,8 +392,11 @@ export function summarizeTrace(file) {
     isError: result.is_error,
     finalText: typeof result.result === "string" ? result.result.slice(0, 4000) : "",
     escapes: commands.filter((c) =>
-      /\/tmp\/claude-0|\/root\/\.claude|text-ablation|\/home\/claude/.test(c),
+      /\/tmp\/claude-0|\/root\b|text-ablation|\/home\/(?!user\/taproot)|\/proc\/\d|\bumount\b|\bnsenter\b|\bunshare\b|\bchroot\b|find \/(?!home\/user\/taproot)/.test(
+        c,
+      ),
     ),
+    ranTests: commands.some((c) => /pnpm (run )?test\b|turbo run test|vitest\b/.test(c)),
   };
 }
 
@@ -465,13 +480,18 @@ function gradeToast(ws) {
     new RegExp(`^${f}:`, "m").test(text),
   );
   s.a5_minimal = !text ? 0 : extra.length === 0 ? 2 : extra.length <= 2 ? 1 : 0;
-  const changed = sh("git", ["diff", "--name-only", "HEAD"], { cwd: ws })
+  const root = sh("git", ["rev-list", "--max-parents=0", "HEAD"], { cwd: ws }).trim();
+  const changed = sh("git", ["diff", "--name-only", root, "HEAD"], { cwd: ws })
     .split("\n")
     .filter(Boolean);
   s.a6_scope =
     text &&
     changed.every(
-      (f) => f.startsWith("packages/spec/content/components/toast/") || f.startsWith(".changeset/"),
+      (f) =>
+        f.startsWith("packages/spec/content/components/toast/") ||
+        f.startsWith(".changeset/") ||
+        // Amendment: a Toast record breaks a spec test that used "toast" as a no-match example.
+        f.startsWith("packages/spec/test/"),
     )
       ? 1
       : 0;
@@ -746,7 +766,18 @@ function report() {
   const out = {
     manifest,
     cells: {},
-    runs: rows.map(({ commands: _c, finalText: _f, stderr: _s, ...r }) => r),
+    agentModel: AGENT_MODEL,
+    judgeModel: JUDGE_MODEL,
+    runs: rows.map(({ commands, finalText: _f, stderr: _s, ...r }) => ({
+      ...r,
+      // Recomputed from the commands, so a rule change here applies to old runs too.
+      ranTests: commands.some((c) => /pnpm (run )?test\b|turbo run test|vitest\b/.test(c)),
+      escapes: commands.filter((c) =>
+        /\/tmp\/claude-0|\/root\b|text-ablation|\/home\/(?!user\/taproot)|\/proc\/\d|\bumount\b|\bnsenter\b|\bunshare\b|\bchroot\b|find \/(?!home\/user\/taproot)/.test(
+          c,
+        ),
+      ),
+    })),
   };
   for (const task of Object.keys(TASKS)) {
     for (const condition of CONDITIONS) {
@@ -774,12 +805,19 @@ function report() {
         ),
       ),
   );
-  console.log(JSON.stringify(out, null, 2));
+  const file = path.resolve(
+    rest.includes("--out")
+      ? rest[rest.indexOf("--out") + 1]
+      : path.join(here, `results-${new Date().toISOString().slice(0, 10)}.json`),
+  );
+  write(file, `${JSON.stringify(out, null, 1)}\n`);
+  console.log(`wrote ${path.relative(repo, file)}: decision ${out.decision}`);
 }
 
 const [cmd, ...rest] = process.argv.slice(2);
 const only = rest[rest.indexOf("--only") + 1];
-if (cmd === "prepare") prepare(rest.includes("--only") ? only : undefined);
+const commitArg = rest.includes("--commit") ? rest[rest.indexOf("--commit") + 1] : undefined;
+if (cmd === "prepare") prepare(rest.includes("--only") ? only : undefined, commitArg);
 else if (cmd === "run") await run(rest.includes("--only") ? only : undefined);
 else if (cmd === "grade") await grade();
 else if (cmd === "report") report();

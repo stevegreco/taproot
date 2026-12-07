@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * The definition of done for a component, by phase. Each phase is its own
- * skill and its own commit in the component's pull request, in order:
+ * commit in the component's pull request, in order:
  *
  *   spec            a draft spec record
  *   implementation  runtime, tests, web API file, and stories
@@ -17,7 +17,7 @@
  * implementation in `spec.config.json` that has a mapping file for the
  * component, so a component built only in React can pass. With none, it checks
  * the first configured implementation. `--impl` checks one by name. This script is the only complete
- * list; each SKILL.md describes the steps. Exits 1 when a required file or
+ * list. Exits 1 when a required file or
  * entry is missing, when `spec validate` reports an issue in the record
  * (a `TODO:` placeholder is one), or when a rationale entry names an unknown
  * checklist item. `warn` rows, such as untested MUST rules, do not fail.
@@ -260,7 +260,10 @@ function specTests() {
     cwd: path.join(root, "packages/spec"),
     encoding: "utf8",
   });
-  const failed = (result.stdout + result.stderr).match(/FAIL\s+.*$/gm) ?? [];
+  // oxlint-disable-next-line no-control-regex
+  const output = `${result.stdout ?? ""}${result.stderr ?? ""}`.replace(/\x1b\[[0-9;]*m/g, "");
+  const failed = output.match(/FAIL\s+.*$/gm) ?? [];
+  if (result.error) failed.unshift(`could not run pnpm: ${result.error.message}`);
   row(
     result.status === 0,
     "spec package tests",
