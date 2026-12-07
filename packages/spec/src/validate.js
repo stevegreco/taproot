@@ -89,6 +89,7 @@ export async function checkSources(sources, { tokenNames, vocabulary } = {}) {
     checkPlaceholders(record.data, "", report_);
     checkRules(record, report_);
     if (record.data.type === "component") {
+      checkNeutral(record.data, "", report_);
       checkInheritedRules(record.data, validById, report_);
       checkParameters(record.data, report_);
       checkPartOptions(record.data, report_);
@@ -319,6 +320,13 @@ function checkReferences(record, byId, validById, report) {
       });
       continue;
     }
+    if (found.data.status === "draft" && record.data.status !== "draft" && id !== record.data.id) {
+      report({
+        path: pointer,
+        message: `\`${target}\` is a draft; point at it once it is no longer a draft`,
+      });
+      continue;
+    }
     const section = target.slice(id.length + 1);
     if (target.includes("#") && !found.sections.has(section)) {
       report({ path: pointer, message: `${id} has no section \`${section}\`` });
@@ -348,6 +356,51 @@ function checkPlaceholders(value, pointer, report) {
   } else if (value && typeof value === "object") {
     for (const [key, item] of Object.entries(value)) {
       checkPlaceholders(item, `${pointer}/${pointerSegment(key)}`, report);
+    }
+  }
+}
+
+// --- Technology-neutral text ---
+
+/**
+ * A component record says what the component is, not how a technology builds it, so its text names
+ * no element, attribute, slot, framework, or CSS, and holds no code. `rationale` may compare
+ * implementations, and `tokens` holds opaque token references, so neither is checked.
+ */
+const TECHNOLOGY_TERMS = [
+  [/<\/?[a-z][a-z0-9-]*[\s>/]/, "an element tag"],
+  [/\baria-[a-z]+/, "an ARIA attribute"],
+  [/:host\b|::part\b|::slotted\b|\bshadow (?:root|DOM)\b/i, "a shadow DOM term"],
+  // "Time slots" is plain English; a slotted child or a named slot is not.
+  [/\bslotted\b|\b(?:named|default) slots?\b|\bslot (?:name|attribute)\b/i, "a slot"],
+  [/\b(?:React|Vue|Angular|Svelte|JSX|HTML|CSS|DOM|JavaScript|TypeScript)\b/, "a technology"],
+  [/\bcustom elements?\b|\bweb components?\b/i, "a technology"],
+  [/`[^`]+`/, "code"],
+  [/\b[a-z]+(?:-[a-z]+)+:\s*[\w#-]+;/, "a CSS declaration"],
+];
+const NEUTRAL_EXEMPT = new Set(["/tokens", "/links", "/id", "/sources", "/known-issues"]);
+
+function checkNeutral(value, pointer, report) {
+  // Rationale may compare implementations, at the top level or on a rule.
+  if (NEUTRAL_EXEMPT.has(pointer) || pointer.endsWith("/rationale")) return;
+  if (typeof value === "string") {
+    for (const [pattern, what] of TECHNOLOGY_TERMS) {
+      const match = value.match(pattern);
+      if (match) {
+        report({
+          path: pointer,
+          message: `names ${what} (\`${match[0].trim()}\`); a spec is technology-neutral, so move it to the implementation file`,
+        });
+        return;
+      }
+    }
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const [index, item] of value.entries()) checkNeutral(item, `${pointer}/${index}`, report);
+  } else if (value && typeof value === "object") {
+    for (const [key, item] of Object.entries(value)) {
+      checkNeutral(item, `${pointer}/${pointerSegment(key)}`, report);
     }
   }
 }

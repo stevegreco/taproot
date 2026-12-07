@@ -88,3 +88,12 @@ nothing says one will. Rejected.
 
 **Replace the instructions with skills now.** Clients without the extension would lose all
 workflow guidance, and we could not measure the change. Rejected.
+
+## Addendum, 2026-12-04
+
+The repository skills in `.agents/skills/` (`spec-component`, `implement-component`, `verify`,
+`design-tokens`) and the `design-token-auditor` subagent are removed. Their mechanical rules are
+now checks, and a pre-registered ablation found the remaining text did not improve agents' work
+on real tasks by the preregistered margin; with it, agents skipped the test suite and left CI red.
+See [the review](../reviews/2026-12-04-agent-text-ablation.md). This changes nothing about the
+consumer skills this ADR proposes.

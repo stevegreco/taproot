@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * The definition of done for a component, by phase. Each phase is its own
- * skill and its own commit in the component's pull request, in order:
+ * commit in the component's pull request, in order:
  *
- *   spec            a draft spec record (spec-component)
- *   implementation  runtime, tests, web API file, and stories (implement-component)
+ *   spec            a draft spec record
+ *   implementation  runtime, tests, web API file, and stories
  *
  *   pnpm component:status <name> [--phase spec|implementation] [--impl <name>]
  *   pnpm component:status --changed [--base <ref>]
@@ -17,7 +17,7 @@
  * implementation in `spec.config.json` that has a mapping file for the
  * component, so a component built only in React can pass. With none, it checks
  * the first configured implementation. `--impl` checks one by name. This script is the only complete
- * list; each SKILL.md describes the steps. Exits 1 when a required file or
+ * list. Exits 1 when a required file or
  * entry is missing, when `spec validate` reports an issue in the record
  * (a `TODO:` placeholder is one), or when a rationale entry names an unknown
  * checklist item. `warn` rows, such as untested MUST rules, do not fail.
@@ -195,6 +195,7 @@ if (inPhase("spec")) {
     );
   }
   if (specSource) await validation();
+  if (specSource) specTests();
 }
 
 if (inPhase("implementation")) {
@@ -249,6 +250,27 @@ if (inPhase("implementation")) {
 
 console.log(missing ? `\n${missing} required item(s) missing.` : "\nNo required items missing.");
 process.exit(missing ? 1 : 0);
+
+/**
+ * The spec package's tests. A new record can change what search and the docs catalog return, so a
+ * draft that validates can still fail CI.
+ */
+function specTests() {
+  const result = spawnSync("pnpm", ["exec", "vitest", "run", "--reporter", "dot"], {
+    cwd: path.join(root, "packages/spec"),
+    encoding: "utf8",
+  });
+  // oxlint-disable-next-line no-control-regex
+  const output = `${result.stdout ?? ""}${result.stderr ?? ""}`.replace(/\x1b\[[0-9;]*m/g, "");
+  const failed = output.match(/FAIL\s+.*$/gm) ?? [];
+  if (result.error) failed.unshift(`could not run pnpm: ${result.error.message}`);
+  row(
+    result.status === 0,
+    "spec package tests",
+    result.status === 0 ? "" : "run `pnpm exec turbo run test --filter=@taproot-ds/spec`",
+  );
+  for (const line of failed.slice(0, 5)) console.log(`        ${line.trim()}`);
+}
 
 /** The record's `spec validate` issues, with `TODO:` placeholders counted apart. */
 async function validation() {

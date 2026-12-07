@@ -126,7 +126,7 @@ async function scaffoldImplementation() {
     : (spec.rules ?? []).map((rule) => ({ ...rule, address: `${spec.id}#${rule.id}` }));
   if (!rules.length) {
     console.error(
-      `component.${name} has no rules yet. Complete the spec contract first (implement-component step 1).`,
+      `component.${name} has no rules yet. Add its parameters, rules, tokens, and rationale to the spec first.`,
     );
     process.exit(1);
   }

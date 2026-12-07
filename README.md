@@ -30,6 +30,8 @@ pnpm build
 pnpm test
 ```
 
-[`AGENTS.md`](AGENTS.md) has the working guide: how to query and edit the spec, add a component, and
-release packages. Decisions are in [`docs/adr/`](docs/adr), and token decisions are in
+`node packages/spec/bin/taproot.js help` says how to query and edit the spec.
+`pnpm component:new <name> --phase spec|implementation` scaffolds a new component, and
+`pnpm component:status <name>` says what it still needs. Checks enforce the rest: run `pnpm build`,
+`pnpm test`, `pnpm lint`, and `pnpm format:check`. Decisions are in [`docs/adr/`](docs/adr), and token decisions are in
 [`packages/tokens/docs/adr/`](packages/tokens/docs/adr).

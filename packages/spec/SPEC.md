@@ -456,8 +456,16 @@ The schema checks each record alone. Tools also check the corpus as a whole:
 - An example's asset files exist.
 - No text value starts with `TODO`. Scaffolded drafts use `TODO:` for text the author has not
   written yet.
+- A component's text names no element, ARIA attribute, slot, shadow DOM part, framework, or CSS,
+  and holds no code: a record says what a component is, not how a technology builds it. Keys,
+  `tokens`, `links`, `sources`, `known-issues`, and any `rationale` are not checked, since
+  rationale may compare implementations.
+- A record that is not a draft does not link to a draft, or name one as `instead`. A draft is not
+  built, so nothing should send a reader to it yet.
 
 ## Versioning
 
 The format version is the number at the end of the schema's `$id`. A change that makes a valid
-record invalid, or changes what a field means, increases it.
+record invalid, or changes what a field means, increases it. Cross-record checks are not part of the schema, so a new
+one does not; it reports content that breaks a rule the format already states, and the change notes
+it in the package changelog.

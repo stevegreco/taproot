@@ -84,6 +84,22 @@ describe("taproot CLI, real content", () => {
     expect(r.out).toContain("- component.button → component.badge: ");
   });
 
+  it("labels links to drafts", async () => {
+    // A draft may link to a draft; validate rejects only links from a record that is not one.
+    const content = fs.mkdtempSync(path.join(os.tmpdir(), "taproot-draft-links-"));
+    for (const file of ["future.spec.yaml", "thing.spec.yaml"]) {
+      const source = fs.readFileSync(path.join(fixture("link-to-draft"), file), "utf8");
+      const draft =
+        file === "thing.spec.yaml"
+          ? source.replace(/^summary:/m, "status: draft\nsummary:")
+          : source;
+      fs.writeFileSync(path.join(content, file), draft);
+    }
+    const r = await cli(["links", "component.thing", "--content", content]);
+    expect(r.err).toBe("");
+    expect(r.out).toContain("- component.future (draft): Something new.");
+  });
+
   it("lists rules as addresses", async () => {
     const r = await cli(["rules", "--level", "must", "--topic", "accessibility"]);
     expect(r.code).toBe(0);
@@ -133,7 +149,7 @@ describe("taproot CLI, real content", () => {
     expect(r.out).not.toContain("light");
   });
 
-  it("prints the agent instructions, and AGENTS.md carries the same text", async () => {
+  it("prints the agent instructions, and any copy in AGENTS.md carries the same text", async () => {
     const r = await cli(["help", "agents"]);
     expect(r.code).toBe(0);
     expect(r.out).toBe(`${AGENT_INSTRUCTIONS}\n`);
@@ -141,7 +157,7 @@ describe("taproot CLI, real content", () => {
     const copy = agents.match(
       /<!-- agent-instructions:start -->\n([\s\S]*?)\n<!-- agent-instructions:end -->/,
     );
-    expect(copy?.[1], "AGENTS.md copy of `taproot help agents`").toBe(AGENT_INSTRUCTIONS);
+    if (copy) expect(copy[1], "AGENTS.md copy of `taproot help agents`").toBe(AGENT_INSTRUCTIONS);
   });
 
   it("prints help", async () => {
@@ -674,15 +690,15 @@ describe("taproot CLI, forgiving lookups", () => {
   });
 
   it("says when nothing fits, and marks weak hits", async () => {
-    const weak = await cli(["search", "toast", "notification"]);
+    const weak = await cli(["search", "hologram", "notification"]);
     expect(weak.code).toBe(0);
-    expect(weak.out).toMatch(/^No strong match for "toast notification"\./);
+    expect(weak.out).toMatch(/^No strong match for "hologram notification"\./);
     expect(weak.out).toContain("`taproot list`, or read guideline.compose-or-propose");
     expect(weak.out).toContain("(weak match)");
     const strong = await cli(["search", "loading"]);
     expect(strong.out).toMatch(/^- component\.spinner — /);
     expect(strong.out.split("\n")[0]).not.toContain("(weak match)");
-    const json = JSON.parse((await cli(["search", "toast", "notification", "--json"])).out);
+    const json = JSON.parse((await cli(["search", "hologram", "notification", "--json"])).out);
     expect(json.every((hit) => hit.weak)).toBe(true);
   });
 });

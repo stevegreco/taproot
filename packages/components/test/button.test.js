@@ -59,7 +59,7 @@ describe("DsButton", () => {
     expect(submit).not.toHaveBeenCalled();
   });
 
-  test("[form-association] submits its associated form after native constraint validation", () => {
+  test("[form-submit-reset] submits its associated form after native constraint validation", () => {
     const form = render(`
       <form>
         <input name="email" type="email" required>
@@ -78,7 +78,7 @@ describe("DsButton", () => {
     expect(submit).toHaveBeenCalledOnce();
   });
 
-  test("[form-association] resets its associated form", () => {
+  test("[form-submit-reset] resets its associated form", () => {
     const form = render(`
       <form>
         <input name="query" value="initial">

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SpecError, loadSpec, validateSpec } from "../src/index.js";
+import { checkSources } from "../src/validate.js";
 import { fixture } from "./helpers.js";
 
 /** Each fixture folder holds exactly one mistake, and must produce exactly one issue. */
@@ -228,6 +229,20 @@ const cases = [
     path: "/usage/do/1",
     message: "is a `TODO:` placeholder; replace it",
   },
+  {
+    name: "link-to-draft",
+    file: "thing.spec.yaml",
+    line: 11,
+    path: "/usage/avoid/0/instead",
+    message: "`component.future` is a draft; point at it once it is no longer a draft",
+  },
+  {
+    name: "technology-term",
+    file: "thing.spec.yaml",
+    line: 13,
+    path: "/anatomy/control/description",
+    message: "names an element tag (`<button>`); a spec is technology-neutral",
+  },
   { name: "yaml-syntax", file: "thing.md", line: 3, path: "", message: "Flow sequence" },
 ];
 
@@ -336,5 +351,45 @@ describe("validation", () => {
     const relative = fixture("valid").replace(`${process.cwd()}/`, "");
     const { issues } = await validateSpec({ contentDir: relative });
     expect(issues).toEqual([]);
+  });
+});
+
+describe("technology-neutral text", () => {
+  const base = {
+    id: "component.thing",
+    type: "component",
+    title: "Thing",
+    summary: "Use Thing for testing.",
+    description: "A test component.",
+    usage: { do: ["Test."] },
+    anatomy: { control: { role: "interactive-surface", description: "The control." } },
+  };
+  const issuesFor = async (data) => {
+    const source = { file: "t.spec.yaml", data, issues: [], locate: () => 1, body: "" };
+    return (await checkSources([source])).issues.filter((i) => i.message.includes("neutral"));
+  };
+
+  it("passes plain English, rationale at any level, and sources", async () => {
+    expect(
+      await issuesFor({ ...base, description: "Shows open time slots. Lit segments fill." }),
+    ).toEqual([]);
+    const rule = {
+      id: "x",
+      level: "must",
+      topic: "behavior",
+      statement: "It works.",
+      rationale: "Unlike a native <select> element, it filters.",
+    };
+    expect(await issuesFor({ ...base, rules: [rule] })).toEqual([]);
+    const sources = [
+      { title: "MDN", url: "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/hr" },
+    ];
+    expect(await issuesFor({ ...base, sources })).toEqual([]);
+  });
+
+  it("reports slotted content and named slots", async () => {
+    expect(
+      await issuesFor({ ...base, description: "Content is slotted into the body." }),
+    ).toHaveLength(1);
   });
 });
