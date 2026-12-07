@@ -1,5 +1,11 @@
 # design-sync notes
 
+- [GENERAL] Target (2026-12-07): the system lives in the Claude Design System artifact named by
+  `artifactSlug` in `config.json`. The standalone Claude Design project (`movedFrom.projectId`) moved
+  to Claude on 2026-11-18 and is read-only, so `/design-sync` uploads to it are refused. Sync with
+  Claude's artifact tools instead: build the bundle and previews here as before, then publish the
+  changed `project/` files to the artifact (patch mode, index `project/design-system.json` last). The
+  artifact is public, so every publish must pass `shared_live: "public"` and its title.
 - [GENERAL] Taproot ships web components (`<ds-*>` custom elements, lit stories in `apps/storybook`), but Claude Design renders React. Decision (2026-11-18, user): sync `@taproot-ds/web-components` through thin React wrappers that render each `<ds-*>` element; the real web-components bundle registers the elements. The React package (`packages/react`) was not synced at first: only 8 components, private then.
 - [GENERAL] The wrapper package is `.design-sync/react-wrappers/`: `generate.mjs` (committed) reads `packages/components/dist/custom-elements.json` and writes `dist/index.js`, `dist/index.d.ts` and `dist/taproot.css` (Google Fonts @import + tokens.css + base.css). Re-run it after every web-components build (`cfg.buildCmd` does both). New elements, attributes and events show up with no edits.
 - [GENERAL] Generated story previews fail: the stories return lit templates, and React can't render them ("Objects are not valid as a React child ... _$litType$"). Fix: every component gets an owned `.design-sync/previews/<Name>.tsx` written in JSX with the wrappers, one export per story, using the same names. These also become the usage examples in `<Name>.prompt.md`.

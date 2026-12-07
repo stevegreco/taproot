@@ -1,5 +1,11 @@
 {
-  "projectId": "1b3814b4-e7d5-47df-a4c6-ea2dc0e33e16",
+  "artifactSlug": "8574dc11-4c6f-46cc-a795-56f7ef956deb",
+  "artifactUrl": "https://claude.ai/artifact/HUpxxDAuUetUvpxKLMZXaS",
+  "movedFrom": {
+    "projectId": "1b3814b4-e7d5-47df-a4c6-ea2dc0e33e16",
+    "movedAt": "2026-11-18",
+    "state": "read-only"
+  },
   "pkg": "@taproot-ds/react-wrappers",
   "globalName": "Taproot",
   "shape": "storybook",
