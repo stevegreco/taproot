@@ -24,3 +24,16 @@
 - The Select and Tabs previews have never been graded. The first sync after this change must recapture and grade both against Storybook (the web versions are the reference). React Select is a native select like the web one; React Tabs is built on React Aria, so check tab styling and the RTL story.
 - Toolchain: react/react-dom 19.3.1 and playwright 1.62.1 in `.ds-sync`, plus the chromium-1234 cache.
 - After the first upload (2026-11-18), the repo formatter rewrote `previews/Button.tsx` and `react-wrappers/generate.mjs`. The first re-sync will recapture and regrade the components those touch, even though nothing renders differently.
+
+## Sync log
+
+- 2026-12-07, `main@e740cb8` (from `4c11c14`): no changes to tokens, component source, stories,
+  patterns or guidelines, so the bundle and previews were not rebuilt. New since the last sync: draft
+  spec records `component.menu` and `component.table` (no implementation). The live README's
+  "Designing with Taproot" list now says both are drafts and not on `window.Taproot`, so Claude proposes
+  them instead of drawing look-alikes. `tokens.json` `meta.ref` and `meta.synced` updated. Edits were
+  made in place on the live artifact (README, tokens.json meta, index `lastChange`). When Menu or Table
+  ships, remove that README bullet, add the wrapper preview, and rebuild.
+- The live README has drifted from `conventions.md` (file paths such as `tokens.css` and
+  `components/bundle.css`, plus a "Designing with Taproot" section). Treat the live README as current;
+  bring `conventions.md` in line before the next full regeneration, or it will undo those edits.
