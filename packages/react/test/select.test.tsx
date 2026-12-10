@@ -510,6 +510,22 @@ describe("token bindings", () => {
     expect(s.fontWeight).toBe(resolve("--ds-semantic-typography-body-md-font-weight"));
   });
 
+  test("indicator: inside the control's padding, clear of the text, muted, then disabled", async () => {
+    const { rerender } = await render(<Example />);
+    const s = controlStyle();
+    const box = select().getBoundingClientRect();
+    const arrow = part("indicator").getBoundingClientRect();
+    const border = parseFloat(s.borderInlineEndWidth);
+    const padding = parseFloat(s.paddingInlineStart);
+    expect(s.appearance).toBe("none");
+    expect(Math.abs(box.right - arrow.right - border - padding)).toBeLessThan(1);
+    expect(border + parseFloat(s.paddingInlineEnd)).toBeGreaterThan(box.right - arrow.left);
+    const arrowColor = () => getComputedStyle(part("indicator")).borderBottomColor;
+    expect(arrowColor()).toBe(color("--ds-semantic-color-foreground-muted"));
+    await rerender(<Example disabled />);
+    expect(arrowColor()).toBe(color("--ds-semantic-color-foreground-disabled"));
+  });
+
   test("control hover: strong border", async () => {
     await render(<Example />);
     await userEvent.hover(control());
@@ -537,6 +553,7 @@ describe("token bindings", () => {
     expect(s.backgroundColor).toBe(color("--ds-semantic-color-background-disabled"));
     expect(s.color).toBe(fg);
     expect(s.borderTopColor).toBe(color("--ds-semantic-color-border-disabled"));
+    expect(s.opacity).toBe("1");
     expect(getComputedStyle(part("label")).color).toBe(fg);
     expect(getComputedStyle(part("hint")).color).toBe(fg);
   });

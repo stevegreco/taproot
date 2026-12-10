@@ -122,16 +122,56 @@ test("[forced-colors] keeps the boundary, focus, and disabled state visible unde
   });
   try {
     expect(matchMedia("(forced-colors: active)").matches).toBe(true);
-    const { control } = render();
+    const { field, control } = render();
+    const indicator = field.shadowRoot.querySelector(".indicator");
     expect(getComputedStyle(control).borderTopColor).toBe(resolvedValue("color", "ButtonText"));
+    expect(getComputedStyle(indicator).borderBottomColor).toBe(
+      resolvedValue("color", "ButtonText"),
+    );
 
     await userEvent.tab();
     expect(control.matches(":focus-visible")).toBe(true);
     expect(getComputedStyle(control).outlineColor).toBe(resolvedValue("color", "Highlight"));
 
-    control.disabled = true;
+    field.disabled = true;
     expect(getComputedStyle(control).borderTopColor).toBe(resolvedValue("color", "GrayText"));
+    expect(getComputedStyle(indicator).borderBottomColor).toBe(resolvedValue("color", "GrayText"));
   } finally {
     await cdp().send("Emulation.setEmulatedMedia", { features: [] });
   }
+});
+
+test.each(["ltr", "rtl"])(
+  "the arrow keeps the control's padding and clears the text in %s",
+  (dir) => {
+    const { field, control } = render();
+    field.dir = dir;
+    const style = getComputedStyle(control);
+    expect(style.appearance).toBe("none");
+
+    const box = control.getBoundingClientRect();
+    const arrow = field.shadowRoot.querySelector(".indicator").getBoundingClientRect();
+    const [outer, inner] =
+      dir === "ltr"
+        ? [box.right - arrow.right, box.right - arrow.left]
+        : [arrow.left - box.left, arrow.right - box.left];
+    const border = parseFloat(style.borderInlineEndWidth);
+    expect(Math.abs(outer - border - parseFloat(style.paddingInlineStart))).toBeLessThan(1);
+    expect(border + parseFloat(style.paddingInlineEnd)).toBeGreaterThan(inner);
+  },
+);
+
+test("clicking the arrow reaches the native select", () => {
+  const { field, control } = render();
+  const arrow = field.shadowRoot.querySelector(".indicator").getBoundingClientRect();
+  const hit = field.shadowRoot.elementFromPoint(
+    arrow.left + arrow.width / 2,
+    arrow.top + arrow.height / 2,
+  );
+  expect(hit).toBe(control);
+});
+
+test("a disabled select shows its tokens without the browser's fade", () => {
+  const { control } = render("disabled");
+  expect(getComputedStyle(control).opacity).toBe("1");
 });

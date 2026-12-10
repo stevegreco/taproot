@@ -1,7 +1,7 @@
 /* Select, styled from the bindings `taproot tokens component.select` lists. The control is a
    native select, so hover and focus come from :hover and :focus-visible rather than React Aria's
    data attributes. The root carries [data-disabled], [data-invalid], and [data-required]. The
-   platform draws the choice list and the opening indicator; the spec has no part for either. */
+   platform draws the choice list. */
 
 /* field: base */
 .ds-select {
@@ -27,11 +27,15 @@
 /* control: base. Border width is not in the spec: semantic.border-width is a guess. The control
    fills the field's width; the spec does not say. */
 .ds-select__control {
+  appearance: none;
+  display: block;
   box-sizing: border-box;
   margin: 0;
+  inline-size: 100%;
   min-inline-size: 0;
   padding-block: var(--ds-primitives-space-2);
-  padding-inline: var(--ds-primitives-space-3);
+  padding-inline: var(--ds-primitives-space-3)
+    calc(var(--ds-primitives-space-3) + 0.7em + var(--ds-primitives-space-2));
   background-color: var(--ds-semantic-color-background-surface);
   color: var(--ds-semantic-color-foreground-default);
   border: var(--ds-semantic-border-width) solid var(--ds-semantic-color-border-default);
@@ -41,6 +45,32 @@
   font-weight: var(--ds-semantic-typography-body-md-font-weight);
   line-height: var(--ds-semantic-typography-body-md-line-height);
   letter-spacing: var(--ds-semantic-typography-body-md-letter-spacing);
+}
+
+.ds-select__control-box {
+  position: relative;
+}
+
+/* indicator: base. Drawn here because browsers place their own arrow against the border, ignoring
+   the control's padding. Two borders of a square, turned to point down. The turned corner reaches
+   0.1em past the square, and the mark fills only its lower half, so both offsets correct for that. */
+.ds-select__indicator {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(var(--ds-semantic-border-width) + var(--ds-primitives-space-3) + 0.1em);
+  box-sizing: border-box;
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  margin-block: auto;
+  border-right: var(--ds-semantic-border-width) solid var(--ds-semantic-color-foreground-muted);
+  border-bottom: var(--ds-semantic-border-width) solid var(--ds-semantic-color-foreground-muted);
+  font-size: var(--ds-semantic-typography-body-md-font-size);
+  transform: translateY(-0.18em) rotate(45deg);
+  pointer-events: none;
+}
+
+.ds-select[data-disabled] .ds-select__indicator {
+  border-color: var(--ds-semantic-color-foreground-disabled);
 }
 
 /* control: hover. A valid, enabled control only. */
@@ -58,6 +88,8 @@
   background-color: var(--ds-semantic-color-background-disabled);
   color: var(--ds-semantic-color-foreground-disabled);
   border-color: var(--ds-semantic-color-border-disabled);
+  /* Chrome fades a disabled select, which would lighten the disabled tokens. */
+  opacity: 1;
 }
 
 /* control: focus. Width and offset come from the semantic focus tokens; the spec binds only color. */
@@ -104,5 +136,13 @@
 
   .ds-select__control:focus-visible {
     outline-color: Highlight;
+  }
+
+  .ds-select__indicator {
+    border-color: ButtonText;
+  }
+
+  .ds-select[data-disabled] .ds-select__indicator {
+    border-color: GrayText;
   }
 }

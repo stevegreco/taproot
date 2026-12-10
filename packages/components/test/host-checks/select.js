@@ -6,7 +6,7 @@ export default {
   defineExport: "defineSelect",
   events: ["change"],
   focusPart: "control",
-  parts: ["field", "label", "control", "hint", "error"],
+  parts: ["field", "label", "control", "indicator", "hint", "error"],
   requiresDefaultSlot: false,
   disabledAttribute: "disabled",
   fieldsetDisables: true,
