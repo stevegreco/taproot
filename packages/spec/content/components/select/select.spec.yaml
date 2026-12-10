@@ -42,6 +42,11 @@ anatomy:
   control:
     role: interactive-surface
     description: Single-choice control and its available choices, in order.
+  indicator:
+    role: indicator
+    description: >-
+      Arrow at the end of the control that shows it opens a list. It sits inside the control's
+      horizontal padding, and the selected text never runs under it.
   choice:
     role: container
     description: One choice the control offers, named by its visible text.
@@ -131,8 +136,8 @@ rules:
   - id: forced-colors
     extends: guideline.accessibility#forced-colors
     statement: >-
-      Under forced colors, the control boundary and keyboard focus stay visible, and a disabled
-      field stays distinguishable from an enabled one.
+      Under forced colors, the control boundary, the indicator, and keyboard focus stay visible,
+      and a disabled field stays distinguishable from an enabled one.
   - id: not-a-control
     waived: A select takes keyboard focus and opens a list to choose from.
 accessibility:
@@ -164,6 +169,7 @@ tokens:
       radius: semantic.radius.control
       padding-horizontal: primitives.space.3
       padding-vertical: primitives.space.2
+      gap: primitives.space.2
       font-family: semantic.typography.body.md.fontFamily
       font-size: semantic.typography.body.md.fontSize
       font-weight: semantic.typography.body.md.fontWeight
@@ -179,6 +185,12 @@ tokens:
       border: semantic.color.border.disabled
     invalid:
       border: semantic.color.border.status.danger.default
+  indicator:
+    base:
+      foreground: semantic.color.foreground.muted
+      border-width: semantic.border.width
+    disabled:
+      foreground: semantic.color.foreground.disabled
   hint:
     base:
       foreground: semantic.color.foreground.muted
@@ -226,3 +238,8 @@ rationale:
     why: Existing tokens cover the same label, hint, error, and control roles. No semantic spacing roles exist, so gaps and padding use spacing primitives.
   - decision: Use platform selection behavior without a custom overlay, search, or multiple selection.
     why: Platform selection preserves keyboard and touch behavior. Those other interactions need separate contracts.
+  - decision: Select draws its own indicator, while the platform draws the list.
+    why: >-
+      Platforms place their own arrow without regard to the control's padding, so it can touch the
+      border. Drawing it keeps the same inset everywhere. It points along the block direction, so
+      right-to-left layouts move it to the left edge without mirroring it.

@@ -194,29 +194,32 @@ export function Select({
           </span>
         ) : null}
       </label>
-      <select
-        ref={selectRef}
-        id={controlId}
-        className="ds-select__control"
-        name={name}
-        value={current}
-        disabled={disabled}
-        required={required}
-        aria-invalid={invalid || undefined}
-        aria-describedby={describedBy || undefined}
-        onInput={handleInput}
-        onChange={handleChange}
-      >
-        {options.map((item, index) =>
-          isGroup(item) ? (
-            <optgroup key={`group-${index}`} label={item.label} disabled={item.disabled}>
-              {item.options.map(renderOption)}
-            </optgroup>
-          ) : (
-            renderOption(item, index)
-          ),
-        )}
-      </select>
+      <div className="ds-select__control-box">
+        <select
+          ref={selectRef}
+          id={controlId}
+          className="ds-select__control"
+          name={name}
+          value={current}
+          disabled={disabled}
+          required={required}
+          aria-invalid={invalid || undefined}
+          aria-describedby={describedBy || undefined}
+          onInput={handleInput}
+          onChange={handleChange}
+        >
+          {options.map((item, index) =>
+            isGroup(item) ? (
+              <optgroup key={`group-${index}`} label={item.label} disabled={item.disabled}>
+                {item.options.map(renderOption)}
+              </optgroup>
+            ) : (
+              renderOption(item, index)
+            ),
+          )}
+        </select>
+        <span className="ds-select__indicator" aria-hidden="true" />
+      </div>
       {hint ? (
         <div id={hintId} className="ds-select__hint">
           {hint}

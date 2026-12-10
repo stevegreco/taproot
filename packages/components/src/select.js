@@ -61,7 +61,10 @@ export class DsSelect extends ForwardsFocus(Base) {
           <span class="label-text"></span>
           <span class="required" hidden aria-hidden="true">*</span>
         </label>
-        <select id="control" class="control" part="control"></select>
+        <div class="control-box">
+          <select id="control" class="control" part="control"></select>
+          <span class="indicator" part="indicator" aria-hidden="true"></span>
+        </div>
         <p id="hint" class="hint" part="hint" hidden></p>
         <p id="error" class="error" part="error" hidden aria-live="polite"></p>
       </div>

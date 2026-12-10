@@ -66,8 +66,8 @@ items:
 
 Select renders the platform's native select, not React Aria's Select. React Aria draws its own
 button, popover, and list box, and the contract asks for platform selection behavior without a
-custom overlay. The platform draws the list, its keyboard and typeahead behavior, and the opening
-indicator.
+custom overlay. The platform draws the list and handles its keyboard and typeahead behavior. Select
+draws the indicator.
 
 ## Choices
 

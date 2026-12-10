@@ -51,7 +51,9 @@
   width: 100%;
   box-sizing: border-box;
   margin: 0;
-  padding: var(--ds-primitives-space-2) var(--ds-primitives-space-3);
+  padding-block: var(--ds-primitives-space-2);
+  padding-inline: var(--ds-primitives-space-3)
+    calc(var(--ds-primitives-space-3) + 0.7em + var(--ds-primitives-space-2));
   border-style: solid;
   border-width: var(--ds-semantic-border-width);
   border-color: var(--ds-semantic-color-border-default);
@@ -64,8 +66,36 @@
   line-height: var(--ds-semantic-typography-body-md-line-height);
   letter-spacing: var(--ds-semantic-typography-body-md-letter-spacing);
   outline: none;
-  appearance: auto;
-  -webkit-appearance: auto;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.control-box {
+  position: relative;
+}
+
+/*
+ * The component draws the arrow because browsers place their own against the border, ignoring the
+ * control's padding. Two borders of a square, turned to point down. The turned corner reaches 0.1em
+ * past the square, and the mark fills only its lower half, so both offsets correct for that.
+ */
+.indicator {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(var(--ds-semantic-border-width) + var(--ds-primitives-space-3) + 0.1em);
+  box-sizing: border-box;
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  margin-block: auto;
+  border-right: var(--ds-semantic-border-width) solid var(--ds-semantic-color-foreground-muted);
+  border-bottom: var(--ds-semantic-border-width) solid var(--ds-semantic-color-foreground-muted);
+  font-size: var(--ds-semantic-typography-body-md-font-size);
+  transform: translateY(-0.18em) rotate(45deg);
+  pointer-events: none;
+}
+
+.field.is-disabled .indicator {
+  border-color: var(--ds-semantic-color-foreground-disabled);
 }
 
 .control::placeholder {
@@ -90,6 +120,8 @@
   background-color: var(--ds-semantic-color-background-disabled);
   border-color: var(--ds-semantic-color-border-disabled);
   color: var(--ds-semantic-color-foreground-disabled);
+  /* Chrome fades a disabled select, which would lighten the disabled tokens. */
+  opacity: 1;
   cursor: not-allowed;
 }
 
@@ -121,5 +153,11 @@
   }
   .control:focus-visible {
     outline-color: Highlight;
+  }
+  .indicator {
+    border-color: ButtonText;
+  }
+  .field.is-disabled .indicator {
+    border-color: GrayText;
   }
 }
