@@ -34,8 +34,14 @@ selects the numbered stop that best serves the role; matching semantic paths do 
 step numbers.
 
 Every published semantic color must respond meaningfully to theme selection unless an explicit,
-documented exemption is added to the parity audit. `foreground.disabled` is currently exempt: the
-same neutral gray remains recognizable and appropriately de-emphasized in both themes.
+documented exemption is added to the parity audit. These are currently exempt:
+
+- `foreground.disabled`: the same neutral gray remains recognizable and appropriately
+  de-emphasized in both themes.
+- `background.brand.default`, `background.action.primary.{default,hover,pressed}`,
+  `foreground.on.brand` and `foreground.on.action.primary`: the rust brand fill and its white
+  content are the same in both themes, so the brand reads as one color whichever theme is active.
+  White text on `robRoy.700` holds 5.6:1 in either theme.
 
 ### Explicit themes override the system preference
 
@@ -55,6 +61,12 @@ For an accepted stateful family such as
 - light themes move `hover` and `pressed` toward darker stops;
 - dark themes move them toward lighter stops; and
 - `pressed` moves farther than `hover` and must not resolve to the same value.
+
+The shared rust fill, `background.action.primary`, is the one exception: it steps darker in both
+themes, because a lighter fill would lose contrast with its white label. In the dark theme the
+matching `border.action.primary` family steps lighter instead, so the control still moves away from
+the page and its boundary clears 3:1 against the page and surfaces. The parity audit lists the
+exception rather than skipping the family.
 
 State names use `pressed`, not `press`. A semantic interaction family is published only when a
 current consumer requires the contract.

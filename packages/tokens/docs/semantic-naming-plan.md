@@ -59,9 +59,12 @@ Background tokens are used only for fills.
 In the light theme, `background.surface` uses `gray.25` to provide a near-white neutral containing layer
 against the warm `background.default`. It does not imply elevation.
 
-`background.disabled` uses the neutral gray scale so it does not inherit the warm cast of `clay` or
-the green cast of `blueSmoke`. It maps to `gray.100` in the light theme and `gray.900` in the dark
-theme.
+The dark foundation backgrounds use the neutral `gray` scale: `gray.950` for the page, `gray.900`
+for surfaces, `gray.975` for sunken wells, and `gray.800` for muted fills. `background.muted` uses
+`gray.100` in the light theme.
+
+`background.disabled` uses the neutral gray scale so it does not inherit the warm cast of `clay`. It
+maps to `gray.100` in the light theme and `gray.900` in the dark theme.
 
 `background.overlay` is translucent `gray.950`: 60% in the light theme and 75% in the dark theme. The
 dark page is already close to `gray.950`, so the same opacity would dim it less.
@@ -73,6 +76,9 @@ dark page is already close to `gray.950`, so the same opacity would dim it less.
 | `semantic.color.background.brand.default` | Solid non-interactive brand fill                      |
 | `semantic.color.background.brand.muted`   | Tinted brand surface for highlighted cards and badges |
 
+The brand is rust in both themes. `background.brand.default` maps to `robRoy.700` in light and
+dark, with `foreground.on.brand` at `gray.25`; ADR 0002 records this as a parity exemption.
+
 ### Actions
 
 | Token                                     | Purpose                     |
@@ -80,6 +86,10 @@ dark page is already close to `gray.950`, so the same opacity would dim it less.
 | `semantic.color.background.action.primary.default` | Resting primary-action fill |
 | `semantic.color.background.action.primary.hover`   | Hovered primary-action fill |
 | `semantic.color.background.action.primary.pressed` | Pressed primary-action fill |
+
+Primary action fills are the same rust in both themes: `robRoy.700`, `robRoy.800`, and `robRoy.900`
+for default, hover, and pressed, with `foreground.on.action.primary` at `gray.25`. They step darker
+in both themes so the white label keeps contrast; ADR 0002 records the exception.
 
 ### Destructive actions
 
@@ -247,7 +257,7 @@ brand hue because focus is a functional state rather than an achromatic foundati
 
 The accepted foundation mappings are `gray.500`, `gray.600`, `gray.200`, and `gray.300` for default,
 strong, subtle, and disabled in the light theme; the dark theme uses `gray.400`, `gray.300`,
-`gray.800`, and `gray.700`. Focus uses `robRoy.700` in light and `robRoy.400` in dark.
+`gray.800`, and `gray.700`. Focus uses `robRoy.700` in light and `robRoy.500` in dark.
 
 ### Brand
 
@@ -270,11 +280,12 @@ theme maps it to `robRoy.200`; the dark theme maps it to `robRoy.800`.
 | `semantic.color.border.action.destructive.hover`   | Destructive action boundary on hover     |
 | `semantic.color.border.action.destructive.pressed` | Destructive action boundary when pressed |
 
-Primary action borders match their corresponding `background.action.primary` values so a filled
-control has one visually unified surface. The light theme maps default, hover, and pressed to
-`robRoy.700`, `robRoy.800`, and `robRoy.900`; the dark theme maps them to `robRoy.400`,
-`robRoy.300`, and `robRoy.200`. Separate border contracts preserve the application boundary while
-allowing the border role to evolve independently later. Each state must retain 3:1 non-text
+In the light theme, primary action borders match their corresponding `background.action.primary`
+values so a filled control has one visually unified surface: `robRoy.700`, `robRoy.800`, and
+`robRoy.900`. The dark theme shares the rust fill but not the border, which maps to `robRoy.500`,
+`robRoy.400`, and `robRoy.300` so it clears 3:1 against the dark page and surfaces and steps
+lighter as ADR 0002 requires. Separate border contracts preserve the application boundary and let
+the border differ from the fill. Each state must retain 3:1 non-text
 contrast against every supported foundation background.
 
 Destructive action borders likewise match their corresponding

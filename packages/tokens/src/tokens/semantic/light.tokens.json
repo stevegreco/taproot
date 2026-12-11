@@ -18,7 +18,7 @@
           "$description": "Wells, inset regions, and grouped control beds"
         },
         "muted": {
-          "$value": "{primitives.color.blueSmoke.100}",
+          "$value": "{primitives.color.gray.100}",
           "$type": "color",
           "$description": "Quiet supporting regions and low-emphasis fills"
         },

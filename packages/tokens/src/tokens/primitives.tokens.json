@@ -15,7 +15,8 @@
         "700": { "$value": "#484848", "$type": "color" },
         "800": { "$value": "#373737", "$type": "color" },
         "900": { "$value": "#2b2b2b", "$type": "color" },
-        "950": { "$value": "#171717", "$type": "color" }
+        "950": { "$value": "#171717", "$type": "color" },
+        "975": { "$value": "#0e0e0e", "$type": "color" }
       },
       "grayAlpha": {
         "25": {

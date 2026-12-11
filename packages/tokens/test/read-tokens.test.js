@@ -61,7 +61,7 @@ test("the theme argument changes semantic values", () => {
 
   for (const path of [
     "semantic.color.background.default",
-    "semantic.color.background.action.primary.default",
+    "semantic.color.background.surface",
     "semantic.color.foreground.default",
   ]) {
     assert.ok(light.has(path), `light: missing ${path}`);
@@ -70,8 +70,10 @@ test("the theme argument changes semantic values", () => {
   }
 });
 
-test("primary action borders track their background in every interaction state", () => {
-  for (const theme of ["light", "dark"]) {
+// ADR 0002: the rust primary fill is shared by both themes, but in dark the
+// border takes lighter stops so it clears 3:1 against the dark page.
+test("light primary action borders track their background in every interaction state", () => {
+  for (const theme of ["light"]) {
     const semantic = readJson(
       new URL(`../src/tokens/semantic/${theme}.tokens.json`, import.meta.url),
     );

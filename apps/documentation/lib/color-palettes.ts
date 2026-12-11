@@ -35,7 +35,7 @@ const SCALE_DETAILS = [
   {
     key: "blueSmoke",
     title: "Blue Smoke",
-    description: "Neutral UI · cool gray-greens for structure and text",
+    description: "Cool gray-greens · kept in the palette, not used by the themes",
     kicker: "Core palette",
   },
   {
