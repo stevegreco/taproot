@@ -144,7 +144,7 @@ describe("spec MCP server", () => {
       arguments: { id: "component.button", condition: "variant.primary + hover", resolve: true },
     });
     expect(text(tokens)).toContain("`#823f1e`");
-    expect(text(tokens)).toContain("`#e8c468`");
+    expect(text(tokens)).toContain("`#e1ac3e`");
     const plain = await client.callTool({ name: "tokens", arguments: { id: "component.button" } });
     expect(text(plain)).not.toContain("| light");
     const rules = await client.callTool({ name: "rules", arguments: { level: "must" } });
