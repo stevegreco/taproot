@@ -12,7 +12,9 @@ import { defineLink } from "../src/link.js";
 import { defineRadioGroup } from "../src/radio-group.js";
 import { defineSelect } from "../src/select.js";
 import { defineSlider } from "../src/slider.js";
+import { defineProgressBar } from "../src/progress-bar.js";
 import { defineSwitch } from "../src/switch.js";
+import { defineTabs } from "../src/tabs.js";
 import { defineTextArea } from "../src/text-area.js";
 import { defineTextField } from "../src/text-field.js";
 
@@ -27,7 +29,9 @@ beforeAll(() => {
   defineRadioGroup("long-radio-group");
   defineSelect("long-select");
   defineSlider("long-slider");
+  defineProgressBar("long-progress-bar");
   defineSwitch("long-switch");
+  defineTabs("long-tabs");
   defineTextArea("long-text-area");
   defineTextField("long-text-field");
 });
@@ -63,6 +67,11 @@ describe("long unbreakable text wraps inside", () => {
     ["card title and body", `<long-card label="${long}" href="#">${long}</long-card>`],
     ["alert label and body", `<long-alert label="${long}">${long}</long-alert>`],
     ["link", `<long-link href="#">${long}</long-link>`],
+    ["progress bar label", `<long-progress-bar label="${long}" value="40"></long-progress-bar>`],
+    [
+      "tab",
+      `<long-tabs label="Account"><ds-tab-panel label="${long}" value="a">Panel</ds-tab-panel></long-tabs>`,
+    ],
     ["checkbox", `<long-checkbox ${messages}></long-checkbox>`],
     ["switch", `<long-switch ${messages}></long-switch>`],
     ["text field", `<long-text-field ${messages}></long-text-field>`],

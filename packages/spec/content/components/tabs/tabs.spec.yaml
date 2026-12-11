@@ -143,7 +143,8 @@ rules:
     topic: content
     statement: >-
       Keep to a handful of tabs that fit in one row at common widths. A row that overflows scrolls
-      sideways, and tabs off screen are easy to miss.
+      sideways, and tabs off screen are easy to miss. A tab is never wider than the row: a label
+      longer than the whole row wraps inside its tab.
   - id: not-a-control
     waived: Each tab takes keyboard focus and shows its view.
 accessibility:

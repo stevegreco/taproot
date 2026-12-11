@@ -20,6 +20,10 @@
   display: none;
 }
 
+.label {
+  overflow-wrap: anywhere;
+}
+
 .track {
   display: block;
   box-sizing: border-box;
