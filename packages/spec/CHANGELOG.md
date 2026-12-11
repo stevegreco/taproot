@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.5.0
+
+### Minor Changes
+
+- 7f28dc0: MCP tools return Markdown text only, without `structuredContent`, so clients such as Claude Code show agents the Markdown instead of JSON. Components waive the accessibility guideline's `not-a-control` or `visible-focus` rule, whichever does not fit them, so `rules` lists only the rules that apply.
+- dbef635: The MCP server runs on the v2 MCP SDK (`@modelcontextprotocol/server`) and serves clients on protocol `2026-07-28` as well as the 2025 revisions, over stdio and HTTP. Tools and their answers do not change. Code that connects the server from `createServer` or `createSpecServer` to its own transport must use v2 SDK transports.
+- 743de86: `taproot validate` reports text in a component record that names an element, ARIA attribute, slot, shadow DOM part, framework, or CSS, or holds code. A spec is technology-neutral; rationale, tokens, links, sources, and known issues are not checked.
+  
+  `taproot validate` also reports a link or `instead` from a built record to a draft, since a draft is not built yet. `taproot links` and `taproot get` label a link to a draft with "(draft)", including links derived from a draft's own links.
+- c785f4b: With no config file, `taproot` finds an installed `@taproot-ds/react-components` the same way it finds `@taproot-ds/web-components`, so `get --impl react` and `setup --impl react` work in a project that depends on it.
+
+### Patch Changes
+
+- 5267b4c: `get <address> --json` and `spec.section()` give a rule that extends another the `level` and `topic` it inherits, as `rules` does. Before, the JSON had only `id`, `extends`, and `statement`, so a reader could not tell how strong the rule was.
+- b8f9072: Link uses the text color instead of the brand color, at rest and on hover. An inline link's underline thickens on hover, so hover still shows. A standalone link keeps no underline at rest and an underline on hover.
+- b01dfa7: Long and odd data. A long string with no spaces, such as an email address, now wraps inside Card's title and body, Alert's label and body, Link, and the label, hint, and error of the form controls, instead of running past the edge. Avatar initials keep an emoji whole, skip a suffix such as Jr or III when picking the last word, and show the placeholder when the name is an email address or has no letters.
+- 11f67bc: Progress bar's label wraps a long string with no spaces instead of running past the edge. A tab is never wider than its tab row: a label longer than the whole row wraps inside its tab. Shorter labels stay on one line, and a row of tabs that does not fit still scrolls sideways.
+- bda70d4: Motion and press feedback. Button shrinks slightly while pressed. Switch slides its thumb between the ends of the track. Dialog fades and grows in on opening and closes at once. Progress bar moves its fill with a transform instead of resizing it. Under reduced motion, Button does not shrink, Switch and Progress bar move at once, and Dialog only fades. Hover styles apply only where a pointer can hover, so a tap on a touch screen no longer leaves a control looking hovered. The `primitives.ease.out` token is now a stronger ease-out, `cubic-bezier(0.23, 1, 0.32, 1)`, and `primitives.duration.slow` is 280ms instead of 360ms.
+- 5dde22a: The README says `spec.config.json` is optional: with no file, the tools configure themselves from the installed `@taproot-ds/web-components`, `@taproot-ds/react-components`, and `@taproot-ds/tokens`, and a config file replaces that detection.
+- 026ed5d: Select draws its own arrow, inset by the control's padding. Before, the browser drew it, and Chrome placed it against the border. A disabled Select also shows its disabled colors at full strength, without the fade Chrome adds. The spec adds the `indicator` part, and the web component exposes it as `part="indicator"`.
+
 ## 0.4.0
 
 ### Minor Changes

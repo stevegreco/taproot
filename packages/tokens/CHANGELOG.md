@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Minor Changes
+
+- d010113: The dark theme uses neutral grays instead of the green-tinted `blueSmoke` scale, with a new `gray.975` primitive for sunken wells. The brand and primary-action fill is the same rust (`robRoy.700`, stepping to `.800` and `.900`) with white content in both themes; dark primary borders use `robRoy.500`, `.400` and `.300`, and dark focus uses `robRoy.500`. Light `background.muted` is `gray.100`.
+
+### Patch Changes
+
+- bda70d4: Motion and press feedback. Button shrinks slightly while pressed. Switch slides its thumb between the ends of the track. Dialog fades and grows in on opening and closes at once. Progress bar moves its fill with a transform instead of resizing it. Under reduced motion, Button does not shrink, Switch and Progress bar move at once, and Dialog only fades. Hover styles apply only where a pointer can hover, so a tap on a touch screen no longer leaves a control looking hovered. The `primitives.ease.out` token is now a stronger ease-out, `cubic-bezier(0.23, 1, 0.32, 1)`, and `primitives.duration.slow` is 280ms instead of 360ms.
+
 ## 0.3.0
 
 ### Minor Changes
