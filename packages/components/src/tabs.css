@@ -21,9 +21,12 @@
   scrollbar-width: thin;
 }
 
+/* A tab keeps its label on one line, but never grows wider than the row: a label longer than the
+ * whole row wraps inside its tab, breaking anywhere if it must. */
 .tab {
   position: relative;
   flex: none;
+  max-inline-size: 100%;
   margin: 0;
   padding: var(--ds-primitives-space-2) var(--ds-primitives-space-3);
   border: 0;
@@ -35,14 +38,16 @@
   font-weight: var(--ds-semantic-typography-label-md-font-weight);
   line-height: var(--ds-semantic-typography-label-md-line-height);
   letter-spacing: var(--ds-semantic-typography-label-md-letter-spacing);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   cursor: pointer;
   outline: none;
 }
 
-.tab:hover {
-  color: var(--ds-semantic-color-foreground-default);
-  background: var(--ds-semantic-color-background-action-tertiary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover {
+    color: var(--ds-semantic-color-foreground-default);
+    background: var(--ds-semantic-color-background-action-tertiary-hover);
+  }
 }
 
 .tab[aria-selected="true"] {

@@ -337,6 +337,40 @@ describe("reducedMotion.reduce", () => {
     });
     expect(getComputedStyle(button()).transitionDuration).toBe("0s");
   });
+
+  test("[press-feedback] shrinks slightly while pressed", async () => {
+    await render(
+      <>
+        <button type="button">Before</button>
+        <Button>Save changes</Button>
+      </>,
+    );
+    expect(getComputedStyle(button()).transitionProperty).toContain("transform");
+    await tabToButton();
+    await userEvent.keyboard("[Space>]");
+    expect(button().hasAttribute("data-pressed")).toBe(true);
+    await expect
+      .poll(() => getComputedStyle(button()).transform)
+      .toBe("matrix(0.97, 0, 0, 0.97, 0, 0)");
+    await userEvent.keyboard("[/Space]");
+  });
+
+  test("[press-feedback] does not shrink when motion is reduced", async () => {
+    await cdp().send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+    });
+    await render(
+      <>
+        <button type="button">Before</button>
+        <Button>Save changes</Button>
+      </>,
+    );
+    await tabToButton();
+    await userEvent.keyboard("[Space>]");
+    expect(button().hasAttribute("data-pressed")).toBe(true);
+    expect(getComputedStyle(button()).transform).toBe("none");
+    await userEvent.keyboard("[/Space]");
+  });
 });
 
 describe("token bindings", () => {

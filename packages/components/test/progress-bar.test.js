@@ -26,12 +26,21 @@ function part(bar, name) {
   return bar.shadowRoot.querySelector(`[part~="${name}"]`);
 }
 
-/** The fill's length as a fraction of the track's. */
+/**
+ * The part of the fill the track shows. The fill slides into the track, which
+ * clips the rest, so its own box is not what the person sees.
+ */
+function visibleFill(bar) {
+  const fill = part(bar, "fill").getBoundingClientRect();
+  const track = part(bar, "track").getBoundingClientRect();
+  const left = Math.max(fill.left, track.left);
+  const right = Math.min(fill.right, track.right);
+  return { left, right, width: Math.max(0, right - left) };
+}
+
+/** The visible fill's length as a fraction of the track's. */
 function filled(bar) {
-  return (
-    part(bar, "fill").getBoundingClientRect().width /
-    part(bar, "track").getBoundingClientRect().width
-  );
+  return visibleFill(bar).width / part(bar, "track").getBoundingClientRect().width;
 }
 
 /**
@@ -133,18 +142,17 @@ describe("DsProgressBar", () => {
   test("[fills-from-start] grows from the left edge in left-to-right layouts", () => {
     const bar = render(`<${tagName} label="Uploading" value="25"></${tagName}>`);
 
-    expect(part(bar, "fill").getBoundingClientRect().left).toBe(
-      part(bar, "track").getBoundingClientRect().left,
-    );
+    expect(filled(bar)).toBeCloseTo(0.25);
+    expect(visibleFill(bar).left).toBe(part(bar, "track").getBoundingClientRect().left);
   });
 
   test("[fills-from-start] grows from the right edge in right-to-left layouts", () => {
     render(`<div dir="rtl"><${tagName} label="Uploading" value="25"></${tagName}></div>`);
     const bar = document.querySelector(tagName);
-    const fill = part(bar, "fill").getBoundingClientRect();
+    const fill = visibleFill(bar);
     const track = part(bar, "track").getBoundingClientRect();
 
-    expect(fill.width).toBeLessThan(track.width);
+    expect(fill.width / track.width).toBeCloseTo(0.25);
     expect(fill.right).toBe(track.right);
   });
 
@@ -174,7 +182,7 @@ describe("DsProgressBar", () => {
     expectRendered(bar, "fill");
     const style = getComputedStyle(part(bar, "fill"));
 
-    expect(style.transitionProperty).toContain("inline-size");
+    expect(style.transitionProperty).toBe("transform");
     expect(parseFloat(style.transitionDuration)).toBe(
       parseFloat(resolvedValue("transition-duration", "var(--ds-primitives-duration-slow)")),
     );

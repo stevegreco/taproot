@@ -235,7 +235,7 @@
       "none": { "$value": "0 0 #0000", "$type": "shadow" }
     },
     "ease": {
-      "out": { "$value": "cubic-bezier(0.22, 0.61, 0.36, 1)", "$type": "string" },
+      "out": { "$value": "cubic-bezier(0.23, 1, 0.32, 1)", "$type": "string" },
       "in": { "$value": "cubic-bezier(0.55, 0.06, 0.68, 0.19)", "$type": "string" },
       "inout": { "$value": "cubic-bezier(0.65, 0.05, 0.36, 1)", "$type": "string" },
       "soft": { "$value": "cubic-bezier(0.4, 0, 0.2, 1)", "$type": "string" }
@@ -243,7 +243,7 @@
     "duration": {
       "fast": { "$value": "140ms", "$type": "duration" },
       "base": { "$value": "220ms", "$type": "duration" },
-      "slow": { "$value": "360ms", "$type": "duration" },
+      "slow": { "$value": "280ms", "$type": "duration" },
       "xslow": { "$value": "600ms", "$type": "duration" }
     },
     "layout": {

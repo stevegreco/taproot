@@ -122,6 +122,12 @@ rules:
     level: must
     topic: accessibility
     statement: Expose dialog role, modal state, title, and any supplied description to assistive technology.
+  - id: open-motion
+    level: should
+    topic: behavior
+    statement: >-
+      On opening, the dialog fades in and grows slightly from its center, and the backdrop fades
+      in. Closing is instant. When the person prefers reduced motion, opening only fades.
   - id: visible-focus
     extends: guideline.accessibility#visible-focus
     statement: Keyboard focus is visibly indicated, including when the title receives initial focus.
@@ -138,8 +144,12 @@ tokens:
   backdrop:
     base:
       background: semantic.color.background.overlay
+      motion-duration: primitives.duration.base
+      motion-easing: primitives.ease.out
   dialog:
     base:
+      motion-duration: primitives.duration.base
+      motion-easing: primitives.ease.out
       background: semantic.color.background.surface
       foreground: semantic.color.foreground.default
       border: semantic.color.border.default
@@ -183,10 +193,13 @@ rationale:
       waiting for work must still provide a usable exit or explain how to cancel.
   - decision: Actions and close controls are composed with Button.
     why: Dialog owns modal behavior, while consumers own action labels and task outcomes.
-  - decision: No backdrop dismissal and no opening or closing animation.
+  - decision: No backdrop dismissal.
+    why: A stray pointer action should not discard a task.
+  - decision: A short fade and slight growth on opening; closing is instant; reduced motion keeps only the fade.
     why: >-
-      A stray pointer action should not discard a task. Instant transitions also satisfy reduced
-      motion preferences without a separate motion treatment.
+      Opening motion shows where the dialog came from and draws the eye to it. Once the person has
+      chosen, waiting for the dialog to leave only delays them. A fade has no movement, so it stays
+      under reduced motion.
   - decision: Layout follows reading direction; no directional artwork.
     why: Title, content, and actions follow the surrounding right-to-left or left-to-right flow.
   - decision: Semantic surface and overlay roles, with spacing primitives.

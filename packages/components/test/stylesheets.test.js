@@ -42,3 +42,29 @@ test.each(stylesheets)("%s draws focus rings with the shared focus tokens", (_fi
 test.each(stylesheets)("%s writes no lengths in pixels", (_file, css) => {
   expect(withoutComments(css).match(/(?<![\w-])\d*\.?\d+px\b/g) ?? []).toEqual([]);
 });
+
+// A tap on a touch screen leaves :hover applied until the next tap elsewhere, so
+// a hover style would stick. Hover styles apply only where a pointer can hover.
+// Forced-colors overrides of a hover style are exempt: they only undo it.
+test.each(stylesheets)("%s applies hover styles only where a pointer can hover", (_file, css) => {
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  const ungated = [];
+  const walk = (rules, gated) => {
+    for (const rule of rules) {
+      const condition = rule.conditionText ?? "";
+      if (rule.cssRules && !rule.selectorText) {
+        walk(
+          rule.cssRules,
+          gated ||
+            condition.includes("forced-colors") ||
+            condition === "(hover: hover) and (pointer: fine)",
+        );
+      } else if (rule.selectorText?.includes(":hover") && !gated) {
+        ungated.push(rule.selectorText);
+      }
+    }
+  };
+  walk(sheet.cssRules, false);
+  expect(ungated).toEqual([]);
+});

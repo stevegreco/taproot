@@ -30,6 +30,7 @@
 }
 
 .label {
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: baseline;
   gap: var(--ds-primitives-space-1);
@@ -73,8 +74,10 @@
   opacity: 1;
 }
 
-.control:hover:not(:disabled):not([aria-invalid="true"]) {
-  border-color: var(--ds-semantic-color-border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .control:hover:not(:disabled):not([aria-invalid="true"]) {
+    border-color: var(--ds-semantic-color-border-strong);
+  }
 }
 
 .control:focus-visible {
@@ -95,6 +98,7 @@
 
 .hint,
 .error {
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: var(--ds-semantic-typography-body-sm-font-family);
   font-size: var(--ds-semantic-typography-body-sm-font-size);

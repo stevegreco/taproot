@@ -15,7 +15,8 @@
 }
 
 .link {
-  color: var(--ds-semantic-color-foreground-brand-default);
+  overflow-wrap: anywhere;
+  color: var(--ds-semantic-color-foreground-default);
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
@@ -31,8 +32,12 @@
   cursor: pointer;
 }
 
-.link[href]:hover {
-  color: var(--ds-semantic-color-foreground-default);
+/* The link is in the text color at rest and on hover, so an inline link answers the pointer
+ * with a thicker underline instead (component.link#inline-hover-underline). */
+@media (hover: hover) and (pointer: fine) {
+  :host(:not([variant="standalone"])) .link[href]:hover {
+    text-decoration-thickness: 0.125em;
+  }
 }
 
 .link:focus-visible {
@@ -50,8 +55,10 @@
   text-decoration-line: none;
 }
 
-:host([variant="standalone"]) .link[href]:hover {
-  text-decoration-line: underline;
+@media (hover: hover) and (pointer: fine) {
+  :host([variant="standalone"]) .link[href]:hover {
+    text-decoration-line: underline;
+  }
 }
 
 ::slotted(svg) {

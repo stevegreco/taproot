@@ -93,6 +93,12 @@ rules:
     statement: >-
       An inline link is underlined at rest, so it is distinguishable from surrounding text without
       color.
+  - id: inline-hover-underline
+    level: should
+    topic: behavior
+    statement: >-
+      On hover, an inline link's underline grows thicker. The link keeps the text color, so the
+      underline is the hover cue.
   - id: standalone-underline-on-hover
     level: should
     topic: behavior
@@ -121,8 +127,6 @@ accessibility:
 tokens:
   control:
     base:
-      foreground: semantic.color.foreground.brand.default
-    hover:
       foreground: semantic.color.foreground.default
     focus:
       focus-ring: semantic.color.border.focus
@@ -142,8 +146,14 @@ tokens:
 rationale:
   - decision: Link consumes semantic tokens directly.
     why: >-
-      Tokens ADR 0003. Brand foreground is audited as text on the page background, and focus already has a
-      semantic role. No component-token namespace.
+      Tokens ADR 0003. Focus already has a semantic role. No component-token namespace.
+  - decision: Link uses the text color, not the brand color, at rest and on hover.
+    covers: [hover]
+    why: >-
+      The underline already marks an inline link, and a standalone link stands on its own line, so
+      color does not need to. Keeping the brand color for fills leaves it to mean emphasis. A
+      standalone link has no underline at rest and gains one on hover; an inline link's underline
+      thickens on hover.
   - decision: Placement is a variant, not a size.
     why: >-
       Inline and standalone links differ in typography and underline. Destination semantics are the

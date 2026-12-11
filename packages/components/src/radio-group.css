@@ -53,8 +53,10 @@
   -webkit-appearance: none;
 }
 
-:is(.control:hover, .choice:hover .control):not(:disabled, :checked, [aria-invalid="true"]) {
-  border-color: var(--ds-semantic-color-border-strong);
+@media (hover: hover) and (pointer: fine) {
+  :is(.control:hover, .choice:hover .control):not(:disabled, :checked, [aria-invalid="true"]) {
+    border-color: var(--ds-semantic-color-border-strong);
+  }
 }
 
 .control:focus-visible {
@@ -97,6 +99,7 @@
   background: var(--ds-semantic-color-foreground-disabled);
 }
 .label {
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: baseline;
   gap: var(--ds-primitives-space-1);
@@ -109,6 +112,7 @@
 }
 
 .option-label {
+  overflow-wrap: anywhere;
   color: var(--ds-semantic-color-foreground-default);
   font-family: var(--ds-semantic-typography-body-md-font-family);
   font-size: var(--ds-semantic-typography-body-md-font-size);
@@ -121,6 +125,7 @@
 /* Shared messages align with the group label. */
 .hint,
 .error {
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: var(--ds-semantic-typography-body-sm-font-family);
   font-size: var(--ds-semantic-typography-body-sm-font-size);

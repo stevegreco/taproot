@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
-import { userEvent } from "vitest/browser";
+import { cdp, userEvent } from "vitest/browser";
 import { defineDialog } from "../src/dialog.js";
 import { defineButton } from "../src/button.js";
 const tag = "test-ds-dialog";
@@ -7,7 +7,8 @@ beforeAll(() => {
   defineDialog(tag);
   defineButton("test-dialog-button");
 });
-afterEach(() => {
+afterEach(async () => {
+  await cdp().send("Emulation.setEmulatedMedia", { features: [] });
   document.body.replaceChildren();
   document.documentElement.style.removeProperty("overflow");
 });
@@ -24,7 +25,30 @@ function render() {
     buttons: dialog.querySelectorAll("button"),
   };
 }
+/** The properties transitioning on `element` right now. */
+function transitioning(element) {
+  return element
+    .getAnimations()
+    .map((animation) => animation.transitionProperty)
+    .sort();
+}
 describe("DsDialog", () => {
+  test("[open-motion] fades and grows in on opening, and closes at once", () => {
+    const { dialog, inner } = render();
+    dialog.showModal();
+    expect(transitioning(inner)).toEqual(["opacity", "transform"]);
+    dialog.close();
+    expect(getComputedStyle(inner).display).toBe("none");
+    expect(transitioning(inner)).toEqual([]);
+  });
+  test("[open-motion] only fades in under reduced motion", async () => {
+    await cdp().send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+    });
+    const { dialog, inner } = render();
+    dialog.showModal();
+    expect(transitioning(inner)).toEqual(["opacity"]);
+  });
   test.each(["blocked", "prevented"])(
     "[cancellation] %s dismissal survives repeated Escape without prior user activation",
     async (mode) => {

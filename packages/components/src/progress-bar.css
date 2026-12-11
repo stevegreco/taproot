@@ -20,6 +20,10 @@
   display: none;
 }
 
+.label {
+  overflow-wrap: anywhere;
+}
+
 .track {
   display: block;
   box-sizing: border-box;
@@ -29,15 +33,21 @@
   background-color: var(--ds-semantic-color-background-muted);
 }
 
-/* The fill is a block in the track's inline direction, so it starts at the
- * start edge and mirrors in right-to-left layouts with no extra rules. */
+/* The fill spans the track and slides in from the start edge, which the track clips. Moving it
+ * with a transform keeps the animation off layout and keeps the fill's rounded end round, which
+ * a scale would squash. Right-to-left layouts slide it the other way. */
 .fill {
   display: block;
-  inline-size: calc(var(--_fraction, 0) * 100%);
+  inline-size: 100%;
   block-size: 100%;
   border-radius: var(--ds-semantic-radius-pill);
   background-color: var(--ds-semantic-color-background-brand-default);
-  transition: inline-size var(--ds-primitives-duration-slow) var(--ds-primitives-ease-out);
+  transform: translateX(calc((var(--_fraction, 0) - 1) * 100%));
+  transition: transform var(--ds-primitives-duration-slow) var(--ds-primitives-ease-out);
+}
+
+.fill:dir(rtl) {
+  transform: translateX(calc((1 - var(--_fraction, 0)) * 100%));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -89,6 +89,12 @@ preferences:
   reducedMotion:
     - reduce
 rules:
+  - id: press-feedback
+    level: should
+    topic: behavior
+    statement: >-
+      While pressed, the button shrinks slightly as well as changing color, so the press is felt
+      under the pointer. When the person prefers reduced motion, it does not shrink.
   - id: label-describes-result
     level: must
     topic: content

@@ -15,8 +15,8 @@ links:
     - guideline.accessibility
 description: >-
   Shows a person as a small round picture. When there is no picture, or it fails to load, it shows
-  the person's initials, and when there is no name either, a generic person symbol. It is not a
-  control.
+  the person's initials, and when the name gives no initials, a generic person symbol. It is not
+  a control.
 usage:
   do:
     - Show who wrote a comment or message, beside their name.
@@ -53,7 +53,7 @@ anatomy:
     description: Up to two letters from the person's name, shown when there is no picture.
   placeholder:
     role: indicator
-    description: A generic person symbol, shown when there is neither a picture nor a name.
+    description: A generic person symbol, shown when there is neither a picture nor initials.
 parameters:
   name:
     kind: string
@@ -104,19 +104,26 @@ rules:
     topic: behavior
     statement: >-
       The avatar shows the picture when it loads. When there is no picture, or it fails to load,
-      it shows the initials. When there is no name either, it shows the placeholder symbol. It
+      it shows the initials. When the name gives no initials, it shows the placeholder symbol. It
       shows exactly one of the three.
   - id: initials-from-name
     level: must
     topic: behavior
     statement: >-
-      The initials are the first letter of the name's first word and the first letter of its last
-      word, in uppercase. A one-word name gives one letter.
+      The initials are the first character of the name's first word and the first character of its
+      last word, in uppercase. A one-word name gives one character. A character is what a reader
+      sees as one, so an emoji stays whole. A suffix such as Jr, Sr, II, III, or IV does not count
+      as the last word. A name that is an email address or has no letters gives no initials, so the
+      placeholder shows.
     examples:
       do:
         - Ada Lovelace shows AL
         - Grace Brewster Murray Hopper shows GH
         - Prince shows P
+        - Christopher Alexander Montgomery III shows CM
+        - dana shows D
+        - 王秀英 shows 王
+        - ada@example.com shows the placeholder
   - id: fixed-circle
     level: must
     topic: behavior

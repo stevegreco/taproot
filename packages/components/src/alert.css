@@ -63,6 +63,7 @@
 }
 
 .body {
+  overflow-wrap: anywhere;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -106,8 +107,10 @@
   height: 1lh;
 }
 
-.dismiss:hover {
-  background-color: var(--ds-semantic-color-background-action-tertiary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .dismiss:hover {
+    background-color: var(--ds-semantic-color-background-action-tertiary-hover);
+  }
 }
 
 .dismiss:active {

@@ -23,8 +23,8 @@
   cursor: pointer;
   outline: none;
   /* The spec binds motion duration and easing, not which properties move: the color properties
-     that change between states are a guess. */
-  transition-property: background-color, border-color, color;
+     that change between states are a guess. Transform carries the press shrink. */
+  transition-property: background-color, border-color, color, transform;
   transition-duration: var(--ds-primitives-duration-fast);
   transition-timing-function: var(--ds-primitives-ease-out);
 }
@@ -143,10 +143,20 @@
   background-color: transparent;
 }
 
+/* control: pressed (component.button#press-feedback). A slight shrink confirms the press. React
+   Aria sets no press state while disabled. */
+.ds-button[data-pressed] {
+  transform: scale(0.97);
+}
+
 /* control: reducedMotion.reduce */
 @media (prefers-reduced-motion: reduce) {
   .ds-button {
     transition: none;
+  }
+
+  .ds-button[data-pressed] {
+    transform: none;
   }
 }
 

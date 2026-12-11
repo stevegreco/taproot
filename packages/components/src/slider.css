@@ -27,6 +27,7 @@
 }
 
 .label {
+  overflow-wrap: anywhere;
   color: var(--ds-semantic-color-foreground-default);
   font-family: var(--ds-semantic-typography-label-md-font-family);
   font-size: var(--ds-semantic-typography-label-md-font-size);
@@ -115,8 +116,10 @@
   pointer-events: none;
 }
 
-.control:hover:not(:disabled) ~ .thumb {
-  background-color: var(--ds-semantic-color-background-action-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .control:hover:not(:disabled) ~ .thumb {
+    background-color: var(--ds-semantic-color-background-action-primary-hover);
+  }
 }
 
 /* As specific as the hover rule, and later, so the pointer still over the thumb keeps this color. */
@@ -136,6 +139,7 @@
 
 .hint,
 .error {
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: var(--ds-semantic-typography-body-sm-font-family);
   font-size: var(--ds-semantic-typography-body-sm-font-size);

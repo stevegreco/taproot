@@ -108,7 +108,8 @@
   transition:
     background-color var(--ds-primitives-duration-fast) var(--ds-primitives-ease-out),
     border-color var(--ds-primitives-duration-fast) var(--ds-primitives-ease-out),
-    color var(--ds-primitives-duration-fast) var(--ds-primitives-ease-out);
+    color var(--ds-primitives-duration-fast) var(--ds-primitives-ease-out),
+    transform var(--ds-primitives-duration-fast) var(--ds-primitives-ease-out);
 }
 
 :host([full-width]) .button {
@@ -129,14 +130,18 @@ slot {
   height: 1em;
 }
 
-.button:hover:not(:disabled) {
-  background-color: var(--_background-hover);
-  border-color: var(--_border-hover);
+@media (hover: hover) and (pointer: fine) {
+  .button:hover:not(:disabled) {
+    background-color: var(--_background-hover);
+    border-color: var(--_border-hover);
+  }
 }
 
+/* A slight shrink confirms the press under the pointer (component.button#press-feedback). */
 .button:active:not(:disabled) {
   background-color: var(--_background-press);
   border-color: var(--_border-press);
+  transform: scale(0.97);
 }
 
 .button:focus-visible {
@@ -216,5 +221,9 @@ slot {
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;
+  }
+
+  .button:active:not(:disabled) {
+    transform: none;
   }
 }

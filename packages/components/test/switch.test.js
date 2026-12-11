@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 import { userEvent, cdp } from "vitest/browser";
 import { defineSwitch } from "../src/switch.js";
+import { resolvedValue } from "./helpers/tokens.js";
 const tag = "test-switch";
 beforeAll(() => defineSwitch(tag));
 afterEach(async () => {
@@ -68,9 +69,32 @@ describe("DsSwitch", () => {
     expect(seen).toEqual([false]);
     expect(host.checked).toBe(false);
   });
-  test("thumb follows RTL direction and remains visible in forced colors", async () => {
+  test("slides the thumb between the ends of the track", () => {
+    const host = render();
+    const style = getComputedStyle(host.shadowRoot.querySelector(".indicator"));
+    expect(style.transitionProperty).toBe("transform");
+    expect(parseFloat(style.transitionDuration)).toBe(
+      parseFloat(resolvedValue("transition-duration", "var(--ds-primitives-duration-fast)")),
+    );
+  });
+  test("moves the thumb at once under reduced motion", async () => {
     await cdp().send("Emulation.setEmulatedMedia", {
-      features: [{ name: "forced-colors", value: "active" }],
+      features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+    });
+    const host = render();
+    const thumb = host.shadowRoot.querySelector(".indicator");
+    const off = thumb.getBoundingClientRect().left;
+    host.checked = true;
+    expect(getComputedStyle(thumb).transitionDuration).toBe("0s");
+    expect(thumb.getBoundingClientRect().left).toBeGreaterThan(off);
+  });
+  test("thumb follows RTL direction and remains visible in forced colors", async () => {
+    // Reduced motion puts the thumb at its end at once, so its position can be read right away.
+    await cdp().send("Emulation.setEmulatedMedia", {
+      features: [
+        { name: "forced-colors", value: "active" },
+        { name: "prefers-reduced-motion", value: "reduce" },
+      ],
     });
     const host = render();
     host.dir = "rtl";
