@@ -140,7 +140,7 @@ describe("taproot CLI, real content", () => {
     expect(r.code).toBe(0);
     expect(r.out).toContain("| light | dark |");
     expect(r.out).toContain("`#823f1e`");
-    expect(r.out).toContain("`#e8c468`");
+    expect(r.out).toContain("`#e1ac3e`");
   });
 
   it("omits values without --resolve", async () => {
