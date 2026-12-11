@@ -40,6 +40,7 @@
   line-height: var(--ds-semantic-typography-label-md-line-height);
   letter-spacing: var(--ds-semantic-typography-label-md-letter-spacing);
   text-align: start;
+  overflow-wrap: anywhere;
   cursor: pointer;
   outline: none;
 }

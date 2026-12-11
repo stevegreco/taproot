@@ -5,6 +5,7 @@
  */
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 
+import { defineAccordion } from "../src/accordion.js";
 import { defineAlert } from "../src/alert.js";
 import { defineCard } from "../src/card.js";
 import { defineCheckbox } from "../src/checkbox.js";
@@ -22,6 +23,7 @@ const long = "a".repeat(120) + "@example.com";
 const messages = `label="${long}" hint="${long}" error="${long}"`;
 
 beforeAll(() => {
+  defineAccordion("long-accordion");
   defineAlert("long-alert");
   defineCard("long-card");
   defineCheckbox("long-checkbox");
@@ -67,6 +69,10 @@ describe("long unbreakable text wraps inside", () => {
     ["card title and body", `<long-card label="${long}" href="#">${long}</long-card>`],
     ["alert label and body", `<long-alert label="${long}">${long}</long-alert>`],
     ["link", `<long-link href="#">${long}</long-link>`],
+    [
+      "accordion trigger",
+      `<long-accordion><ds-accordion-section label="${long}">Panel</ds-accordion-section></long-accordion>`,
+    ],
     ["progress bar label", `<long-progress-bar label="${long}" value="40"></long-progress-bar>`],
     [
       "tab",
