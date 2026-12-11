@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.1
+
+### Patch Changes
+
+- b8f9072: Link uses the text color instead of the brand color, at rest and on hover. An inline link's underline thickens on hover, so hover still shows. A standalone link keeps no underline at rest and an underline on hover.
+- b01dfa7: Long and odd data. A long string with no spaces, such as an email address, now wraps inside Card's title and body, Alert's label and body, Link, and the label, hint, and error of the form controls, instead of running past the edge. Avatar initials keep an emoji whole, skip a suffix such as Jr or III when picking the last word, and show the placeholder when the name is an email address or has no letters.
+- c80a12a: Accordion's trigger wraps a long string with no spaces instead of running past the edge.
+- 11f67bc: Progress bar's label wraps a long string with no spaces instead of running past the edge. A tab is never wider than its tab row: a label longer than the whole row wraps inside its tab. Shorter labels stay on one line, and a row of tabs that does not fit still scrolls sideways.
+- bda70d4: Motion and press feedback. Button shrinks slightly while pressed. Switch slides its thumb between the ends of the track. Dialog fades and grows in on opening and closes at once. Progress bar moves its fill with a transform instead of resizing it. Under reduced motion, Button does not shrink, Switch and Progress bar move at once, and Dialog only fades. Hover styles apply only where a pointer can hover, so a tap on a touch screen no longer leaves a control looking hovered. The `primitives.ease.out` token is now a stronger ease-out, `cubic-bezier(0.23, 1, 0.32, 1)`, and `primitives.duration.slow` is 280ms instead of 360ms.
+- 026ed5d: Select draws its own arrow, inset by the control's padding. Before, the browser drew it, and Chrome placed it against the border. A disabled Select also shows its disabled colors at full strength, without the fade Chrome adds. The spec adds the `indicator` part, and the web component exposes it as `part="indicator"`.
+- Updated dependencies [bda70d4]
+- Updated dependencies [d010113]
+  - @taproot-ds/tokens@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes
