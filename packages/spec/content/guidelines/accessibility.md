@@ -56,6 +56,13 @@ Tones that only color a part, such as a badge's status or the difference between
 destructive button, look the same under forced colors. Their text says which one it is
 (`not-color-alone`), so nothing is lost.
 
+## Long text
+
+Text that a person or a product supplies, such as a title, a label, a hint, or an error, can be one
+long string with no spaces, such as an email address or a file name. It wraps inside the component,
+breaking anywhere if it must, rather than running past the component's edge. The layout then holds
+at narrow widths and when text is enlarged.
+
 ## Hover
 
 Hover styles apply only where a pointer can hover, such as a mouse or trackpad. On a touch screen a

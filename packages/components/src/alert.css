@@ -63,6 +63,7 @@
 }
 
 .body {
+  overflow-wrap: anywhere;
   display: flex;
   flex: 1;
   flex-direction: column;

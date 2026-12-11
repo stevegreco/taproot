@@ -57,6 +57,7 @@
 }
 
 .title {
+  overflow-wrap: anywhere;
   margin: 0;
   color: var(--ds-semantic-color-foreground-default);
   font-family: var(--ds-semantic-typography-heading-sm-font-family);
@@ -96,6 +97,7 @@
 }
 
 .body {
+  overflow-wrap: anywhere;
   color: var(--ds-semantic-color-foreground-muted);
   font-family: var(--ds-semantic-typography-body-md-font-family);
   font-size: var(--ds-semantic-typography-body-md-font-size);

@@ -27,6 +27,7 @@
 }
 
 .label {
+  overflow-wrap: anywhere;
   color: var(--ds-semantic-color-foreground-default);
   font-family: var(--ds-semantic-typography-label-md-font-family);
   font-size: var(--ds-semantic-typography-label-md-font-size);
@@ -138,6 +139,7 @@
 
 .hint,
 .error {
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: var(--ds-semantic-typography-body-sm-font-family);
   font-size: var(--ds-semantic-typography-body-sm-font-size);

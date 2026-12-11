@@ -122,6 +122,7 @@
 }
 
 .label {
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: baseline;
   gap: var(--ds-primitives-space-1);
@@ -137,6 +138,7 @@
 /* Hint and error align with the label text, past the box and the row gap. */
 .hint,
 .error {
+  overflow-wrap: anywhere;
   margin: 0;
   padding-inline-start: calc(var(--ds-primitives-space-4) + var(--ds-primitives-space-2));
   font-family: var(--ds-semantic-typography-body-sm-font-family);

@@ -15,6 +15,7 @@
 }
 
 .link {
+  overflow-wrap: anywhere;
   color: var(--ds-semantic-color-foreground-brand-default);
   font-family: inherit;
   font-size: inherit;

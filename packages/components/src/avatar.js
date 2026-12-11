@@ -17,12 +17,29 @@ const SIZE_VALUES = new Set(["small", "medium", "large"]);
 
 const PLACEHOLDER = `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>`;
 
-/** The first letter of the first and last words, uppercased. */
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+const SUFFIXES = new Set(["jr", "sr", "ii", "iii", "iv"]);
+const EMAIL = /^[^\s@]+@[^\s@]+$/;
+
+/** The first character of a word, kept whole when it is an emoji or a combined letter. */
+function firstOf(word) {
+  return graphemes.segment(word)[Symbol.iterator]().next().value.segment;
+}
+
+/**
+ * The first character of the first and last words, uppercased
+ * (component.avatar#initials-from-name). A suffix such as Jr or III is not the
+ * last word. An email address or a name with no letters gives none, so the
+ * placeholder shows.
+ */
 function initialsOf(name) {
-  const words = name.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "";
-  const first = [...words[0]][0];
-  const last = words.length > 1 ? [...words[words.length - 1]][0] : "";
+  if (EMAIL.test(name) || !/\p{L}/u.test(name)) return "";
+  const words = name.split(/\s+/).filter(Boolean);
+  const named = words.filter(
+    (word, index) => index === 0 || !SUFFIXES.has(word.replace(/\.$/, "").toLowerCase()),
+  );
+  const first = firstOf(named[0]);
+  const last = named.length > 1 ? firstOf(named[named.length - 1]) : "";
   return (first + last).toLocaleUpperCase();
 }
 

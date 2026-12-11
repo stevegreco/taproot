@@ -99,6 +99,7 @@
   background: var(--ds-semantic-color-foreground-disabled);
 }
 .label {
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: baseline;
   gap: var(--ds-primitives-space-1);
@@ -111,6 +112,7 @@
 }
 
 .option-label {
+  overflow-wrap: anywhere;
   color: var(--ds-semantic-color-foreground-default);
   font-family: var(--ds-semantic-typography-body-md-font-family);
   font-size: var(--ds-semantic-typography-body-md-font-size);
@@ -123,6 +125,7 @@
 /* Shared messages align with the group label. */
 .hint,
 .error {
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: var(--ds-semantic-typography-body-sm-font-family);
   font-size: var(--ds-semantic-typography-body-sm-font-size);

@@ -157,12 +157,27 @@ describe("DsAvatar", () => {
     ["Prince", "P"],
     ["  ada   lovelace  ", "AL"],
     ["Ölga Ünal", "ÖÜ"],
+    ["Christopher Alexander Montgomery III", "CM"],
+    ["Martin Luther King Jr.", "MK"],
+    ["👩🏽‍💻 Priya", "👩🏽‍💻P"],
+    ["dana", "D"],
+    ["王秀英", "王"],
   ])("[initials-from-name] %j shows %s", (name, initials) => {
     const avatar = render(`<${tagName} name="${name}"></${tagName}>`);
     expectRendered(avatar, "initials");
 
     expect(part(avatar, "initials").textContent).toBe(initials);
   });
+
+  test.each(["ada@example.com", "42", "🙂"])(
+    "[initials-from-name] %j shows the placeholder, not initials",
+    (name) => {
+      const avatar = render(`<${tagName} name="${name}"></${tagName}>`);
+      expectRendered(avatar, "placeholder");
+
+      expect(shown(avatar)).toEqual(["placeholder"]);
+    },
+  );
 
   test("[not-a-control] takes no focus and exposes no control", () => {
     const avatar = render(`<${tagName} name="Ada Lovelace" image="${picture}"></${tagName}>`);
