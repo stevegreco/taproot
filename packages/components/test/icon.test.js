@@ -127,16 +127,17 @@ describe("DsIcon", () => {
     expect(color).toBe(resolvedValue("color", "var(--ds-semantic-color-foreground-disabled)"));
   });
 
-  test("[follows-text-color] follows a link's color on hover", async () => {
+  test("[follows-text-color] takes a link's color at rest and on hover", async () => {
     const link = render(
       `<${linkTag} href="#usage" variant="standalone">Usage <${tagName}>${svg}</${tagName}></${linkTag}>`,
     );
     const anchor = link.shadowRoot.querySelector("a");
     const iconColor = () => getComputedStyle(link.querySelector(tagName)).color;
-    const rest = iconColor();
+    link.style.color = "rgb(200, 0, 0)";
+    anchor.style.color = "inherit";
 
+    expect(iconColor()).toBe("rgb(200, 0, 0)");
     await userEvent.hover(anchor);
-    await expect.poll(iconColor).not.toBe(rest);
     expect(iconColor()).toBe(getComputedStyle(anchor).color);
     await userEvent.unhover(anchor);
   });

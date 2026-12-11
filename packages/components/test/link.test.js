@@ -103,6 +103,39 @@ describe("DsLink", () => {
     await userEvent.unhover(anchor);
   });
 
+  test("is drawn in the text color", () => {
+    const anchor = anchorOf(render(`<${tagName} href="#x">ADR</${tagName}>`));
+
+    expect(getComputedStyle(anchor).color).toBe(
+      resolvedValue("color", "var(--ds-semantic-color-foreground-default)"),
+    );
+  });
+
+  test("[inline-hover-underline] an inline link's underline thickens on hover", async () => {
+    const anchor = anchorOf(render(`<${tagName} href="#x">ADR</${tagName}>`));
+    const rest = getComputedStyle(anchor).textDecorationThickness;
+
+    await userEvent.hover(anchor);
+    const hovered = getComputedStyle(anchor).textDecorationThickness;
+    await userEvent.unhover(anchor);
+
+    expect(rest).toBe("from-font");
+    expect(parseFloat(hovered)).toBeGreaterThan(0);
+    expect(getComputedStyle(anchor).color).toBe(
+      resolvedValue("color", "var(--ds-semantic-color-foreground-default)"),
+    );
+  });
+
+  test("a standalone link's hover underline keeps the font's thickness", async () => {
+    const anchor = anchorOf(render(`<${tagName} variant="standalone" href="#x">All</${tagName}>`));
+
+    await userEvent.hover(anchor);
+    const thickness = getComputedStyle(anchor).textDecorationThickness;
+    await userEvent.unhover(anchor);
+
+    expect(thickness).toBe("from-font");
+  });
+
   test("[platform-navigation] activating the anchor navigates natively", () => {
     const link = render(`<${tagName} href="#ds-link-target">Jump</${tagName}>`);
     let clicks = 0;
