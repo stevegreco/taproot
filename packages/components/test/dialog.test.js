@@ -56,9 +56,15 @@ describe("DsDialog", () => {
       const frame = document.createElement("iframe");
       frame.name = mode;
       frame.src = new URL("./fixtures/dialog-escape.html", import.meta.url).href;
+      // The fixture's module script runs before the frame's load event, so the dialog
+      // exists once it fires. Polling instead gave a slow dev server only one second.
+      const loaded = new Promise((resolve) =>
+        frame.addEventListener("load", resolve, { once: true }),
+      );
       document.body.append(frame);
-      await expect.poll(() => frame.contentDocument?.querySelector("ds-dialog")?.open).toBe(true);
+      await loaded;
       const dialog = frame.contentDocument.querySelector("ds-dialog");
+      expect(dialog.open).toBe(true);
       const inner = dialog.shadowRoot.querySelector("dialog");
       expect(frame.contentWindow.navigator.userActivation.hasBeenActive).toBe(false);
       expect(dialog.dismissible).toBe(mode !== "blocked");
