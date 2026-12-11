@@ -33,9 +33,11 @@
 }
 
 /* Hover only signals a target (component.card#no-destination-no-link). */
-.surface:has(.link[href]:hover) {
-  border-color: var(--ds-semantic-color-border-default);
-  box-shadow: var(--ds-semantic-elevation-md);
+@media (hover: hover) and (pointer: fine) {
+  .surface:has(.link[href]:hover) {
+    border-color: var(--ds-semantic-color-border-default);
+    box-shadow: var(--ds-semantic-elevation-md);
+  }
 }
 
 /* The ring surrounds the whole target (component.card#visible-focus). */
@@ -77,10 +79,12 @@
   outline: none;
 }
 
-.link[href]:hover {
-  text-decoration-line: underline;
-  text-decoration-thickness: from-font;
-  text-underline-offset: 0.15em;
+@media (hover: hover) and (pointer: fine) {
+  .link[href]:hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.15em;
+  }
 }
 
 /* The target covers the surface (component.card#one-destination). */

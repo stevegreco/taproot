@@ -31,8 +31,10 @@
   cursor: pointer;
 }
 
-.link[href]:hover {
-  color: var(--ds-semantic-color-foreground-default);
+@media (hover: hover) and (pointer: fine) {
+  .link[href]:hover {
+    color: var(--ds-semantic-color-foreground-default);
+  }
 }
 
 .link:focus-visible {
@@ -50,8 +52,10 @@
   text-decoration-line: none;
 }
 
-:host([variant="standalone"]) .link[href]:hover {
-  text-decoration-line: underline;
+@media (hover: hover) and (pointer: fine) {
+  :host([variant="standalone"]) .link[href]:hover {
+    text-decoration-line: underline;
+  }
 }
 
 ::slotted(svg) {

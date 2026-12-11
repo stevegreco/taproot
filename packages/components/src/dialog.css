@@ -28,6 +28,29 @@ dialog[open] {
 dialog::backdrop {
   background: var(--ds-semantic-color-background-overlay);
 }
+/* Opening fades and grows the dialog from its center, so it reads as arriving rather than
+   appearing. Closing is instant: the person has finished with it (component.dialog#open-motion). */
+dialog[open],
+dialog[open]::backdrop {
+  transition:
+    opacity var(--ds-primitives-duration-base) var(--ds-primitives-ease-out),
+    transform var(--ds-primitives-duration-base) var(--ds-primitives-ease-out);
+}
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open],
+  dialog[open]::backdrop {
+    transition-property: opacity;
+  }
+}
 h2 {
   margin: 0;
   font-family: var(--ds-semantic-typography-title-font-family);

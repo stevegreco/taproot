@@ -83,6 +83,9 @@ states:
   - checked
   - disabled
   - invalid
+preferences:
+  reducedMotion:
+    - reduce
 rules:
   - id: stable-visible-label
     level: must
@@ -158,10 +161,14 @@ tokens:
     base:
       foreground: semantic.color.foreground.default
       size: primitives.space.3
+      motion-duration: primitives.duration.fast
+      motion-easing: primitives.ease.out
     checked:
       foreground: semantic.color.foreground.on.action.primary
     disabled:
       foreground: semantic.color.foreground.disabled
+    reducedMotion.reduce:
+      motion: none
   label:
     base:
       foreground: semantic.color.foreground.default
@@ -202,8 +209,10 @@ rationale:
     why: >-
       A setting is on or off. The consumer can disable it during saving and restore its previous
       state with an error if saving fails.
-  - decision: No animation or reduced motion variation.
-    why: The thumb changes position immediately.
+  - decision: The thumb slides between the ends of the track; reduced motion moves it at once.
+    why: >-
+      A short slide shows which way the setting changed. It only smooths a change the new position
+      already shows, so dropping it under reduced motion loses nothing.
   - decision: The thumb follows the inline direction in right-to-left layouts.
     why: Off sits at the start and on sits at the end of the track.
   - decision: Consume existing semantic colors and typography with the semantic pill radius.

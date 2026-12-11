@@ -56,6 +56,12 @@ Tones that only color a part, such as a badge's status or the difference between
 destructive button, look the same under forced colors. Their text says which one it is
 (`not-color-alone`), so nothing is lost.
 
+## Hover
+
+Hover styles apply only where a pointer can hover, such as a mouse or trackpad. On a touch screen a
+tap would otherwise leave the control looking hovered until the next tap elsewhere. Focus styles
+do not depend on the pointer and apply everywhere.
+
 ## Focus
 
 Draw every focus ring with the system focus constants (`taproot format`), so focus looks the same

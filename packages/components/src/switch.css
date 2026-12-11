@@ -53,8 +53,10 @@
   -webkit-appearance: none;
 }
 
-:is(.control:hover, .choice:hover .control):not(:disabled, :checked, [aria-invalid="true"]) {
-  border-color: var(--ds-semantic-color-border-strong);
+@media (hover: hover) and (pointer: fine) {
+  :is(.control:hover, .choice:hover .control):not(:disabled, :checked, [aria-invalid="true"]) {
+    border-color: var(--ds-semantic-color-border-strong);
+  }
 }
 
 .control:focus-visible {
@@ -78,23 +80,28 @@
 }
 
 /* The thumb is centered across the track and sits as far from each end as from the top and
-   bottom. The inset is that gap, measured from the outer edge of the track. */
+   bottom. The inset is that gap, measured from the outer edge of the track. Checking slides it
+   to the other end with a transform, toward the inline end, so it mirrors in right-to-left. */
 .indicator {
   --inset: calc((var(--ds-primitives-space-5) - var(--ds-primitives-space-3)) / 2);
+  --travel: calc(var(--ds-primitives-space-8) - var(--ds-primitives-space-3) - 2 * var(--inset));
+  --direction: 1;
   position: absolute;
   inset-inline-start: var(--inset);
   top: 50%;
   width: var(--ds-primitives-space-3);
   height: var(--ds-primitives-space-3);
   border-radius: var(--ds-semantic-radius-pill);
-  transform: translateY(-50%);
+  transform: translate(0, -50%);
   background: var(--ds-semantic-color-foreground-default);
   pointer-events: none;
+  transition: transform var(--ds-primitives-duration-fast) var(--ds-primitives-ease-out);
+}
+.indicator:dir(rtl) {
+  --direction: -1;
 }
 .control:checked + .indicator {
-  inset-inline-start: calc(
-    var(--ds-primitives-space-8) - var(--ds-primitives-space-3) - var(--inset)
-  );
+  transform: translate(calc(var(--direction) * var(--travel)), -50%);
   background: var(--ds-semantic-color-foreground-on-action-primary);
 }
 .control:disabled + .indicator {
@@ -176,6 +183,12 @@
 
   .control:focus-visible {
     outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition: none;
   }
 }
 

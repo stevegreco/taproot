@@ -106,6 +106,47 @@ describe("DsButton", () => {
   });
 });
 
+describe("DsButton press feedback", () => {
+  /** The rule for `selector` in the button's stylesheet, inside a media rule matching `media`. */
+  function rule(button, selector, media = null) {
+    for (const sheet of button.shadowRoot.adoptedStyleSheets) {
+      for (const top of sheet.cssRules) {
+        const rules = media ? (top.conditionText === media ? top.cssRules : []) : [top];
+        for (const candidate of rules) {
+          if (candidate.selectorText === selector) return candidate;
+        }
+      }
+    }
+    return null;
+  }
+
+  test("[press-feedback] shrinks slightly while pressed, with a transform transition", () => {
+    const button = render(`<${tagName}>Save</${tagName}>`);
+    const style = getComputedStyle(button.shadowRoot.querySelector("button"));
+
+    expect(rule(button, ".button:active:not(:disabled)").style.transform).toBe("scale(0.97)");
+    expect(style.transitionProperty).toContain("transform");
+    expect(style.transitionProperty).toContain("background-color");
+  });
+
+  test("[press-feedback] does not shrink under reduced motion", async () => {
+    const button = render(`<${tagName}>Save</${tagName}>`);
+    const reduced = "(prefers-reduced-motion: reduce)";
+
+    expect(rule(button, ".button:active:not(:disabled)", reduced).style.transform).toBe("none");
+    await cdp().send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+    });
+    try {
+      expect(getComputedStyle(button.shadowRoot.querySelector("button")).transitionDuration).toBe(
+        "0s",
+      );
+    } finally {
+      await cdp().send("Emulation.setEmulatedMedia", { features: [] });
+    }
+  });
+});
+
 async function withForcedColors(check) {
   await cdp().send("Emulation.setEmulatedMedia", {
     features: [{ name: "forced-colors", value: "active" }],

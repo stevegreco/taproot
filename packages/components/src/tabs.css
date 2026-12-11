@@ -40,9 +40,11 @@
   outline: none;
 }
 
-.tab:hover {
-  color: var(--ds-semantic-color-foreground-default);
-  background: var(--ds-semantic-color-background-action-tertiary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover {
+    color: var(--ds-semantic-color-foreground-default);
+    background: var(--ds-semantic-color-background-action-tertiary-hover);
+  }
 }
 
 .tab[aria-selected="true"] {

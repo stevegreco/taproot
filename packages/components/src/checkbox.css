@@ -61,13 +61,15 @@
   -webkit-appearance: none;
 }
 
-:is(.control:hover, .choice:hover .control):not(
-  :disabled,
-  :checked,
-  :indeterminate,
-  [aria-invalid="true"]
-) {
-  border-color: var(--ds-semantic-color-border-strong);
+@media (hover: hover) and (pointer: fine) {
+  :is(.control:hover, .choice:hover .control):not(
+    :disabled,
+    :checked,
+    :indeterminate,
+    [aria-invalid="true"]
+  ) {
+    border-color: var(--ds-semantic-color-border-strong);
+  }
 }
 
 .control:focus-visible {

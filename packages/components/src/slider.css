@@ -115,8 +115,10 @@
   pointer-events: none;
 }
 
-.control:hover:not(:disabled) ~ .thumb {
-  background-color: var(--ds-semantic-color-background-action-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .control:hover:not(:disabled) ~ .thumb {
+    background-color: var(--ds-semantic-color-background-action-primary-hover);
+  }
 }
 
 /* As specific as the hover rule, and later, so the pointer still over the thumb keeps this color. */

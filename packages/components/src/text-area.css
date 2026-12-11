@@ -73,8 +73,10 @@
   opacity: 1;
 }
 
-.control:hover:not(:disabled):not([aria-invalid="true"]) {
-  border-color: var(--ds-semantic-color-border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .control:hover:not(:disabled):not([aria-invalid="true"]) {
+    border-color: var(--ds-semantic-color-border-strong);
+  }
 }
 
 .control:focus-visible {
