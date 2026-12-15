@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0
+
+### Minor Changes
+
+- cc201f5: Accordion expands a collapsed section when a link, or the address the page opens at, points to the section or to content inside it. It reports `toggle` and scrolls the destination into view.
+- d905ae2: Enter in Text field submits its form, as it does in a native input. The spec adds the `enter-submits` rule.
+- d12249d: Link marks the current page or section in navigation. The spec adds a `current` parameter, and `<ds-link>` passes `aria-current` to the anchor inside it so assistive technology announces it. Link draws no current style; the navigation around it does.
+
 ## 0.5.0
 
 ### Minor Changes

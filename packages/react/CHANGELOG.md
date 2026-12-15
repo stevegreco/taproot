@@ -1,5 +1,13 @@
 # @taproot-ds/react-components
 
+## 0.1.1
+
+### Patch Changes
+
+- 3390558: The setup guide that `taproot setup` prints now covers the experimental color palettes: how to load one, and that token values in the spec are the default palette's.
+- Updated dependencies [6838a6d]
+  - @taproot-ds/tokens@0.5.0
+
 ## 0.1.0
 
 ### Minor Changes

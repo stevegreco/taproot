@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.0
+
+### Minor Changes
+
+- cc201f5: Accordion expands a collapsed section when a link, or the address the page opens at, points to the section or to content inside it. It reports `toggle` and scrolls the destination into view.
+- d905ae2: Enter in Text field submits its form, as it does in a native input. The spec adds the `enter-submits` rule.
+- d12249d: Link marks the current page or section in navigation. The spec adds a `current` parameter, and `<ds-link>` passes `aria-current` to the anchor inside it so assistive technology announces it. Link draws no current style; the navigation around it does.
+
+### Patch Changes
+
+- de29719: Tab in Dialog wraps to a radio group's checked option instead of its first or last one. Alert also skips unchecked options when it moves focus after being dismissed.
+- 3390558: The setup guide that `taproot setup` prints now covers the experimental color palettes: how to load one, and that token values in the spec are the default palette's.
+- e56f747: Tabs scrolls its row to show a tab selected through `value`.
+- Updated dependencies [6838a6d]
+  - @taproot-ds/tokens@0.5.0
+
 ## 0.3.1
 
 ### Patch Changes
