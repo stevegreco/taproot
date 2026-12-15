@@ -57,6 +57,12 @@ parameters:
       inline: pattern.action-hierarchy#inline
       standalone: pattern.action-hierarchy#standalone
     default: inline
+  current:
+    kind: string
+    description: >-
+      Marks the link, in a set of navigation links, that matches where the person is. Says whether
+      it leads to the page being shown or to a section that contains that page. Leave it unset on
+      every other link.
 events:
   activate: Follows the link to its destination.
 states:
@@ -113,6 +119,16 @@ rules:
     level: must
     topic: accessibility
     statement: The purpose of the link is clear from its text, or from its text and the sentence around it.
+  - id: current-exposed
+    level: must
+    topic: accessibility
+    statement: When current is set, assistive technology announces the link as the current one.
+  - id: show-current
+    level: should
+    topic: content
+    statement: >-
+      Where a link is current, the navigation around it shows so by more than color, such as a bar
+      or heavier text. Link draws no current style of its own.
   - id: not-color-alone
     extends: guideline.accessibility#not-color-alone
     statement: An inline link does not depend on color alone to be identified.
@@ -158,6 +174,10 @@ rationale:
     why: >-
       Inline and standalone links differ in typography and underline. Destination semantics are the
       same.
+  - decision: Current is exposed to assistive technology but has no style.
+    why: >-
+      A sidebar, a breadcrumb, and a row of page links each mark the current link differently, so
+      the navigation draws the mark. Only Link can expose the state, because it owns the control.
   - decision: The underline is not a visual mapping.
     why: >-
       Text decoration is fixed component behavior, not a token channel. The behavior rules state

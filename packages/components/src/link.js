@@ -18,7 +18,7 @@ import {
 const styleSheet = lazyStyleSheet(styles);
 
 export class DsLink extends ForwardsFocus(Base) {
-  static observedAttributes = ["href"];
+  static observedAttributes = ["href", "aria-current"];
 
   #anchor;
 
@@ -33,11 +33,10 @@ export class DsLink extends ForwardsFocus(Base) {
   }
 
   attributeChangedCallback(name, _old, value) {
-    if (name !== "href") return;
     // An anchor without href has no link role and is not focusable, which is
     // the contract for a link with no destination.
-    if (value === null) this.#anchor.removeAttribute("href");
-    else this.#anchor.setAttribute("href", value);
+    if (value === null) this.#anchor.removeAttribute(name);
+    else this.#anchor.setAttribute(name, value);
   }
 
   get [focusTarget]() {

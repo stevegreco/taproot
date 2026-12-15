@@ -179,6 +179,17 @@ describe("DsLink", () => {
     expect(location.hash).toBe("");
   });
 
+  test("[current-exposed] exposes the current page on the link itself", () => {
+    const link = render(`<${tagName} href="/releases" aria-current="page">Releases</${tagName}>`);
+
+    expect(anchorOf(link).getAttribute("aria-current")).toBe("page");
+    link.setAttribute("aria-current", "true");
+    expect(anchorOf(link).getAttribute("aria-current")).toBe("true");
+    link.removeAttribute("aria-current");
+    expect(anchorOf(link).hasAttribute("aria-current")).toBe(false);
+    expect(anchorOf(link).getAttribute("href")).toBe("/releases");
+  });
+
   test("[no-disabled-state] has no disabled state to set", () => {
     const link = render(`<${tagName} href="#x" disabled>Go</${tagName}>`);
     const anchor = anchorOf(link);
