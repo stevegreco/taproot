@@ -2,6 +2,11 @@ import { CSS_PREFIX } from "./src/flatten.js";
 
 export const THEMES = ["light", "dark"];
 
+// Optional color palettes. Each file replaces the values of existing color and
+// shadow primitives and never adds a token, so light and dark resolve through
+// the same semantic files as the default palette.
+export const PALETTES = ["pine", "spruce", "tidal"];
+
 export const PRIMITIVES_SOURCE = "src/tokens/primitives.tokens.json";
 
 export function semanticThemeSource(theme) {
@@ -116,6 +121,77 @@ export function semanticConfig(theme) {
   };
 }
 
+export function paletteSource(palette) {
+  return `src/tokens/palettes/${palette}.tokens.json`;
+}
+
+const isPaletteToken = ({ path }) =>
+  path[0] === "semantic" && (path[1] === "color" || path[1] === "elevation");
+
+// One palette in one theme. The selectors outrank tokens.css, so a palette
+// stylesheet works whichever order the two load in.
+export function paletteConfig(palette, theme) {
+  const root = `:root[data-palette="${palette}"]`;
+  const file = (name, selector, filter) => ({
+    destination: `${name}.css`,
+    format: "css/variables",
+    filter,
+    options: { selector },
+  });
+
+  return {
+    include: [PRIMITIVES_SOURCE],
+    source: [paletteSource(palette), ...semanticDescriptionSources(theme)],
+    platforms: {
+      css: {
+        transformGroup: "css",
+        prefix: CSS_PREFIX,
+        buildPath: `dist/css/palettes/${palette}/`,
+        files:
+          theme === "light"
+            ? [
+                file(
+                  "light",
+                  root,
+                  (token) =>
+                    isPaletteToken(token) ||
+                    (token.path[0] === "primitives" && token.path[1] === "shadow"),
+                ),
+              ]
+            : [
+                file("dark.system", `${root}:not([data-theme])`, isPaletteToken),
+                file("dark", `${root}[data-theme="dark"]`, isPaletteToken),
+              ],
+      },
+      // Read by the audits, not exported from the package.
+      tokensJson: {
+        transformGroup: "js",
+        buildPath: `dist/tokens/palettes/${palette}/`,
+        files: [
+          {
+            destination: `semantic.${theme}.json`,
+            format: "json/nested",
+            filter: (token) => token.path[0] === "semantic",
+          },
+          ...(theme === "light"
+            ? [
+                {
+                  destination: "primitives.json",
+                  format: "json/nested",
+                  filter: (token) => token.path[0] === "primitives",
+                },
+              ]
+            : []),
+        ],
+      },
+    },
+  };
+}
+
 export function getAllConfigs() {
-  return [primitivesConfig, ...THEMES.map(semanticConfig)];
+  return [
+    primitivesConfig,
+    ...THEMES.map(semanticConfig),
+    ...PALETTES.flatMap((palette) => THEMES.map((theme) => paletteConfig(palette, theme))),
+  ];
 }

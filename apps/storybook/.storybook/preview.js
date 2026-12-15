@@ -1,4 +1,7 @@
 import "@taproot-ds/tokens/css";
+import "@taproot-ds/tokens/palettes/pine";
+import "@taproot-ds/tokens/palettes/spruce";
+import "@taproot-ds/tokens/palettes/tidal";
 import "@taproot-ds/web-components";
 import "./preview.css";
 
@@ -10,6 +13,8 @@ function withTheme(story, { globals }) {
   const root = document.documentElement;
   if (globals.theme === "system") root.removeAttribute("data-theme");
   else root.setAttribute("data-theme", globals.theme);
+  if (globals.palette === "default") root.removeAttribute("data-palette");
+  else root.setAttribute("data-palette", globals.palette);
   return story();
 }
 
@@ -30,8 +35,22 @@ export default {
         dynamicTitle: true,
       },
     },
+    palette: {
+      description: "Color palette",
+      toolbar: {
+        title: "Palette",
+        icon: "paintbrush",
+        items: [
+          { value: "default", title: "Default palette" },
+          { value: "pine", title: "Pine" },
+          { value: "spruce", title: "Spruce" },
+          { value: "tidal", title: "Tidal" },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: "system" },
+  initialGlobals: { theme: "system", palette: "default" },
   parameters: {
     backgrounds: { disable: true },
     controls: { expanded: true },

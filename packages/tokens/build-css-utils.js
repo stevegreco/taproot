@@ -37,3 +37,12 @@ export function createCombinedCss({ primitives, semanticLight, semanticDarkSyste
     .join("\n\n")
     .concat("\n");
 }
+
+// Only the colors and shadows that differ by palette. tokens.css still supplies
+// everything else, including color-scheme.
+export function createPaletteCss({ light, darkSystem, dark }) {
+  return [light, wrapInMediaQuery(darkSystem, SYSTEM_DARK_QUERY), dark]
+    .map((css) => css.trim())
+    .join("\n\n")
+    .concat("\n");
+}

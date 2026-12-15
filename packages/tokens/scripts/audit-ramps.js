@@ -52,9 +52,9 @@ function hsl(hex) {
 
 // A ramp is a color group of more than two stops whose keys are all numeric.
 // Single values (white, black) and two-stop groups (grayAlpha) are not ramps.
-function ramps() {
-  const colors = JSON.parse(readFileSync(join(ROOT, "dist/tokens/primitives.json"), "utf-8"))
-    .primitives.color;
+function ramps(dir) {
+  const colors = JSON.parse(readFileSync(join(ROOT, dir, "primitives.json"), "utf-8")).primitives
+    .color;
 
   return Object.entries(colors).filter(
     ([, group]) =>
@@ -66,12 +66,12 @@ function ramps() {
   );
 }
 
-export function run() {
+export function run(dir = "dist/tokens") {
   const failures = [];
   console.log("\nRamp integrity — ADR 0002");
   console.log(`  ${"─".repeat(60)}`);
 
-  const found = ramps();
+  const found = ramps(dir);
 
   for (const [name, group] of found) {
     const stops = Object.keys(group)

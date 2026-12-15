@@ -26,6 +26,8 @@
     "./css": "./dist/css/tokens.css",
     "./base": "./dist/css/base.css",
     "./base.css": "./dist/css/base.css",
+    "./palettes/*.css": "./dist/css/palettes/*.css",
+    "./palettes/*": "./dist/css/palettes/*.css",
     "./tokens/primitives": "./dist/tokens/primitives.json",
     "./tokens/semantic-light": "./dist/tokens/semantic.light.json",
     "./tokens/semantic-dark": "./dist/tokens/semantic.dark.json",

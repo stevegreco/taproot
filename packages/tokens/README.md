@@ -149,6 +149,30 @@ When the attribute is absent, changes to the system preference apply without Jav
 refresh. The stylesheet also sets `color-scheme`, so supported browser controls and scrollbars
 match the active theme.
 
+### Palettes (experimental)
+
+A palette swaps the color and shadow values and keeps every token name, so components and product
+styles need no changes. Each one supports light and dark and follows `data-theme` the same way. To
+use one, load its stylesheet with `tokens.css` and name it on `<html>`:
+
+```js
+import "@taproot-ds/tokens/css";
+import "@taproot-ds/tokens/palettes/pine";
+```
+
+```html
+<html data-palette="pine"></html>
+```
+
+| Palette  | Look                              |
+| -------- | --------------------------------- |
+| `pine`   | Deep evergreen on sage paper      |
+| `spruce` | Muted forest green on oat paper   |
+| `tidal`  | Harbor blue on cool mist          |
+
+Without the attribute, the default palette applies. Load several stylesheets to switch between them
+at runtime. Palettes are being tried out, so their values and names can change or be removed.
+
 A surface that must keep one appearance in both themes needs a semantic role for it. Propose one rather than hard-coding palette values.
 
 ## JSON tokens
@@ -180,6 +204,7 @@ The CSS build needs no such split: `dist/css/tokens.css` carries both themes and
 | File                              | Contents                                                                    |
 | --------------------------------- | --------------------------------------------------------------------------- |
 | `dist/css/tokens.css`             | Primitives except color, and semantic light/dark. The package's main entry. |
+| `dist/css/palettes/*.css`         | Optional palettes: color and shadow values only                             |
 | `dist/tokens/primitives.json`     | Raw primitive scale values, including the color palette                     |
 | `dist/tokens/semantic.light.json` | Resolved semantic tokens for light theme                                    |
 | `dist/tokens/semantic.dark.json`  | Resolved semantic tokens for dark theme                                     |
