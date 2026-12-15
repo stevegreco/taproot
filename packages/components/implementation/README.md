@@ -36,6 +36,30 @@ The components read semantic tokens directly, so they follow the active theme. W
 `data-theme` on the root element, the theme follows the system preference; `data-theme="light"` or
 `"dark"` overrides it. The tokens a component reads are not a customization API.
 
+## Use another palette (experimental)
+
+The tokens package also has the palettes `pine`, `spruce`, and `tidal`. A palette changes color and
+shadow values and keeps every token name, so components and styles that use tokens need no changes.
+Use one only when the project asks for it. Load its stylesheet with the tokens and name it on the
+root `<html>` element. Both are needed:
+
+```js
+import "@taproot-ds/tokens/css";
+import "@taproot-ds/tokens/palettes/pine";
+```
+
+```html
+<html data-palette="pine"></html>
+```
+
+Without a bundler, link `dist/css/palettes/pine.css` from the tokens package.
+
+`data-palette` works only on the root element. It combines with `data-theme`, and every palette has
+a light and a dark theme. Without the attribute, the default palette applies.
+
+Token values from `taproot tokens --resolve` are always the default palette's. For a palette's
+values, read `dist/css/palettes/<name>.css` in the tokens package.
+
 ## Fonts
 
 The font tokens name Lora, Source Sans 3, and JetBrains Mono, with system fallbacks. The packages do

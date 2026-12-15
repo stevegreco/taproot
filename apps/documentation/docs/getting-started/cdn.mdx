@@ -7,6 +7,7 @@ import tokens from "../../../../packages/tokens/package.json";
 import components from "../../../../packages/components/package.json";
 
 export const tokensUrl = `https://cdn.jsdelivr.net/npm/${tokens.name}@${tokens.version}/dist/css/tokens.css`;
+export const paletteUrl = tokensUrl.replace("tokens.css", "palettes/pine.css");
 export const componentsBase = `https://cdn.jsdelivr.net/npm/${components.name}@${components.version}/src`;
 
 Add these two lines to a page to use every component. npm publishes the files, and jsDelivr serves
@@ -41,6 +42,23 @@ To use your own tag name, import the component's `define` function. It takes the
   defineButton("acme-button");
 </script>`}
 />
+
+## Use another palette (experimental)
+
+The default palette comes with the tokens. Each other palette, `pine`, `spruce`, or `tidal`, has its
+own stylesheet. Load it with the tokens and name it on the root element.
+
+<CodeBlock
+  lang="html"
+  code={`<html data-palette="pine">
+  <head>
+    <link rel="stylesheet" href="${tokensUrl}" />
+    <link rel="stylesheet" href="${paletteUrl}" />
+  </head>
+</html>`}
+/>
+
+Palettes need a tokens version later than 0.4.0. Their names and values can change.
 
 ## Keep the version in the URL
 

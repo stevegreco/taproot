@@ -102,6 +102,35 @@ import "@taproot-ds/tokens/base";`}
     </Tabs>
 
   </Step>
+  <Step title="Try another palette (experimental)">
+    A palette changes color and shadow values and keeps every token name, so
+    your components and styles need no changes. Choose `pine` (deep evergreen),
+    `spruce` (muted forest green), or `tidal` (harbor blue). Load its stylesheet
+    with the tokens, then name it on the root element. Both are needed.
+
+    <Tabs>
+      <Tab title="CSS">
+        <CodeBlock
+          lang="css"
+          code={`@import "@taproot-ds/tokens/css";
+@import "@taproot-ds/tokens/palettes/pine";`}
+        />
+      </Tab>
+      <Tab title="JavaScript">
+        <CodeBlock
+          lang="ts"
+          code={`import "@taproot-ds/tokens/css";
+import "@taproot-ds/tokens/palettes/pine";`}
+        />
+      </Tab>
+    </Tabs>
+
+    <CodeBlock lang="html" code={'<html data-palette="pine">'} />
+
+    Each palette has a light and a dark theme and follows `data-theme`. Palettes
+    need a tokens version later than 0.4.0. Their names and values can change.
+
+  </Step>
 </Steps>
 
 :::tip
