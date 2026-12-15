@@ -6,6 +6,8 @@ export interface DsLinkAttributes {
   href?: string;
   /** Defaults to `"inline"`. */
   variant?: LinkVariant;
+  /** Marks the current link in navigation: `"page"`, or `"true"` for a section holding the page. */
+  "aria-current"?: "page" | "true";
 }
 
 /** `<ds-link>`: Use Link to navigate to another page, a location on the page, or a resource. */

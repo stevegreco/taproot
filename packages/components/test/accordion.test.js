@@ -12,6 +12,7 @@ beforeAll(() => defineAccordion(tag));
 
 afterEach(async () => {
   document.body.replaceChildren();
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   await cdp().send("Emulation.setEmulatedMedia", { features: [] });
 });
 
@@ -97,6 +98,80 @@ describe("DsAccordion", () => {
     await new Promise((resolve) => setTimeout(resolve));
     expectRendered(host, "trigger");
     expect(received).toEqual([]);
+  });
+
+  describe("links into a section", () => {
+    /** Returns has an id on its content, Warranty on the section itself. */
+    function renderLinked(attributes, options) {
+      const host = render(attributes, options);
+      sections(host)[1].querySelector("p").id = "returns-policy";
+      sections(host)[2].id = "warranty";
+      document.body.insertAdjacentHTML(
+        "afterbegin",
+        '<a href="#returns-policy">Returns</a><a href="#warranty">Warranty</a><div style="height: 3000px"></div>',
+      );
+      return host;
+    }
+    const follow = async (id) => {
+      document.querySelector(`a[href="#${id}"]`).click();
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    };
+    const inView = (element) => {
+      const { top, bottom } = element.getBoundingClientRect();
+      return top > -1 && bottom <= innerHeight; // Scrolling can land a fraction of a pixel off.
+    };
+
+    test("[address-expands-section] following a link expands the section, reports toggle, and scrolls to the target", async () => {
+      const host = renderLinked();
+      const received = toggles(host);
+      await follow("returns-policy");
+      expect(shown(host)).toEqual(["Returns"]);
+      expect(received).toEqual(["Returns true"]);
+      expect(inView(document.getElementById("returns-policy"))).toBe(true);
+      await follow("warranty");
+      expect(shown(host)).toEqual(["Returns", "Warranty"]);
+    });
+
+    test("[address-expands-section] following the same link again expands a section the person collapsed", async () => {
+      const host = renderLinked();
+      await follow("returns-policy");
+      await userEvent.click(triggers(host)[1]);
+      expect(shown(host)).toEqual([]);
+      await follow("returns-policy");
+      expect(shown(host)).toEqual(["Returns"]);
+    });
+
+    test("[address-expands-section] following another link does not reopen the section the last link opened", async () => {
+      const host = renderLinked();
+      await follow("returns-policy");
+      await userEvent.click(triggers(host)[1]);
+      await follow("warranty");
+      expect(shown(host)).toEqual(["Warranty"]);
+    });
+
+    test("[address-expands-section] with exclusive, the expanded section collapses", async () => {
+      const host = renderLinked("exclusive", { expanded: ["shipping"] });
+      const received = toggles(host);
+      await follow("returns-policy");
+      expect(shown(host)).toEqual(["Returns"]);
+      expect(received).toEqual(["Shipping false", "Returns true"]);
+    });
+
+    test("[address-expands-section] a page opened at the address starts with the section expanded", () => {
+      history.replaceState(null, "", "#return%20policy");
+      document.body.innerHTML = `<${tag}>
+        <ds-accordion-section label="Shipping"><p>Shipping content</p></ds-accordion-section>
+        <ds-accordion-section label="Returns"><p id="return policy">Returns content</p></ds-accordion-section>
+      </${tag}>`;
+      expect(shown(document.querySelector(tag))).toEqual(["Returns"]);
+    });
+
+    test("[address-expands-section] an address that names nothing in the accordion changes nothing", () => {
+      for (const hash of ["#elsewhere", "#%E0%A4%A"]) {
+        history.replaceState(null, "", hash);
+        expect(shown(render())).toEqual([]);
+      }
+    });
   });
 
   test("[collapsed-content-hidden] keeps collapsed content out of view, focus, and the accessibility tree", async () => {
