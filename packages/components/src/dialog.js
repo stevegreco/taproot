@@ -6,7 +6,7 @@ import {
   focusTarget,
   lazyStyleSheet,
 } from "./internal/element.js";
-import { deepestFocus, tabbables } from "./internal/focus.js";
+import { deepestFocus, sameTabStop, tabbables } from "./internal/focus.js";
 
 const styleSheet = lazyStyleSheet(styles);
 const scrollLocks = new WeakMap();
@@ -107,14 +107,12 @@ export class DsDialog extends ForwardsFocus(Base) {
     if (event.key !== "Tab") return;
     const items = tabbables(this.#dialog);
     const active = deepestFocus(this.ownerDocument);
-    const index = items.indexOf(active);
     if (!items.length) {
       event.preventDefault();
       this.#title.focus();
     } else if (
-      index < 0 ||
-      (!event.shiftKey && index === items.length - 1) ||
-      (event.shiftKey && index === 0)
+      !items.includes(active) ||
+      sameTabStop(active, event.shiftKey ? items[0] : items.at(-1))
     ) {
       event.preventDefault();
       items[event.shiftKey ? items.length - 1 : 0].focus();

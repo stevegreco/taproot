@@ -2,10 +2,12 @@ import { afterEach, beforeAll, describe, expect, test } from "vitest";
 import { cdp, userEvent } from "vitest/browser";
 import { defineDialog } from "../src/dialog.js";
 import { defineButton } from "../src/button.js";
+import { defineRadioGroup } from "../src/radio-group.js";
 const tag = "test-ds-dialog";
 beforeAll(() => {
   defineDialog(tag);
   defineButton("test-dialog-button");
+  defineRadioGroup("test-dialog-radios");
 });
 afterEach(async () => {
   await cdp().send("Emulation.setEmulatedMedia", { features: [] });
@@ -221,6 +223,40 @@ describe("DsDialog", () => {
     expect(buttons[1].shadowRoot.activeElement?.tagName).toBe("BUTTON");
     await userEvent.keyboard("{Tab}");
     expect(buttons[0].shadowRoot.activeElement?.tagName).toBe("BUTTON");
+  });
+  describe("[contain-focus] radio groups", () => {
+    const radios = (value) =>
+      `<test-dialog-radios label="Size" value="${value}"><option value="s">S</option><option value="m">M</option><option value="l">L</option></test-dialog-radios>`;
+    const open = (content) => {
+      document.body.innerHTML = `<${tag} label="Choose">${content}</${tag}>`;
+      document.querySelector(tag).showModal();
+    };
+    const focusedRadio = () =>
+      document.querySelector("test-dialog-radios").shadowRoot.activeElement?.value;
+
+    test("[contain-focus] wrapping forward lands on the checked option", async () => {
+      open(`${radios("m")}<button>Save</button>`);
+      document.querySelector("button").focus();
+      await userEvent.keyboard("{Tab}");
+      expect(focusedRadio()).toBe("m");
+    });
+
+    test("[contain-focus] wrapping backward lands on the checked option", async () => {
+      open(`<button>Save</button>${radios("m")}`);
+      document.querySelector("button").focus();
+      await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+      expect(focusedRadio()).toBe("m");
+      await userEvent.keyboard("{Tab}");
+      expect(document.activeElement).toBe(document.querySelector("button"));
+    });
+
+    test("[contain-focus] Tab leaves an unchecked group from any option", async () => {
+      open(`<button>Save</button>${radios("")}`);
+      document.querySelector("test-dialog-radios").focus();
+      expect(focusedRadio()).toBe("s");
+      await userEvent.keyboard("{Tab}");
+      expect(document.activeElement).toBe(document.querySelector("button"));
+    });
   });
   test("[cancellation] a backdrop pointer action never dismisses", async () => {
     const { dialog, inner } = render();
