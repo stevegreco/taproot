@@ -47,6 +47,14 @@ state. Setting `expanded` yourself dispatches nothing. With `exclusive`, setting
 section removes it from the others, and when the markup marks several sections expanded, the first
 one stays open.
 
+## Links into a section
+
+When the page's address names a section's `id`, or the `id` of an element inside one, the accordion
+expands that section, dispatches `toggle`, and scrolls the element into view
+(`component.accordion#address-expands-section`). This happens on page load, when the accordion is
+added to the page, and whenever the address changes or the same link is followed again. A router
+that calls `history.pushState` itself fires no event, so expand the section in your own code there.
+
 ## Collapsed sections
 
 A collapsed section stays in the document but is not rendered or in the accessibility tree

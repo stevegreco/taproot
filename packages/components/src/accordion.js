@@ -19,10 +19,28 @@ const styleSheet = lazyStyleSheet(styles);
 /** Called by a section when it connects, since sections parsed with the accordion upgrade after it. */
 const sectionsChanged = Symbol("sectionsChanged");
 
+/**
+ * When the page's address may name content in a section. popstate also fires when a link to the
+ * current address is followed again, which hashchange does not. DOMContentLoaded covers sections
+ * that connect before their content is parsed.
+ */
+const ADDRESS_EVENTS = ["DOMContentLoaded", "hashchange", "popstate"];
+
+/** The element the address names. Not `:target`, which still has the old element at popstate. */
+function addressedElement() {
+  const id = location.hash.slice(1);
+  if (!id) return null;
+  try {
+    return document.getElementById(id) ?? document.getElementById(decodeURIComponent(id));
+  } catch {
+    return null; // The address is not valid percent-encoding, so it names nothing.
+  }
+}
+
 /** One section of an accordion. It supplies its trigger's label and its expanded state. */
 export class DsAccordionSection extends Base {
   connectedCallback() {
-    this.parentElement?.[sectionsChanged]?.();
+    this.parentElement?.[sectionsChanged]?.(this);
   }
   get label() {
     return this.getAttribute("label") ?? "";
@@ -43,6 +61,7 @@ export class DsAccordion extends ForwardsFocus(Base) {
   static observedAttributes = ["exclusive", "heading-level"];
   #root;
   #observer;
+  #onAddress = () => this.#expandAddressed(this.#sections());
 
   constructor() {
     super();
@@ -75,15 +94,19 @@ export class DsAccordion extends ForwardsFocus(Base) {
       attributeFilter: ["label", "expanded"],
     });
     this.#render();
+    for (const type of ADDRESS_EVENTS) window.addEventListener(type, this.#onAddress);
+    this.#onAddress();
   }
   disconnectedCallback() {
     this.#observer.disconnect();
+    for (const type of ADDRESS_EVENTS) window.removeEventListener(type, this.#onAddress);
   }
   attributeChangedCallback() {
     if (this.isConnected) this.#sync();
   }
-  [sectionsChanged]() {
+  [sectionsChanged](section) {
     this.#render();
+    this.#expandAddressed([section]);
   }
   get [focusTarget]() {
     return this.#triggers()[0];
@@ -150,6 +173,14 @@ export class DsAccordion extends ForwardsFocus(Base) {
       item.querySelector('[part="trigger"]').setAttribute("aria-expanded", String(expanded));
       item.querySelector('[part="panel"]').hidden = !expanded;
     }
+  }
+  /** Expand whichever of `sections` holds the addressed element (address-expands-section). */
+  #expandAddressed(sections) {
+    const element = addressedElement();
+    const section = element && sections.find((candidate) => candidate.contains(element));
+    if (!section || section.expanded) return;
+    this.#toggle(this.#sections().indexOf(section));
+    element.scrollIntoView();
   }
   #toggle(index) {
     const section = this.#sections()[index];

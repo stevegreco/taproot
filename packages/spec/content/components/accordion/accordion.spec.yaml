@@ -96,6 +96,13 @@ rules:
       Each section whose state changes from user interaction reports toggle, including a section
       collapsed because exclusive is true. Changing a section's state programmatically reports
       nothing.
+  - id: address-expands-section
+    level: must
+    topic: behavior
+    statement: >-
+      When the person follows a link to a collapsed section or to content inside it, or opens the
+      page at that address, the section expands, reports toggle, and the destination scrolls into
+      view. With exclusive, the section that was expanded collapses.
   - id: collapsed-content-hidden
     level: must
     topic: accessibility
@@ -198,6 +205,10 @@ rationale:
       Each section carries a label, rich content, and an expanded state, so they are options of
       the section, not of the whole accordion (ADR 0004). Expanded is the one persistent state, and
       it is set on each section.
+  - decision: A link into a collapsed section expands it.
+    why: >-
+      Otherwise the link appears to do nothing. Following it is the person's own action, so it
+      reports toggle as activating the trigger does.
   - decision: The heading level is a parameter that applies to every trigger.
     why: >-
       The triggers are headings in the page outline, and only the page knows which level fits.
