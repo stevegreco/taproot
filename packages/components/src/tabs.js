@@ -42,6 +42,8 @@ export class DsTabs extends ForwardsFocus(Base) {
   #observer;
   /** The section last chosen, so a tab whose value repeats an earlier one can still be selected. */
   #chosen;
+  /** The section whose tab was last scrolled into view, so other updates leave the row alone. */
+  #revealed;
 
   constructor() {
     super();
@@ -138,6 +140,7 @@ export class DsTabs extends ForwardsFocus(Base) {
         return tab;
       }),
     );
+    this.#revealed = undefined;
     this.#sync();
     if (focused !== -1) (this.#tabs()[focused] ?? this[focusTarget])?.focus();
   }
@@ -153,6 +156,16 @@ export class DsTabs extends ForwardsFocus(Base) {
     }
     this.#panel.hidden = !selected;
     this.#slot.assign(...(selected ? [selected] : []));
+    if (selected !== this.#revealed) this.#reveal(this.#tabs()[panels.indexOf(selected)]);
+    this.#revealed = selected;
+  }
+  /** Scroll the row, and only the row, until `tab` shows. scrollIntoView would also move the page. */
+  #reveal(tab) {
+    if (!tab) return;
+    const row = this.#tabList.getBoundingClientRect();
+    const { left, right } = tab.getBoundingClientRect();
+    if (left < row.left) this.#tabList.scrollLeft -= Math.ceil(row.left - left);
+    else if (right > row.right) this.#tabList.scrollLeft += Math.ceil(right - row.right);
   }
   #select(index) {
     const panel = this.#panels()[index];
