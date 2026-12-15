@@ -39,6 +39,9 @@ Pair it with Button to submit:
 </form>
 ```
 
+Enter in the field activates the form's first submit button, as it does in a native input. To stop
+it, prevent the default of the `keydown` event.
+
 A non-empty `error` marks the field invalid, associates that message with the control, and blocks
 submit until the message is cleared. Use `hint` for guidance that is not an error.
 
