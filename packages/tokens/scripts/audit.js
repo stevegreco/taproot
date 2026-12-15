@@ -13,10 +13,17 @@
 import { run as contrast } from "./audit-contrast.js";
 import { run as parity } from "./audit-parity.js";
 import { run as ramps } from "./audit-ramps.js";
+import { PALETTES } from "../style-dictionary.config.js";
 
 const reportOnly = process.argv.includes("--report-only");
 
-const failures = contrast() + parity() + ramps();
+const audit = (dir) => contrast(dir) + parity(dir) + ramps(dir);
+
+let failures = audit("dist/tokens");
+for (const palette of PALETTES) {
+  console.log(`\nPalette: ${palette}`);
+  failures += audit(`dist/tokens/palettes/${palette}`);
+}
 
 console.log("");
 if (failures === 0) {

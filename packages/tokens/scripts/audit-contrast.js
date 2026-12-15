@@ -152,9 +152,9 @@ function get(tree, path) {
   return path.split(".").reduce((node, key) => node?.[key], tree);
 }
 
-function auditTheme(theme) {
+function auditTheme(theme, dir) {
   const tree = JSON.parse(
-    readFileSync(join(ROOT, `dist/tokens/semantic.${theme}.json`), "utf-8"),
+    readFileSync(join(ROOT, dir, `semantic.${theme}.json`), "utf-8"),
   ).semantic;
 
   const results = [];
@@ -218,12 +218,12 @@ function report(theme, results) {
   return failures.length + missing.length;
 }
 
-export function run() {
+export function run(dir = "dist/tokens") {
   console.log("\nContrast audit — WCAG 2.1");
 
   let total = 0;
   for (const theme of ["light", "dark"]) {
-    total += report(theme, auditTheme(theme));
+    total += report(theme, auditTheme(theme, dir));
   }
   return total;
 }

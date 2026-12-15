@@ -47,9 +47,9 @@ const DIRECTION_EXEMPT = new Map([
   ],
 ]);
 
-function loadTheme(theme) {
+function loadTheme(theme, dir) {
   const tree = JSON.parse(
-    readFileSync(join(ROOT, `dist/tokens/semantic.${theme}.json`), "utf-8"),
+    readFileSync(join(ROOT, dir, `semantic.${theme}.json`), "utf-8"),
   ).semantic;
   return new Map(leaves(tree));
 }
@@ -171,12 +171,12 @@ function checkDirection(theme, name, fail) {
 
 // --- entry point -------------------------------------------------------------
 
-export function run() {
+export function run(dir = "dist/tokens") {
   const failures = [];
   const fail = (msg) => failures.push(msg);
 
-  const light = loadTheme("light");
-  const dark = loadTheme("dark");
+  const light = loadTheme("light", dir);
+  const dark = loadTheme("dark", dir);
 
   console.log("\nTheme parity — ADR-0002");
   console.log(`  ${"─".repeat(60)}`);
