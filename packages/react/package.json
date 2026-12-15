@@ -1,6 +1,6 @@
 {
   "name": "@taproot-ds/react-components",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React components built from the design system spec and styled with design system tokens.",
   "keywords": [
     "design-system",

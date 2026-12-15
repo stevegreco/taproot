@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+### Minor Changes
+
+- 6838a6d: Add three experimental color palettes: `pine`, `spruce`, and `tidal`. Load `@taproot-ds/tokens/palettes/<name>` with the tokens and set `data-palette="<name>"` on `<html>`. Each works in light and dark and keeps every token name. The default colors do not change.
+
 ## 0.4.0
 
 ### Minor Changes
