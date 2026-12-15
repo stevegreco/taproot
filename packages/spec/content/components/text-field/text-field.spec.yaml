@@ -102,6 +102,14 @@ states:
   - focus
   - default
 rules:
+  - id: enter-submits
+    level: must
+    topic: behavior
+    statement: >-
+      Pressing Enter activates the form's first submit button. When that button is disabled, nothing
+      submits. In a form with no submit button, Enter submits only when this is its only
+      single-line field. Enter during text composition does not submit.
+    applicability: The field belongs to a form.
   - id: forced-colors
     extends: guideline.accessibility#forced-colors
     statement: >-
@@ -115,6 +123,7 @@ accessibility:
   keyboard:
     Tab: Move focus to or from the field.
     Printable characters: Insert text.
+    Enter: Submit the form the field belongs to.
 tokens:
   field:
     base:

@@ -90,6 +90,45 @@ describe("DsTabs", () => {
     expect(received).toEqual([]);
   });
 
+  describe("a row that overflows", () => {
+    function renderOverflowing(attributes) {
+      const sections = Array.from(
+        { length: 10 },
+        (_, i) => `<ds-tab-panel label="Section ${i}" value="${i}">Content ${i}</ds-tab-panel>`,
+      ).join("");
+      document.body.innerHTML = `<div style="height: 3000px"></div>
+        <${tag} label="Sections" style="inline-size: 220px" ${attributes}>${sections}</${tag}>`;
+      return document.querySelector(tag);
+    }
+
+    function expectSelectedInRow(host) {
+      const row = host.shadowRoot.querySelector('[part="tab-list"]').getBoundingClientRect();
+      const tab = tabs(host)
+        .find((candidate) => candidate.getAttribute("aria-selected") === "true")
+        .getBoundingClientRect();
+      expect(tab.left).toBeGreaterThanOrEqual(row.left - 1);
+      expect(tab.right).toBeLessThanOrEqual(row.right + 1);
+    }
+
+    test.each(["ltr", "rtl"])("shows a tab selected by value in %s, page still", (dir) => {
+      const host = renderOverflowing(`dir="${dir}" value="9"`);
+      expectSelectedInRow(host);
+      for (const value of ["0", "5", "9"]) {
+        host.value = value;
+        expectSelectedInRow(host);
+      }
+      expect(window.scrollY).toBe(0);
+    });
+
+    test("stays where a person scrolled it when the selection does not change", () => {
+      const host = renderOverflowing("");
+      const row = host.shadowRoot.querySelector('[part="tab-list"]');
+      row.scrollLeft = 200;
+      host.label = "Renamed";
+      expect(row.scrollLeft).toBe(200);
+    });
+  });
+
   test("[keyboard-tabs] Tab enters at the selected tab and arrows select with wrapping", async () => {
     const host = render('label="Account" value="notifications"');
     const received = changes(host);

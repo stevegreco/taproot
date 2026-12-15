@@ -47,11 +47,40 @@ export function tabbablesAround(element) {
   return { before, after };
 }
 
+/**
+ * Whether two elements are one Tab stop: the same element, or radios in the same group. Tab leaves
+ * a radio group from any of its options.
+ */
+export function sameTabStop(a, b) {
+  return a === b || (isRadio(a) && isRadio(b) && radioGroup(a).includes(b));
+}
+
+function isRadio(element) {
+  return element instanceof HTMLInputElement && element.type === "radio";
+}
+
+function radioGroup(radio) {
+  if (!radio.name) return [radio];
+  return [...radio.getRootNode().querySelectorAll('input[type="radio"]')].filter(
+    (other) => other.name === radio.name && other.form === radio.form,
+  );
+}
+
+/** Tab reaches the checked radio in a group, and skips the others. */
+function isSkippedRadio(element) {
+  return (
+    isRadio(element) &&
+    !element.checked &&
+    radioGroup(element).some((radio) => radio.checked && !radio.matches(":disabled"))
+  );
+}
+
 function isTabbable(element) {
   return (
     element.tabIndex >= 0 &&
     !element.matches(":disabled") &&
     !element.closest("[inert]") &&
+    !isSkippedRadio(element) &&
     element.getClientRects().length > 0
   );
 }

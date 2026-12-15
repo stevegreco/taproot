@@ -156,6 +156,65 @@ describe("DsTextField", () => {
     expect(submit).not.toHaveBeenCalled();
   });
 
+  describe("[enter-submits]", () => {
+    const field = `<${tagName} label="Name" name="name"></${tagName}>`;
+
+    /** Type in the first field, press Enter, and return what the form and field reported. */
+    async function pressEnter(markup, prepare = () => {}) {
+      const form = render(`<form>${markup}</form>`);
+      const log = [];
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        log.push(`submit ${new FormData(form).get("name")}`);
+      });
+      form.addEventListener("change", () => log.push("change"));
+      prepare(form);
+      form.querySelector(tagName).focus();
+      await userEvent.keyboard("Ada{Enter}");
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      return log;
+    }
+
+    test.each([
+      ["a ds-button", `${field}${field}<${buttonTag} type="submit">Go</${buttonTag}>`],
+      ["a native button", `${field}${field}<button>Go</button>`],
+      ["no button and one field", field],
+    ])("[enter-submits] submits once, after change, with %s", async (_name, markup) => {
+      expect(await pressEnter(markup)).toEqual(["change", "submit Ada"]);
+    });
+
+    test.each([
+      [
+        "the first submit button is disabled",
+        `${field}<${buttonTag} type="submit" disabled>Go</${buttonTag}><button>Other</button>`,
+      ],
+      ["there is no submit button and a second field", `${field}<input type="email">`],
+      ["a required field is empty", `${field}<input required><button>Go</button>`],
+    ])("[enter-submits] does not submit when %s", async (_name, markup) => {
+      expect(await pressEnter(markup)).toEqual(["change"]);
+    });
+
+    test("[enter-submits] activates the first submit button", async () => {
+      let clicks = 0;
+      await pressEnter(`${field}<button type="button">No</button><button>Go</button>`, (form) =>
+        form.lastElementChild.addEventListener("click", () => (clicks += 1)),
+      );
+      expect(clicks).toBe(1);
+    });
+
+    test.each(["keydown", "keypress"])(
+      "[enter-submits] a listener on the form can prevent it on %s",
+      async (type) => {
+        const log = await pressEnter(`${field}<button>Go</button>`, (form) =>
+          form.addEventListener(type, (event) => {
+            if (event.key === "Enter") event.preventDefault();
+          }),
+        );
+        expect(log.filter((entry) => entry.startsWith("submit"))).toEqual([]);
+      },
+    );
+  });
+
   test("[form-value] resets to the initial value", () => {
     const form = render(`
       <form>

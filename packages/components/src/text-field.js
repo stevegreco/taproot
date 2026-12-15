@@ -30,6 +30,17 @@ const VALIDITY_FLAGS = [
   "valueMissing",
 ];
 
+/** Native input types that count as single-line fields when a form has no submit button. */
+const SINGLE_LINE_TYPES = new Set([
+  ...TYPES,
+  "date",
+  "datetime-local",
+  "month",
+  "number",
+  "time",
+  "week",
+]);
+
 const styleSheet = lazyStyleSheet(styles);
 
 export class DsTextField extends ForwardsFocus(Base) {
@@ -88,6 +99,7 @@ export class DsTextField extends ForwardsFocus(Base) {
 
     this.#input.addEventListener("input", this.#onInput);
     this.#input.addEventListener("change", this.#onChange);
+    this.#input.addEventListener("keypress", this.#onKeypress);
     this.#input.addEventListener("invalid", this.#onInvalid);
     this.addEventListener("invalid", this.#onInvalid);
 
@@ -319,6 +331,37 @@ export class DsTextField extends ForwardsFocus(Base) {
     this.#syncValidity();
     this.dispatchEvent(new Event("change", { bubbles: true }));
   };
+
+  /**
+   * The inner input has no form, so the browser never submits on Enter. Unlike keydown, keypress
+   * is not sent during text composition. Waiting a task lets any listener prevent it, and lets the
+   * browser report `change` first, as it does for a native input.
+   */
+  #onKeypress = (event) => {
+    if (event.key !== "Enter") return;
+    setTimeout(() => {
+      if (!event.defaultPrevented) this.#submitForm();
+    });
+  };
+
+  /** Submit as the browser would for a native input (component.text-field#enter-submits). */
+  #submitForm() {
+    const form = this.form;
+    if (!form) return;
+    const controls = [...form.elements];
+    // Matches native buttons and ds-button. A disabled one ignores the click, so nothing submits.
+    const submitButton = controls.find((control) => control.type === "submit");
+    if (submitButton) {
+      submitButton.click();
+      return;
+    }
+    const singleLine = controls.filter(
+      (control) =>
+        control instanceof DsTextField ||
+        (control instanceof HTMLInputElement && SINGLE_LINE_TYPES.has(control.type)),
+    );
+    if (singleLine.length === 1) form.requestSubmit();
+  }
 
   /** Keep the visible error as the only validation message when one is set. */
   #onInvalid = (event) => {
