@@ -67,6 +67,16 @@ rules:
     topic: behavior
     statement: Inside a form, the control's value submits under its name, and reset restores the initial value.
     applicability: The control belongs to a form.
+  - id: align-row-controls
+    level: should
+    topic: behavior
+    statement: >-
+      In a row of fields, the controls line up with each other, whichever fields show a hint or an
+      error. A button in the row lines up with the controls.
+    applicability: Fields sit side by side.
+    rationale: >-
+      Aligning the bottoms of the fields looks right until one shows a hint or an error, which
+      pushes its control above the others.
   - id: label-is-name
     level: must
     topic: accessibility
@@ -97,6 +107,12 @@ control differs, such as what its value is, and waives one that cannot apply, wi
 The label says what the value is. The hint says what the label cannot, such as a format or a
 consequence. The error says how to fix what was entered. Assistive technology reads the label as the
 control's name and the hint and error as its description, so each must make sense on its own.
+
+## Fields in a row
+
+A row of filters, or a short form on one line, puts fields side by side. Use Field row
+(`component.field-row`) for it. It keeps the controls and the button lined up when a label wraps or
+a field shows a hint or an error, and wraps the fields that do not fit.
 
 ## Switch and forms
 

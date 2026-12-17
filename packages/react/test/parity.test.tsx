@@ -18,6 +18,7 @@ import {
   Button,
   Checkbox,
   Dialog,
+  FieldRow,
   Select,
   Slider,
   Switch,
@@ -172,6 +173,27 @@ const cases: Record<string, Case[]> = {
       name: "disabled, with an error",
       web: `<ds-slider label="Volume" error="Too loud." disabled value="40"></ds-slider>`,
       react: <Slider label="Volume" error="Too loud." disabled defaultValue={40} />,
+    },
+  ],
+  "field-row": [
+    {
+      name: "a filter row",
+      web: `
+        <ds-field-row>
+          <ds-select label="Status" hint="Open includes blocked">
+            <option value="all">All</option>
+          </ds-select>
+          <ds-button slot="actions">Apply</ds-button>
+        </ds-field-row>`,
+      react: (
+        <FieldRow actions={<Button>Apply</Button>}>
+          <Select
+            label="Status"
+            hint="Open includes blocked"
+            options={[{ value: "all", label: "All" }]}
+          />
+        </FieldRow>
+      ),
     },
   ],
   select: [

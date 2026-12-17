@@ -67,6 +67,13 @@ export const gallery = {
       <ds-divider></ds-divider>
       Below the line.
     </ds-card>`,
+  "field-row": `
+    <ds-field-row>
+      <ds-select label="Release" name="release"><option>R26.10</option></ds-select>
+      <ds-select label="Status of the linked tests and defects" name="status"><option>All</option></ds-select>
+      <ds-text-field label="Search" name="query" type="search" hint="ID or title" error="Enter 3 characters"></ds-text-field>
+      <ds-button slot="actions" variant="secondary">Apply</ds-button>
+    </ds-field-row>`,
   icon: `<ds-icon label="Status">${icon}</ds-icon>`,
   link: `
     <p>
