@@ -42,8 +42,17 @@
   column-gap: var(--ds-primitives-space-2);
 }
 
-/* Beside the controls, in the second of the five rows. */
+/*
+ * Beside the controls, in the second of the five rows, and as tall as they are: one line of text,
+ * the padding, and the borders of a Select.
+ */
 .ds-field-row__actions > * {
+  box-sizing: border-box;
+  block-size: calc(
+    var(--ds-semantic-typography-body-md-font-size) *
+      var(--ds-semantic-typography-body-md-line-height) + 2 * var(--ds-primitives-space-2) + 2 *
+      var(--ds-semantic-border-width)
+  );
   grid-row: 2;
 }
 

@@ -69,11 +69,22 @@ describe("DsFieldRow", () => {
     }
   });
 
-  test("[keeps-control-height] controls and buttons are as tall as outside a row", async () => {
-    document.body.innerHTML = field("Search") + select("Release") + `<ds-button>Apply</ds-button>`;
-    const alone = [...controls(document.body), button(document.body)].map((box) => box.height);
+  test("[keeps-control-height] controls are as tall as outside a row", async () => {
+    document.body.innerHTML = field("Search") + select("Release");
+    const alone = controls(document.body).map((box) => box.height);
     const row = await render(field("Search") + select("Release") + apply);
-    expect([...controls(row), button(row)].map((box) => box.height)).toEqual(alone);
+    expect(controls(row).map((box) => box.height)).toEqual(alone);
+  });
+
+  test.each([
+    ["medium", apply],
+    ["small", `<ds-button slot="actions" size="small">Apply</ds-button>`],
+    ["icon-only", `<ds-button slot="actions" aria-label="Apply"><svg></svg></ds-button>`],
+  ])("[actions-match-height] a %s button is as tall as the controls", async (_name, action) => {
+    const row = await render(field("Search") + select("Release") + action);
+    for (const control of controls(row)) {
+      expect(button(row).height).toBeCloseTo(control.height, 1);
+    }
   });
 
   test("[wraps-to-fit] fields have equal widths on one line, and the actions fit their button", async () => {

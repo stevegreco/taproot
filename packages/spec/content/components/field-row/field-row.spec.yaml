@@ -74,9 +74,13 @@ rules:
   - id: keeps-control-height
     level: must
     topic: behavior
+    statement: The row does not change the height of a control.
+  - id: actions-match-height
+    level: must
+    topic: behavior
     statement: >-
-      The row does not change the height of a control or a button, even when one on the line is
-      taller than the others.
+      Each action is as tall as a one-line control, whatever its size, so its top and bottom edges
+      are level with the controls on the same line.
   - id: wraps-to-fit
     level: must
     topic: behavior
@@ -144,6 +148,9 @@ tokens:
   actions:
     base:
       gap: primitives.space.2
+      padding-vertical: primitives.space.2
+      font-size: semantic.typography.body.md.fontSize
+      line-height: semantic.typography.body.md.lineHeight
 rationale:
   - decision: Field row is a component, not only a layout recipe.
     why: >-
@@ -187,6 +194,11 @@ rationale:
   - decision: Nothing in the row is drawn, so forced colors change nothing.
     covers: [forced-colors]
     why: The row has no background, border, or indicator.
+  - decision: The actions take their height from the controls, not from the button's size.
+    why: >-
+      A medium button is slightly taller than a Text field or Select, which shows when they sit
+      side by side. The text and padding tokens of the actions are the control's, and set only
+      this height. The label of a button keeps its own text style.
   - decision: Spacing comes from the spacing primitives.
     why: >-
       Tokens ADR 0003. No semantic spacing role exists. The gap inside a field matches the one

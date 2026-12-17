@@ -88,6 +88,8 @@
   justify-content: center;
   gap: var(--ds-primitives-space-2);
   box-sizing: border-box;
+  /* Field row sets this, so a button is as tall as the controls beside it. */
+  block-size: var(--_block-size, auto);
   margin: 0;
   padding: var(--_padding-y) var(--_padding-x);
   border: var(--ds-semantic-border-width) solid var(--_border);

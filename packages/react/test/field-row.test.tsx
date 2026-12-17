@@ -57,7 +57,6 @@ describe("alignment", () => {
     await render(
       <>
         <Field label="Alone" />
-        {apply}
         <FieldRow actions={apply}>
           <Field label="In a row" />
         </FieldRow>
@@ -65,9 +64,19 @@ describe("alignment", () => {
     );
     const heights = controls().map((box) => box.height);
     expect(heights[1]).toBe(heights[0]);
-    const buttons = boxes(".ds-button").map((box) => box.height);
-    expect(buttons[1]).toBe(buttons[0]);
   });
+
+  test.each(["medium", "small"] as const)(
+    "component.field-row#actions-match-height with a %s button",
+    async (size) => {
+      await render(
+        <FieldRow actions={<Button size={size}>Apply</Button>}>
+          <Field label="Release" />
+        </FieldRow>,
+      );
+      expect(button().height).toBeCloseTo(controls()[0]!.height, 1);
+    },
+  );
 });
 
 describe("component.field-row#wraps-to-fit", () => {
