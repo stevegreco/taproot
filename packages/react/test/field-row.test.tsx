@@ -4,6 +4,7 @@ import { render } from "vitest-browser-react";
 import { Button } from "../src/button/Button";
 import { FieldRow } from "../src/field-row/FieldRow";
 import { Select, type SelectProps } from "../src/select/Select";
+import { TextField } from "../src/text-field/TextField";
 
 const LONG_LABEL = "Status of the linked tests and the defects they found in this release";
 const options = [{ value: "all", label: "All" }];
@@ -77,6 +78,59 @@ describe("alignment", () => {
       expect(button().height).toBeCloseTo(controls()[0]!.height, 1);
     },
   );
+});
+
+describe("Select and Text field in one row", () => {
+  const FIELDS = ".ds-field-row :is(.ds-select, .ds-text-field)";
+  const mixedControls = () => boxes(`${FIELDS} :is(select, input)`);
+  const mixed = (
+    <div style={{ width: 900 }}>
+      <FieldRow actions={apply}>
+        <Field label="Status" hint="Open includes blocked" />
+        <TextField label={LONG_LABEL} type="search" error="Enter at least three characters" />
+        <TextField label="Owner" hint="Team" error="Enter an owner" />
+      </FieldRow>
+    </div>
+  );
+
+  test("component.field-row#controls-line-up, component.field-row#actions-line-up, and component.field-row#actions-match-height", async () => {
+    await render(mixed);
+    const list = [...mixedControls(), button()];
+    expect(list).toHaveLength(4);
+    expect(isLevel(list)).toBe(true);
+    for (const box of list) expect(box.height).toBeCloseTo(42, 1);
+  });
+
+  test("component.field-row#label-next-to-control", async () => {
+    await render(mixed);
+    const labels = boxes(`${FIELDS} > label`);
+    expect(labels[1]!.height).toBeGreaterThan(labels[0]!.height);
+    mixedControls().forEach((box, index) =>
+      expect(box.top - labels[index]!.bottom).toBeCloseTo(4, 1),
+    );
+  });
+
+  test("a hint and an error take the shared rows below the controls", async () => {
+    await render(mixed);
+    const [status, owner] = boxes(`${FIELDS} > [class$="__hint"]`);
+    const [search, ownerError] = boxes(`${FIELDS} > [class$="__error"]`);
+    // With no hint, an error sits directly under its control.
+    expect(isLevel([status!, owner!, search!])).toBe(true);
+    expect(ownerError!.top).toBeGreaterThan(owner!.bottom);
+  });
+
+  test("component.field-row#keeps-control-height", async () => {
+    await render(
+      <>
+        <TextField label="Alone" />
+        <FieldRow>
+          <TextField label="In a row" />
+        </FieldRow>
+      </>,
+    );
+    const heights = boxes("input").map((box) => box.height);
+    expect(heights[1]).toBe(heights[0]);
+  });
 });
 
 describe("component.field-row#wraps-to-fit", () => {

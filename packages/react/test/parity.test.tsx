@@ -24,6 +24,7 @@ import {
   Switch,
   Tabs,
   TabsSection,
+  TextField,
 } from "../src/index";
 
 /** A button before the component, so Tab reaches the component's first control the same way. */
@@ -183,6 +184,7 @@ const cases: Record<string, Case[]> = {
           <ds-select label="Status" hint="Open includes blocked">
             <option value="all">All</option>
           </ds-select>
+          <ds-text-field label="Search" type="search"></ds-text-field>
           <ds-button slot="actions">Apply</ds-button>
         </ds-field-row>`,
       react: (
@@ -192,6 +194,7 @@ const cases: Record<string, Case[]> = {
             hint="Open includes blocked"
             options={[{ value: "all", label: "All" }]}
           />
+          <TextField label="Search" type="search" />
         </FieldRow>
       ),
     },
@@ -234,6 +237,31 @@ const cases: Record<string, Case[]> = {
           ]}
         />
       ),
+    },
+  ],
+  "text-field": [
+    {
+      name: "with a hint and a value, edited",
+      web: `<ds-text-field label="Email" type="email" hint="Used for sign-in." value="ana"></ds-text-field>`,
+      react: <TextField label="Email" type="email" hint="Used for sign-in." defaultValue="ana" />,
+      act: () => userEvent.keyboard("{End}@example.com"),
+    },
+    {
+      name: "required, with an error and a placeholder",
+      web: `<ds-text-field label="Email" required error="Enter an email address." placeholder="ana@example.com"></ds-text-field>`,
+      react: (
+        <TextField
+          label="Email"
+          required
+          error="Enter an email address."
+          placeholder="ana@example.com"
+        />
+      ),
+    },
+    {
+      name: "disabled",
+      web: `<ds-text-field label="Email" value="ana@example.com" disabled></ds-text-field>`,
+      react: <TextField label="Email" defaultValue="ana@example.com" disabled />,
     },
   ],
   tabs: [
