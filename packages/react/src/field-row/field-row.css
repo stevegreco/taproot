@@ -23,7 +23,7 @@
   margin-block-end: calc(-1 * var(--ds-primitives-space-4));
 }
 
-.ds-field-row__row > .ds-select {
+.ds-field-row__row > :is(.ds-select, .ds-text-field) {
   display: grid;
   grid-row: span 5;
   grid-template-rows: subgrid;
@@ -44,7 +44,7 @@
 
 /*
  * Beside the controls, in the second of the five rows, and as tall as they are: one line of text,
- * the padding, and the borders of a Select.
+ * the padding, and the borders of a Select or Text field.
  */
 .ds-field-row__actions > * {
   box-sizing: border-box;
@@ -101,6 +101,6 @@
 }
 
 /* A shorter label stays next to its control when another on the line wraps. */
-.ds-field-row__row > .ds-select > .ds-select__label {
+.ds-field-row__row > * > :is(.ds-select__label, .ds-text-field__label) {
   align-self: end;
 }

@@ -19,3 +19,4 @@ export {
 export { Slider, type SliderProps } from "./slider/Slider";
 export { Switch, type SwitchProps } from "./switch/Switch";
 export { Tabs, TabsSection, type TabsProps, type TabsSectionProps } from "./tabs/Tabs";
+export { TextField, type TextFieldProps, type TextFieldType } from "./text-field/TextField";

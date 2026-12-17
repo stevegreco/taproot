@@ -7,6 +7,7 @@ usage: |
     <FieldRow actions={<Button action="submit" variant="secondary">Apply</Button>}>
       <Select label="Release" name="release" options={releases} />
       <Select label="Status" name="status" options={statuses} hint="Open includes blocked" />
+      <TextField label="Search" name="query" type="search" />
     </FieldRow>
   </form>
 api:
@@ -32,9 +33,9 @@ api:
 
 ## Children
 
-Pass each `Select` directly, not inside a fragment or a wrapper: the row lines up its direct
-children. Conditional children (`{show && <Select … />}`) are fine. This package has no Text field
-yet, so Select is the only field the row lines up.
+Pass each `Select` or `TextField` directly, not inside a fragment or a wrapper: the row lines up its
+direct children. Conditional children (`{show && <Select … />}`) are fine. Select and Text field are
+the only fields the row lines up.
 
 ## Layout
 
