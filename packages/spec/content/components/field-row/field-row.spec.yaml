@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=../../../src/schema/spec-record.schema.json
+id: component.field-row
+type: component
+title: Field row
+summary: Use Field row to place a few short fields and their button side by side, with every control lined up.
+tags:
+  - form
+  - layout
+  - filter
+  - search
+  - toolbar
+  - inline-form
+links:
+  follows:
+    - guideline.compose-or-propose
+    - guideline.accessibility
+  related:
+    - pattern.form-field
+    - component.text-field
+    - component.select
+    - component.button
+description: >-
+  Lays out supplied fields, and the actions that apply to them, side by side. The controls stay
+  lined up when a label wraps or a field shows a hint or an error. Fields that do not fit wrap to
+  the next line.
+usage:
+  do:
+    - Filter or search a list or table with a few short fields and an Apply button.
+    - Place closely related short values together, such as a city and a postal code.
+    - Put a short form on one line, such as an email address and its Subscribe button.
+  avoid:
+    - situation: Lay out a form whose fields are not read together, or that has more than a few.
+      instead: fields stacked one per line in product layout
+      why: >-
+        One field per line gives a single path to follow. In a row, people can miss a field, and
+        errors are harder to match to their fields.
+    - situation: Arrange buttons with no field.
+      instead: product layout that follows the action hierarchy pattern
+      why: The row exists to line controls up under their labels. Buttons alone have none.
+    - situation: Arrange content that is not fields, such as cards or columns of a page.
+      instead: product layout styled with the spacing primitives
+      why: The row lines up labels, controls, hints, and errors, which other content does not have.
+anatomy:
+  row:
+    role: container
+    description: Holds the fields and the actions, and lines up their parts.
+  field:
+    role: container
+    description: >-
+      A supplied Text field or Select, with its own label, control, hint, and error. One or more,
+      in reading order.
+  actions:
+    role: container
+    description: Optional supplied buttons that apply to the fields, after the last field.
+states:
+  - default
+rules:
+  - id: controls-line-up
+    level: must
+    topic: behavior
+    statement: >-
+      The tops of the controls on one line of the row are level, whichever fields have a label that
+      wraps, a hint, an error, or both a hint and an error.
+  - id: label-next-to-control
+    level: must
+    topic: behavior
+    statement: >-
+      Each label sits directly above its control. When a label on the same line wraps, the extra
+      space goes above the shorter labels, not between them and their controls.
+  - id: actions-line-up
+    level: must
+    topic: behavior
+    statement: The tops of the actions are level with the tops of the controls on the same line.
+  - id: keeps-control-height
+    level: must
+    topic: behavior
+    statement: The row does not change the height of a control.
+  - id: actions-match-height
+    level: must
+    topic: behavior
+    statement: >-
+      Each action is as tall as a one-line control, whatever its size, so its top and bottom edges
+      are level with the controls on the same line.
+  - id: wraps-to-fit
+    level: must
+    topic: behavior
+    statement: >-
+      Fields on one line have equal widths. When they would become narrower than 12 times the
+      page's base text size, the last ones wrap to a new line, down to one field per line. The row
+      never scrolls sideways or runs past its container.
+  - id: actions-fit-content
+    level: should
+    topic: behavior
+    statement: >-
+      When everything fits on one line, the actions are only as wide as their buttons, and the
+      fields share the rest.
+  - id: order-unchanged
+    level: must
+    topic: accessibility
+    statement: The visual order, the reading order, and the focus order are the order the fields and actions were supplied in.
+  - id: fields-keep-behavior
+    level: must
+    topic: behavior
+    statement: >-
+      Each field keeps its own label, description, value, and validation. The row adds no name,
+      value, or message, and fields submit with their form as they do outside a row.
+  - id: short-labels
+    level: should
+    topic: content
+    statement: Keep each label to a word or two, so the row can be scanned and labels rarely wrap.
+    examples:
+      do:
+        - Status
+      avoid:
+        - Show only items that have this status
+  - id: few-fields
+    level: should
+    topic: content
+    statement: Place at most four fields in a row.
+  - id: name-the-group
+    level: should
+    topic: accessibility
+    statement: >-
+      When the fields serve one purpose, such as filtering a list, name that purpose on the form or
+      group around the row.
+  - id: visible-focus
+    waived: The row takes no keyboard focus. Each field and button draws its own.
+  - id: forced-colors
+    waived: The row draws no boundary or indicator. Each field and button keeps its own.
+  - id: not-color-alone
+    waived: The row has no color.
+  - id: not-a-control
+    extends: guideline.accessibility#not-a-control
+    statement: The row itself is not focusable and does not activate. The fields and buttons in it stay operable.
+accessibility:
+  role: None. The row is layout only, and the form or group around it carries any role.
+  name: None. Each field is named by its own label.
+  keyboard:
+    Tab: Move through the fields, then the actions, in order.
+tokens:
+  row:
+    base:
+      gap-horizontal: primitives.space.3
+      gap-vertical: primitives.space.4
+  field:
+    base:
+      gap: primitives.space.1
+  actions:
+    base:
+      gap: primitives.space.2
+      padding-vertical: primitives.space.2
+      font-size: semantic.typography.body.md.fontSize
+      line-height: semantic.typography.body.md.lineHeight
+rationale:
+  - decision: Field row is a component, not only a layout recipe.
+    why: >-
+      Lining up the tops of the fields handles hints and errors, but not a label that wraps. Only a
+      layout that shares lines between the parts of different fields handles both, and that needs
+      support inside each field, which product code must not restyle.
+  - decision: The first version accepts Text field, Select, and Button only.
+    why: >-
+      They are what filter rows use, and their controls are one line tall. A Text area is taller
+      than its neighbors, and Checkbox, Switch, and Radio group place their labels differently. Add
+      each when a real need appears.
+  - decision: Field row has no parameters.
+    covers: [sizes, density]
+    why: >-
+      Alignment, wrapping, and spacing follow from its content and width. Column widths and
+      spacing options can be proposed when a product needs them.
+  - decision: Fields wrap by the width of the row, not the width of the screen.
+    why: A row can sit in a narrow panel on a wide screen.
+  - decision: A field is at least 12 times the base text size wide.
+    why: >-
+      That shows a short value, such as a status or a date, without cutting it off. Tying it to
+      the text size makes fields wrap sooner when a person enlarges text.
+  - decision: Wrapped lines are spaced further apart than fields on one line.
+    why: A hint or an error at the bottom of one line must not read as the label of the next.
+  - decision: The row has no role of its own.
+    why: >-
+      Being side by side means nothing to assistive technology. A role here would repeat the form
+      or group around it.
+  - decision: Field row has no disabled, selected, loading, or invalid state.
+    covers: [disabled, selected, loading, invalid]
+    why: Each field and button carries its own. A row holds no value.
+  - decision: Field row has no text of its own.
+    covers: [icon-only]
+    why: Labels belong to the fields. An icon-only button in the actions is named by Button.
+  - decision: The row follows the reading direction.
+    covers: [right-to-left]
+    why: The first field starts at the start edge, and the actions come last.
+  - decision: Field row does not animate.
+    covers: [reduced-motion]
+    why: Fields move to a new line at once when the width changes.
+  - decision: Nothing in the row is drawn, so forced colors change nothing.
+    covers: [forced-colors]
+    why: The row has no background, border, or indicator.
+  - decision: The actions take their height from the controls, not from the button's size.
+    why: >-
+      A medium button is slightly taller than a Text field or Select, which shows when they sit
+      side by side. The text and padding tokens of the actions are the control's, and set only
+      this height. The label of a button keeps its own text style.
+  - decision: Spacing comes from the spacing primitives.
+    why: >-
+      Tokens ADR 0003. No semantic spacing role exists. The gap inside a field matches the one
+      Text field and Select already use.

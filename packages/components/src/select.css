@@ -22,14 +22,22 @@
   display: none !important;
 }
 
+/*
+ * In a Field row the host is a grid that shares the row's lines, and subgrid passes them on, so the
+ * label, control, hint, and error line up with the other fields'. Anywhere else there are no rows
+ * to share, and subgrid acts as none: the parts stack.
+ */
 .field {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--ds-primitives-space-1);
   width: 100%;
 }
 
 .label {
+  align-self: end;
   overflow-wrap: anywhere;
   display: inline-flex;
   align-items: baseline;
