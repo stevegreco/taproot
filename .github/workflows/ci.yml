@@ -52,6 +52,8 @@ jobs:
           fetch-depth: 0
 
       - name: Changeset and untested-rule gates
+        # The release PR bumps versions and deletes the changesets it consumes, so it cannot pass.
+        if: github.head_ref != 'changeset-release/main'
         run: node scripts/check-pr.mjs origin/${{ github.base_ref }}
 
   test:
