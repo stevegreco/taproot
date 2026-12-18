@@ -1,5 +1,12 @@
 # @taproot-ds/react-components
 
+## 0.2.0
+
+### Minor Changes
+
+- 442fe31: Add Field row, which places a few short fields and their button side by side. The controls stay lined up when a label wraps or a field shows a hint or an error, and fields that do not fit wrap to the next line. The form field pattern now says that controls in a row line up (`pattern.form-field#align-row-controls`).
+- 496d162: Add Text field, a single line of text with a label, hint, and error. It lines up with Select inside Field row. `onInput` runs on every edit and `onChange` when the value is committed.
+
 ## 0.1.1
 
 ### Patch Changes
