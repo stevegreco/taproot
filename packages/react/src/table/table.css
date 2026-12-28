@@ -1,0 +1,163 @@
+/* Table, styled from the bindings `taproot tokens component.table` lists. The root is the container
+   whose width decides when the table stacks. */
+.ds-table {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  container-type: inline-size;
+}
+
+.ds-table__container {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.ds-table__container:focus-visible {
+  outline: var(--ds-semantic-focus-width) solid var(--ds-semantic-color-border-focus);
+  outline-offset: var(--ds-semantic-focus-offset);
+}
+
+.ds-table__table {
+  position: relative;
+  inline-size: 100%;
+  border-collapse: collapse;
+  color: var(--ds-semantic-color-foreground-default);
+  font-family: var(--ds-semantic-typography-body-md-font-family);
+  font-size: var(--ds-semantic-typography-body-md-font-size);
+  font-weight: var(--ds-semantic-typography-body-md-font-weight);
+  line-height: var(--ds-semantic-typography-body-md-line-height);
+  letter-spacing: var(--ds-semantic-typography-body-md-letter-spacing);
+}
+
+.ds-table__caption {
+  padding: 0 0 var(--ds-primitives-space-2);
+  color: var(--ds-semantic-color-foreground-default);
+  font-family: var(--ds-semantic-typography-title-font-family);
+  font-size: var(--ds-semantic-typography-title-font-size);
+  font-weight: var(--ds-semantic-typography-title-font-weight);
+  line-height: var(--ds-semantic-typography-title-line-height);
+  letter-spacing: var(--ds-semantic-typography-title-letter-spacing);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.ds-table__row {
+  border-block-end: var(--ds-semantic-border-width) solid var(--ds-semantic-color-border-subtle);
+}
+
+.ds-table__body > .ds-table__row:last-child {
+  border-block-end: 0;
+}
+
+/* A column of text keeps a readable width, so a narrow table scrolls before its rows grow tall. */
+.ds-table__column-header,
+.ds-table__cell {
+  min-inline-size: 8rem;
+  padding: var(--ds-primitives-space-3);
+  text-align: start;
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
+
+.ds-table__row-header {
+  font-weight: var(--ds-semantic-typography-title-font-weight);
+}
+
+.ds-table__column-header {
+  padding-block: var(--ds-primitives-space-2);
+  color: var(--ds-semantic-color-foreground-muted);
+  font-family: var(--ds-semantic-typography-label-md-font-family);
+  font-size: var(--ds-semantic-typography-label-md-font-size);
+  font-weight: var(--ds-semantic-typography-label-md-font-weight);
+  line-height: var(--ds-semantic-typography-label-md-line-height);
+  letter-spacing: var(--ds-semantic-typography-label-md-letter-spacing);
+  vertical-align: bottom;
+}
+
+/* The text of the outer columns lines up with the caption and the ends of the dividers. */
+.ds-table__row > :first-child {
+  padding-inline-start: 0;
+}
+
+.ds-table__row > :last-child {
+  padding-inline-end: 0;
+}
+
+.ds-table__row > [data-numeric] {
+  min-inline-size: 0;
+  text-align: end;
+  overflow-wrap: normal;
+}
+
+.ds-table__cell[data-numeric] {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ds-table__caption[data-visually-hidden] {
+  position: absolute;
+  inline-size: var(--ds-semantic-border-width);
+  block-size: var(--ds-semantic-border-width);
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * Stacked: each record is a small table of its own, with a line for each cell. The column's label is
+ * the first box of the line, and the browser wraps the cell's content in a second one, whatever it
+ * holds. The label has empty alternative text, because the column header already says it.
+ */
+@container (max-width: 40rem) {
+  .ds-table__table[data-narrow-layout="stack"],
+  .ds-table__table[data-narrow-layout="stack"] > :is(.ds-table__caption, .ds-table__body) {
+    display: block;
+  }
+
+  .ds-table__table[data-narrow-layout="stack"] > .ds-table__head {
+    position: absolute;
+    display: block;
+    inline-size: var(--ds-semantic-border-width);
+    block-size: var(--ds-semantic-border-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ds-table__table[data-narrow-layout="stack"] > .ds-table__body > .ds-table__row {
+    display: table;
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding-block: var(--ds-primitives-space-2);
+    border-collapse: separate;
+    border-spacing: 0 var(--ds-primitives-space-1);
+    table-layout: fixed;
+  }
+
+  .ds-table__table[data-narrow-layout="stack"] .ds-table__cell {
+    display: table-row;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ds-table__table[data-narrow-layout="stack"] .ds-table__cell::before {
+    content: attr(data-label);
+    content: attr(data-label) / "";
+    display: table-cell;
+    inline-size: 40%;
+    padding-inline-end: var(--ds-primitives-space-3);
+    color: var(--ds-semantic-color-foreground-muted);
+    font-family: var(--ds-semantic-typography-label-md-font-family);
+    font-size: var(--ds-semantic-typography-label-md-font-size);
+    font-weight: var(--ds-semantic-typography-label-md-font-weight);
+    line-height: var(--ds-semantic-typography-label-md-line-height);
+    letter-spacing: var(--ds-semantic-typography-label-md-letter-spacing);
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-table__container:focus-visible {
+    outline-color: Highlight;
+  }
+}

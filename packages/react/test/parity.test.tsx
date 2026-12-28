@@ -22,6 +22,7 @@ import {
   Select,
   Slider,
   Switch,
+  Table,
   Tabs,
   TabsSection,
   TextField,
@@ -264,6 +265,53 @@ const cases: Record<string, Case[]> = {
       react: <TextField label="Email" defaultValue="ana@example.com" disabled />,
     },
   ],
+  table: (["scroll", "stack"] as const).map((narrowLayout) => ({
+    name: `in a narrow space, ${narrowLayout}`,
+    web: `
+      <div style="width: 20rem">
+        <ds-table narrow-layout="${narrowLayout}">
+          <table>
+            <caption>Requirements</caption>
+            <thead>
+              <tr><th>Requirement</th><th>Status</th><th>Owner</th><th data-numeric>Tests</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">REQ-101</th>
+                <td><ds-badge variant="success">Verified</ds-badge></td>
+                <td>Ada Lovelace</td>
+                <td>128</td>
+              </tr>
+            </tbody>
+          </table>
+        </ds-table>
+      </div>`,
+    react: (
+      <div style={{ width: "20rem" }}>
+        <Table
+          caption="Requirements"
+          narrowLayout={narrowLayout}
+          columns={[
+            { key: "id", label: "Requirement", rowHeader: true },
+            { key: "status", label: "Status" },
+            { key: "owner", label: "Owner" },
+            { key: "tests", label: "Tests", numeric: true },
+          ]}
+          rows={[
+            {
+              id: "REQ-101",
+              cells: {
+                id: "REQ-101",
+                status: <Badge variant="success">Verified</Badge>,
+                owner: "Ada Lovelace",
+                tests: "128",
+              },
+            },
+          ]}
+        />
+      </div>
+    ),
+  })),
   tabs: [
     {
       name: "three sections, moved by Arrow Right",

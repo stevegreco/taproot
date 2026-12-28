@@ -32,6 +32,9 @@ const GLOBAL_ATTRIBUTES = new Set(["hidden"]);
  */
 const NATIVE_EVENTS = new Set(["click", "input"]);
 
+/** Properties the platform gives every element, so an item or part that is a native one has them. */
+const NATIVE_PROPERTIES = new Set(["textContent"]);
+
 const withoutComments = (text) =>
   text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
@@ -194,7 +197,7 @@ describe("web components against their spec records", () => {
     for (const { implementation, record, js, slug } of await components()) {
       for (const element of elements(implementation, record)) {
         for (const entry of element.api) {
-          if (entry.kind !== "property") continue;
+          if (entry.kind !== "property" || NATIVE_PROPERTIES.has(entry.name)) continue;
           const name = escape(entry.name);
           if (!new RegExp(`^\\s*(?:get |async )?${name}\\s*\\(`, "m").test(js)) {
             problems.push(

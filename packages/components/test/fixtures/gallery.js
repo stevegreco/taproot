@@ -99,6 +99,28 @@ export const gallery = {
   switch: `
     <ds-switch label="Notifications" hint="Sent right away." checked></ds-switch>
     <ds-switch label="Unavailable" disabled></ds-switch>`,
+  // One table that keeps its columns, and one stacked in a narrow space.
+  table: `
+    <ds-table>
+      <table>
+        <caption>Requirements in R26.10</caption>
+        <thead><tr><th>Requirement</th><th>Title</th><th>Status</th><th>Owner</th><th data-numeric>Tests</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><ds-link href="/101">REQ-101</ds-link></th><td>Password reset email arrives within a minute</td><td><ds-badge variant="success">Verified</ds-badge></td><td>Ada Lovelace</td><td>1,128</td></tr>
+          <tr><th scope="row"><ds-link href="/102">REQ-102</ds-link></th><td>Export keeps the current filters</td><td><ds-badge variant="danger">Failed</ds-badge></td><td>Grace Hopper</td><td>36</td></tr>
+        </tbody>
+      </table>
+    </ds-table>
+    <ds-table narrow-layout="stack" style="max-inline-size: 24rem">
+      <table>
+        <caption>Defects in R26.10</caption>
+        <thead><tr><th>Defect</th><th>Severity</th><th data-numeric>Days open</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Reset link expires early</th><td><ds-badge variant="warning">High</ds-badge></td><td>12</td></tr>
+          <tr><th scope="row">Export drops the last row</th><td><ds-badge>Low</ds-badge></td><td>3</td></tr>
+        </tbody>
+      </table>
+    </ds-table>`,
   tabs: `
     <ds-tabs label="Account" value="profile">
       <ds-tab-panel label="Profile" value="profile">Your details.</ds-tab-panel>

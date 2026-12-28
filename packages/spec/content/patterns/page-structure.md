@@ -24,6 +24,7 @@ links:
     - component.badge
     - component.link
     - component.divider
+    - component.table
 rules:
   - id: one-title
     level: must
@@ -129,7 +130,7 @@ semantic type and color, with spacing primitives between them.
 | Say which page this is and act on all of it | A [page header](#page-header) |
 | Give the state of the page's subject at a glance | [Key numbers](#key-number) |
 | Read and open items one at a time | [List rows](#list-row) |
-| Compare many items by the same few facts | A table |
+| Compare many items by the same few facts | Table (`component.table`) |
 | Browse items that each need a summary or an image | Card (`component.card`) |
 | List the facts about one subject | A [key-value list](#key-value-list) |
 | Explain why a list or a page has nothing in it | An [empty state](#empty-state) |

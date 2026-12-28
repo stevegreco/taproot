@@ -42,11 +42,13 @@ for (const name of names) {
     [...tagMap.matchAll(/"([a-z][\w-]*)": (\w+);/g)].map(([, tag, cls]) => [tag, cls]),
   );
 
-  // The host element: its own rows and its parts' rows, which are attributes on the host.
+  // The host element: its own rows and its parts' rows, which are attributes on the host. A part with
+  // a tag name is a separate native element, such as a table's caption, so its rows are left out.
+  const hostParts = Object.values(impl.parts ?? {}).filter((part) => !part.tagName);
   const hosts = [
     {
       tagName: impl.tagName,
-      rows: [...impl.api, ...Object.values(impl.parts ?? {}).flatMap((part) => part.api ?? [])],
+      rows: [...impl.api, ...hostParts.flatMap((part) => part.api ?? [])],
       parameters: {
         ...record.parameters,
         ...Object.assign({}, ...Object.values(record.parts ?? {}).map((p) => p.parameters)),

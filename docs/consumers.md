@@ -44,14 +44,13 @@ five). Ranked 2026-11-19, for issue #313.
 
 | Rank | Component | Why here |
 | --- | --- | --- |
-| 1 | Table | All five reference systems ship one. Nothing in Taproot shows rows of records to compare. |
-| 2 | Menu | Four of five ship one. Overflow and per-item actions have no home: Select stores a value and Tooltip only names a control. |
-| 3 | Toast | Four of five ship one. Alert covers status in the flow of the page, not a brief message after an action. |
-| 4 | Pagination | Four of five ship one. It matters once Table exists. |
-| 5 | Popover | Four of five ship one. Menu and Combobox open the same kind of overlay, so it may come out of their work. |
-| 6 | Combobox | Select cannot filter a long list or take free text. |
-| 7 | Date picker | Text field with a date hint covers it for now. Large, and needs Popover. |
-| 8 | Skeleton | Composed from tokens for now. |
+| 1 | Menu | Four of five ship one. Overflow and per-item actions have no home: Select stores a value and Tooltip only names a control. |
+| 2 | Toast | Four of five ship one. Alert covers status in the flow of the page, not a brief message after an action. |
+| 3 | Pagination | Four of five ship one. Table does not page its rows. |
+| 4 | Popover | Four of five ship one. Menu and Combobox open the same kind of overlay, so it may come out of their work. |
+| 5 | Combobox | Select cannot filter a long list or take free text. |
+| 6 | Date picker | Text field with a date hint covers it for now. Large, and needs Popover. |
+| 7 | Skeleton | Composed from tokens for now. |
 
 Breadcrumb, Navigation, and Empty state left this list because composition covers them. They are
 patterns now: `pattern.navigation` and `pattern.page-structure`.
