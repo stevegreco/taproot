@@ -14,7 +14,7 @@ export default {
   activationKeys: [],
   fixture: {},
   textAttributes: { label: "Sample label", hint: "Sample hint", error: "Sample error" },
-  enums: [],
+  enums: [{ attribute: "size", property: "size", values: ["small", "medium"], default: "medium" }],
   properties: {
     label: "sample label",
     hint: "sample hint",
@@ -25,6 +25,7 @@ export default {
     autocomplete: "off",
     rows: 6,
     readonly: true,
+    size: "small",
     disabled: true,
     required: true,
   },

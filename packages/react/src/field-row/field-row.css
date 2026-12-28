@@ -56,6 +56,15 @@
   grid-row: 2;
 }
 
+/* As tall as small controls, when the fields are small. */
+.ds-field-row__row:has(> [data-size="small"]) > .ds-field-row__actions > * {
+  block-size: calc(
+    var(--ds-semantic-typography-body-sm-font-size) *
+      var(--ds-semantic-typography-label-md-line-height) + 2 * var(--ds-primitives-space-2) + 2 *
+      var(--ds-semantic-border-width)
+  );
+}
+
 /*
  * With up to four fields and room for them all, everything sits on one line, and the actions are
  * only as wide as their buttons. Each width is 12rem per field, the gaps, and 6rem for the actions.

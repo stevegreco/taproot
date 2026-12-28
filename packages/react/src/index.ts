@@ -16,8 +16,14 @@ export {
   type SelectItem,
   type SelectOption,
   type SelectProps,
+  type SelectSize,
 } from "./select/Select";
 export { Slider, type SliderProps } from "./slider/Slider";
 export { Switch, type SwitchProps } from "./switch/Switch";
 export { Tabs, TabsSection, type TabsProps, type TabsSectionProps } from "./tabs/Tabs";
-export { TextField, type TextFieldProps, type TextFieldType } from "./text-field/TextField";
+export {
+  TextField,
+  type TextFieldProps,
+  type TextFieldSize,
+  type TextFieldType,
+} from "./text-field/TextField";

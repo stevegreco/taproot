@@ -1,3 +1,5 @@
+export type TextAreaSize = "small" | "medium";
+
 /** The attributes `<ds-text-area>` accepts, for typing framework templates. */
 export interface DsTextAreaAttributes {
   /** Visible label. This is the accessible name. */
@@ -16,6 +18,8 @@ export interface DsTextAreaAttributes {
   placeholder?: string;
   /** Hint for the browser autofill, such as email. */
   autocomplete?: string;
+  /** Defaults to `"medium"`. `"small"` is for dense views, such as filters above a table. */
+  size?: TextAreaSize;
   /** Prevents editing. A disabled field does not submit its value. */
   disabled?: boolean;
   /** The value must be provided before submit. Conveyed by more than color. */
@@ -42,6 +46,8 @@ export declare class DsTextArea extends HTMLElement {
   placeholder: string;
   /** Hint for the browser autofill, such as email. */
   autocomplete: string;
+  /** Defaults to `"medium"`. `"small"` is for dense views, such as filters above a table. */
+  size: TextAreaSize;
   /** Prevents editing. A disabled field does not submit its value. */
   disabled: boolean;
   /** The value must be provided before submit. Conveyed by more than color. */

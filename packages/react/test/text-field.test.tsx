@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
+import { Button } from "../src/button/Button";
 import { TextField, type TextFieldProps } from "../src/text-field/TextField";
 
 const LABEL = "Email address";
@@ -480,4 +481,17 @@ describe("token bindings", () => {
     expect(getComputedStyle(part("label")).color).toBe(foreground);
     expect(getComputedStyle(part("hint")).color).toBe(foreground);
   });
+});
+
+test("component.text-field#small-matches-button", async () => {
+  await render(
+    <>
+      <TextField size="small" label="Status" hint="Hint" error="Error" />
+      <Button size="small">Apply</Button>
+    </>,
+  );
+  const control = document.querySelector(".ds-text-field__control")!;
+  const button = document.querySelector(".ds-button")!;
+  expect(control.getBoundingClientRect().height).toBe(button.getBoundingClientRect().height);
+  expect(getComputedStyle(control).fontSize).toBe(getComputedStyle(button).fontSize);
 });

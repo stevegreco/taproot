@@ -2,6 +2,7 @@ import { useState } from "react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
+import { Button } from "../src/button/Button";
 import { Select, type SelectItem, type SelectProps } from "../src/select/Select";
 
 const LABEL = "Shirt size";
@@ -567,4 +568,17 @@ describe("token bindings", () => {
     expect(error.color).toBe(color("--ds-semantic-color-foreground-status-danger-default"));
     expect(error.fontSize).toBe(resolve("--ds-semantic-typography-body-sm-font-size"));
   });
+});
+
+test("component.select#small-matches-button", async () => {
+  await render(
+    <>
+      <Select size="small" label="Status" hint="Hint" error="Error" options={SIZES} />
+      <Button size="small">Apply</Button>
+    </>,
+  );
+  const control = document.querySelector(".ds-select__control")!;
+  const button = document.querySelector(".ds-button")!;
+  expect(control.getBoundingClientRect().height).toBe(button.getBoundingClientRect().height);
+  expect(getComputedStyle(control).fontSize).toBe(getComputedStyle(button).fontSize);
 });

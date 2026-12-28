@@ -27,6 +27,17 @@ function controlOf(field) {
 }
 
 describe("DsTextField", () => {
+  test("[small-matches-button] a small control is as tall as a small button", () => {
+    document.body.innerHTML = `
+      <${tagName} size="small" label="Search" hint="Hint" error="Error"></${tagName}>
+      <${buttonTag} size="small">Apply</${buttonTag}>`;
+    const control = document.querySelector(tagName).shadowRoot.querySelector("input");
+    const button = document.querySelector(buttonTag).shadowRoot.querySelector("button");
+    expect(button.getBoundingClientRect().height).toBeGreaterThan(24);
+    expect(control.getBoundingClientRect().height).toBe(button.getBoundingClientRect().height);
+    expect(getComputedStyle(control).fontSize).toBe(getComputedStyle(button).fontSize);
+  });
+
   test("[label-is-name] [described-by-hint-and-error] [required-announced] associates the label, hint, error, and required state", () => {
     const field = render(`
       <${tagName}

@@ -9,6 +9,7 @@ export default {
     error: { control: "text" },
     name: { control: "text" },
     value: { control: "text" },
+    size: { control: "inline-radio", options: ["small", "medium"] },
     disabled: { control: "boolean" },
     required: { control: "boolean" },
   },
@@ -18,6 +19,7 @@ export default {
     error: "",
     name: "delivery",
     value: "",
+    size: "medium",
     disabled: false,
     required: false,
   },
@@ -29,6 +31,7 @@ export default {
         error=${args.error}
         name=${args.name}
         value=${args.value}
+        size=${args.size}
         ?disabled=${args.disabled}
         ?required=${args.required}
         ><option value="">Choose delivery</option>
@@ -47,3 +50,4 @@ export const WithError = { args: { required: true, error: "Provide a value to co
 export const Disabled = { args: { disabled: true } };
 export const Required = { args: { required: true } };
 export const Selected = { args: { value: "express" } };
+export const Small = { args: { size: "small" } };
