@@ -76,8 +76,8 @@ dark page is already close to `gray.950`, so the same opacity would dim it less.
 | `semantic.color.background.brand.default` | Solid non-interactive brand fill                      |
 | `semantic.color.background.brand.muted`   | Tinted brand surface for highlighted cards and badges |
 
-The brand is rust in both themes. `background.brand.default` maps to `robRoy.700` in light and
-dark, with `foreground.on.brand` at `gray.25`; ADR 0002 records this as a parity exemption.
+`background.brand.default` maps to `robRoy.700` in light, with `foreground.on.brand` at `gray.25`. In
+dark it maps to `robRoy.400`, with the content at `robRoy.950`, so a bar is visible on its track.
 
 ### Selected
 

@@ -25,8 +25,6 @@ const MIRROR_EXEMPT = new Map([
     "color.foreground.disabled",
     "disabled content intentionally uses the same neutral gray in both themes",
   ],
-  ["color.background.brand.default", "the brand fill is the same in both themes"],
-  ["color.foreground.on.brand", "white content on the shared brand fill"],
 ]);
 
 function loadTheme(theme, dir) {

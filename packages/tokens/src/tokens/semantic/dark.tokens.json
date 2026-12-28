@@ -34,7 +34,7 @@
         },
         "brand": {
           "default": {
-            "$value": "{primitives.color.robRoy.700}",
+            "$value": "{primitives.color.robRoy.400}",
             "$type": "color",
             "$description": "Solid non-interactive brand fill"
           },
@@ -175,7 +175,7 @@
         },
         "on": {
           "brand": {
-            "$value": "{primitives.color.gray.25}",
+            "$value": "{primitives.color.robRoy.950}",
             "$type": "color",
             "$description": "Text and icons placed on the solid brand fill"
           },

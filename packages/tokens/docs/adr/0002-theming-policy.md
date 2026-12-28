@@ -34,18 +34,17 @@ selects the numbered stop that best serves the role; matching semantic paths do 
 step numbers.
 
 Every published semantic color must respond meaningfully to theme selection unless an explicit,
-documented exemption is added to the parity audit. These are currently exempt:
+documented exemption is added to the parity audit. This is currently exempt:
 
 - `foreground.disabled`: the same neutral gray remains recognizable and appropriately
   de-emphasized in both themes.
-- `background.brand.default` and `foreground.on.brand`: the brand fill and its white content are the
-  same in both themes, so the brand reads as one color whichever theme is active. White text on
-  `robRoy.700` holds 5.6:1 in either theme.
 
-Primary actions are not exempt. Until December 2026 they shared the brand fill in both themes, which
-left the dark fill at 1.5 to 2.5:1 against a surface, depending on the palette, with only the border
-to show the control. The dark theme now uses a light fill (`robRoy.400`) with dark content
-(`robRoy.950`), and the fill itself is audited at 3:1 against the page and surfaces in both themes.
+Brand and primary-action fills are not exempt. Until December 2026 `background.brand.default`,
+`background.action.primary`, and their white content were the same in both themes. In dark, that left
+the primary fill at 1.5 to 2.5:1 against a surface, depending on the palette, with only the border to
+show the control, and a progress bar at about 2:1 against its track. The dark theme now uses a light
+fill (`robRoy.400`) with dark content (`robRoy.950`). The fills themselves are audited at 3:1: the
+primary fill against the page and surfaces, and the brand fill against `background.muted`.
 
 ### Explicit themes override the system preference
 

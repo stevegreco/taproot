@@ -194,6 +194,19 @@ describe("DsTextField", () => {
       expect(await pressEnter(markup)).toEqual(["change", "submit Ada"]);
     });
 
+    test("[enter-submits] submits the name and value of the form's first submit button", async () => {
+      let decision;
+      const buttons = ["approve", "reject"].map(
+        (value) => `<${buttonTag} type="submit" name="decision" value="${value}">Go</${buttonTag}>`,
+      );
+      await pressEnter(field + buttons.join(""), (form) =>
+        form.addEventListener("submit", () => {
+          decision = new FormData(form).getAll("decision");
+        }),
+      );
+      expect(decision).toEqual(["approve"]);
+    });
+
     test.each([
       [
         "the first submit button is disabled",

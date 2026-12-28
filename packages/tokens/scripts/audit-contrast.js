@@ -78,6 +78,14 @@ const PAIRS = [
     ]),
   ),
 
+  // The bar of Progress bar and Meter on its track
+  [
+    "color.background.brand.default",
+    "color.background.muted",
+    NON_TEXT,
+    "brand fill on muted track",
+  ],
+
   // Functional UI boundaries
   ["color.border.default", "color.background.default", NON_TEXT, "border vs page"],
   ["color.border.default", "color.background.surface", NON_TEXT, "border vs surface"],
