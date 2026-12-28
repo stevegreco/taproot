@@ -61,6 +61,7 @@ export class DsAccordion extends ForwardsFocus(Base) {
   static observedAttributes = ["exclusive", "heading-level"];
   #root;
   #observer;
+  #warned = false;
   #onAddress = () => this.#expandAddressed(this.#sections());
 
   constructor() {
@@ -159,7 +160,30 @@ export class DsAccordion extends ForwardsFocus(Base) {
     for (const [index, section] of this.#sections().entries()) slots[index].assign(section);
     this.#sync();
     if (focused !== -1) (this.#triggers()[focused] ?? this[focusTarget])?.focus();
+    // In a later task, so code that is still adding the children finishes first.
+    if (this.#hasOnlyOtherChildren()) setTimeout(this.#warnNoSections);
   }
+  /** Children, but no section among them, nor an element that could still upgrade to one. */
+  #hasOnlyOtherChildren() {
+    return (
+      this.childElementCount > 0 &&
+      this.#sections().length === 0 &&
+      !this.querySelector(":scope > :not(:defined)")
+    );
+  }
+  #warnNoSections = () => {
+    if (document.readyState === "loading") {
+      // Sections may still be on their way from the parser.
+      document.addEventListener("DOMContentLoaded", this.#warnNoSections, { once: true });
+      return;
+    }
+    if (this.#warned || !this.isConnected || !this.#hasOnlyOtherChildren()) return;
+    this.#warned = true;
+    console.warn(
+      `${this.localName}: no direct child is an accordion section, so nothing is shown. Remove any element between the accordion and its sections.`,
+      this,
+    );
+  };
   /** Apply each section's state. In exclusive mode `opened`, or else the first, stays expanded. */
   #sync(opened) {
     const sections = this.#sections();
