@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.7.0
+
+### Minor Changes
+
+- 32e7a6e: Add three patterns for AI text: Citation (`pattern.citation`), AI-generated label (`pattern.ai-label`), and Approval (`pattern.approval`). Each has rules to review against, and `example.ai-summary.refund` shows all three on one page with its markup and CSS.
+- f9a2a0b: Button takes a `name` and `value`, so a form with several submit buttons, such as Approve and Reject, can tell which one was pressed. Only the pressed button's pair is in the submitted data (`component.button#pressed-button-in-data`).
+- 442fe31: Add Field row, which places a few short fields and their button side by side. The controls stay lined up when a label wraps or a field shows a hint or an error, and fields that do not fit wrap to the next line. The form field pattern now says that controls in a row line up (`pattern.form-field#align-row-controls`).
+- a1154ee: Add Meter, which shows an amount within a known range, such as 23 of 30 tests passed, with a visible label and value text. Progress bar and Slider now point to it for measurements.
+- 8063be9: Add the navigation pattern (`pattern.navigation`), for a sidebar, a breadcrumb, and a row of page links built from Link. It says how to mark the current item with the new selected colors and a second cue, how to name each set, and what to do on a narrow screen. A release page example shows it with web markup and styles.
+- 72d1c66: Add the page structure pattern (`pattern.page-structure`), for a page header, key numbers, list rows, a key-value list, and an empty state, all built from existing components and tokens. A release overview example shows them on one page with web markup and styles.
+- 07a1ae3: Add a small `size` to Select, Text field, and Text area for dense views, such as filters above a table. A small Select or Text field is as tall as a small Button, and Field row makes its actions match. Medium stays the default.
+- 613c10d: Add Table, which shows records in rows and columns. It has a caption, column headers, optional row headers, numeric columns that line up, and cells that can hold a Badge or a Link. When the columns do not fit, the table scrolls sideways in its own keyboard-reachable region. Set `narrowLayout` to `stack` to show each record as a block with labeled values in a narrow container instead. Sorting, row selection, pagination, sticky headers, and editing are not included.
+
+### Patch Changes
+
+- a54c2cc: The published package includes its `CHANGELOG.md`.
+
 ## 0.6.0
 
 ### Minor Changes
