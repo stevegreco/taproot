@@ -3,7 +3,6 @@ id: component.table
 type: component
 title: Table
 summary: Use Table to show records in rows and columns, so people can scan, compare, and find values across many items.
-status: draft
 tags:
   - data
   - grid

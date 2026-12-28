@@ -42,16 +42,15 @@ five). Ranked 2026-11-19, for issue #313.
 
 | Rank | Component | Why here |
 | --- | --- | --- |
-| 1 | Table | All five reference systems ship one. Nothing in Taproot shows rows of records to compare. |
-| 2 | Menu | Four of five ship one. Overflow and per-item actions have no home: Select stores a value and Tooltip only names a control. |
-| 3 | Toast | Four of five ship one. Alert covers status in the flow of the page, not a brief message after an action. |
-| 4 | Pagination | Four of five ship one. It matters once Table exists. |
-| 5 | Popover | Four of five ship one. Menu and Combobox open the same kind of overlay, so it may come out of their work. |
-| 6 | Combobox | Select cannot filter a long list or take free text. |
-| 7 | Breadcrumb | Small, and Link covers each step until a site has deep hierarchies. |
-| 8 | Navigation | Product layout composed from Link covers it for now. |
-| 9 | Date picker | Text field with a date hint covers it for now. Large, and needs Popover. |
-| 10 | Empty state and skeleton | Composed from text, Button, and tokens for now. |
+| 1 | Menu | Four of five ship one. Overflow and per-item actions have no home: Select stores a value and Tooltip only names a control. |
+| 2 | Toast | Four of five ship one. Alert covers status in the flow of the page, not a brief message after an action. |
+| 3 | Pagination | Four of five ship one. Table does not page its rows. |
+| 4 | Popover | Four of five ship one. Menu and Combobox open the same kind of overlay, so it may come out of their work. |
+| 5 | Combobox | Select cannot filter a long list or take free text. |
+| 6 | Breadcrumb | Small, and Link covers each step until a site has deep hierarchies. |
+| 7 | Navigation | Product layout composed from Link covers it for now. |
+| 8 | Date picker | Text field with a date hint covers it for now. Large, and needs Popover. |
+| 9 | Empty state and skeleton | Composed from text, Button, and tokens for now. |
 
 Button's loading state is a change to an existing component, not a new one, and is tracked apart
 from this list.
