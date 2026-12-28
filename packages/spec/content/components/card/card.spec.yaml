@@ -44,7 +44,8 @@ usage:
       instead: product layout styled with semantic surface tokens
       why: >-
         The compose-or-propose guideline keeps layout chrome in product code. A card stands for a
-        subject and repeats with its peers.
+        subject and repeats with its peers. The page structure pattern covers key numbers, list
+        rows, and details.
     - situation: Switch between related views of the same subject.
       instead: component.tabs
       why: Tabs show one view at a time in place. Cards show several subjects side by side.

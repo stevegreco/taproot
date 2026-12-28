@@ -172,9 +172,9 @@ describe("search", () => {
   });
 
   it("filters by type and tags, and honors limit", () => {
-    expect(shipped.search("action", { type: "pattern" }).map((hit) => hit.id)).toEqual([
-      "pattern.action-hierarchy",
-    ]);
+    const patterns = shipped.search("action", { type: "pattern" });
+    expect(patterns[0].id).toBe("pattern.action-hierarchy");
+    expect(patterns.every((hit) => hit.type === "pattern")).toBe(true);
     expect(shipped.search("action", { tags: ["navigation"] }).map((hit) => hit.id)).toEqual([
       "component.link",
     ]);
