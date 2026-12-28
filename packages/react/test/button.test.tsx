@@ -142,6 +142,34 @@ describe("component.button#form-submit-reset (SHOULD)", () => {
   });
 });
 
+describe("component.button#pressed-button-in-data (MUST)", () => {
+  test("only the pressed submit button's pair is submitted", async () => {
+    const submitted: [string, FormDataEntryValue][][] = [];
+    const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
+      const { submitter } = e.nativeEvent as SubmitEvent;
+      submitted.push([...new FormData(e.currentTarget, submitter)]);
+    };
+    await render(
+      <form onSubmit={onSubmit}>
+        <Button action="submit" name="decision" value="approve">
+          Approve
+        </Button>
+        <Button action="submit" name="decision" value="reject">
+          Reject
+        </Button>
+        <Button name="preview" value="yes">
+          Preview
+        </Button>
+      </form>,
+    );
+    await userEvent.click(page.getByRole("button", { name: "Preview" }));
+    await userEvent.click(page.getByRole("button", { name: "Approve" }));
+    await userEvent.click(page.getByRole("button", { name: "Reject" }));
+    expect(submitted).toEqual([[["decision", "approve"]], [["decision", "reject"]]]);
+  });
+});
+
 describe("guideline.accessibility#visible-focus (MUST)", () => {
   test.each(variants)("keyboard focus draws a focus ring on %s", async (variant) => {
     await render(

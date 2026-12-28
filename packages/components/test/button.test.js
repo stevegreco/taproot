@@ -78,6 +78,98 @@ describe("DsButton", () => {
     expect(submit).toHaveBeenCalledOnce();
   });
 
+  describe("name and value", () => {
+    /** A form with Approve and Reject, and a named button that does not submit. */
+    function renderReview(extra = "") {
+      const form = render(`
+        <form>
+          ${extra}
+          <${tagName} type="submit" name="decision" value="approve">Approve</${tagName}>
+          <${tagName} type="submit" name="decision" value="reject">Reject</${tagName}>
+          <${tagName} name="preview" value="yes">Preview</${tagName}>
+        </form>
+      `);
+      const submitted = [];
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        submitted.push([...new FormData(form)]);
+      });
+      const [approve, reject, preview] = form.querySelectorAll(tagName);
+      return { form, submitted, approve, reject, preview };
+    }
+
+    test("[pressed-button-in-data] each submit button submits only its own pair", () => {
+      const { form, submitted, approve, reject } = renderReview();
+      approve.click();
+      reject.click();
+      expect(submitted).toEqual([[["decision", "approve"]], [["decision", "reject"]]]);
+      expect([...new FormData(form)]).toEqual([]);
+    });
+
+    test("[pressed-button-in-data] leaves nothing for a later submit by another control", () => {
+      const { form, submitted, approve } = renderReview();
+      approve.click();
+      form.requestSubmit();
+      expect(submitted).toEqual([[["decision", "approve"]], []]);
+    });
+
+    test("[pressed-button-in-data] a button that does not submit is never in the data", () => {
+      const { form, submitted, approve, preview } = renderReview();
+      preview.click();
+      expect(submitted).toEqual([]);
+      expect([...new FormData(form)]).toEqual([]);
+      approve.click();
+      expect(submitted).toEqual([[["decision", "approve"]]]);
+    });
+
+    test("[pressed-button-in-data] a submit that validation blocks leaves nothing behind", () => {
+      const { form, submitted, approve, reject } = renderReview(`<input name="note" required>`);
+      approve.click();
+      expect(submitted).toEqual([]);
+      expect([...new FormData(form)]).toEqual([["note", ""]]);
+      form.elements.note.value = "Fine";
+      reject.click();
+      expect(submitted).toEqual([
+        [
+          ["note", "Fine"],
+          ["decision", "reject"],
+        ],
+      ]);
+    });
+
+    test("[pressed-button-in-data] the browser's own submission includes the pair", async () => {
+      document.body.innerHTML = `<iframe name="sink"></iframe>
+        <form action="about:blank" target="sink">
+          <${tagName} type="submit" name="decision" value="reject">Reject</${tagName}>
+        </form>`;
+      const form = document.querySelector("form");
+      const sent = new Promise((resolve) => {
+        form.addEventListener("formdata", (event) => resolve([...event.formData]));
+      });
+      form.querySelector(tagName).click();
+      expect(await sent).toEqual([["decision", "reject"]]);
+    });
+
+    test("event.submitter is not the button", () => {
+      const { form, approve } = renderReview();
+      const submitters = [];
+      form.addEventListener("submit", (event) => submitters.push(event.submitter));
+      approve.click();
+      expect(submitters).toEqual([null]);
+    });
+
+    test("reflects name and value", () => {
+      const button = render(`<${tagName}>Approve</${tagName}>`);
+      expect([button.name, button.value]).toEqual(["", ""]);
+      button.name = "decision";
+      button.value = "approve";
+      expect(button.getAttribute("name")).toBe("decision");
+      expect(button.getAttribute("value")).toBe("approve");
+      button.value = null;
+      expect(button.hasAttribute("value")).toBe(false);
+    });
+  });
+
   test("[form-submit-reset] resets its associated form", () => {
     const form = render(`
       <form>

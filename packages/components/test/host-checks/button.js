@@ -29,5 +29,12 @@ export default {
       default: "button",
     },
   ],
-  properties: { variant: "destructive", size: "small", type: "submit", disabled: true },
+  properties: {
+    variant: "destructive",
+    size: "small",
+    type: "submit",
+    name: "decision",
+    value: "approve",
+    disabled: true,
+  },
 };

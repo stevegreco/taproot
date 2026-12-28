@@ -10,6 +10,10 @@ export interface DsButtonAttributes {
   size?: ButtonSize;
   /** Defaults to `"button"`. */
   type?: ButtonType;
+  /** Form field name for `value`. */
+  name?: string;
+  /** Submitted under `name` when this button submits the form. */
+  value?: string;
   disabled?: boolean;
   /** Fills the available inline size. */
   "full-width"?: boolean;
@@ -25,6 +29,10 @@ export declare class DsButton extends HTMLElement {
   size: ButtonSize;
   /** Defaults to `"button"`. */
   type: ButtonType;
+  /** Form field name for `value`. */
+  name: string;
+  /** Submitted under `name` when this button submits the form. */
+  value: string;
   disabled: boolean;
   /** The associated form, including association across the shadow boundary. */
   readonly form: HTMLFormElement | null;

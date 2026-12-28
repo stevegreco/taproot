@@ -16,6 +16,10 @@ export interface ButtonProps {
    * submits the button's form; `reset` restores that form's initial values.
    */
   action?: ButtonAction;
+  /** Form field name for `value`. */
+  name?: string;
+  /** Submitted under `name` when this button submits the form. */
+  value?: string;
   /** Prevents activation. */
   disabled?: boolean;
   /** Fills the available inline size. */
@@ -46,6 +50,8 @@ export function Button({
   variant = "primary",
   size = "medium",
   action = "activate",
+  name,
+  value,
   disabled = false,
   fullWidth = false,
   accessibleName,
@@ -78,6 +84,8 @@ export function Button({
     <AriaButton
       ref={mergedRef}
       type={actionType[action]}
+      name={name}
+      value={value}
       isDisabled={disabled}
       aria-label={accessibleName?.trim() ? accessibleName : undefined}
       onPress={onActivate ? () => onActivate() : undefined}

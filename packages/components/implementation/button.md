@@ -19,6 +19,12 @@ api:
       activate: button
       submit: submit
       reset: reset
+  - name: name
+    kind: attribute
+    parameter: name
+  - name: value
+    kind: attribute
+    parameter: value
   - name: disabled
     kind: attribute
     parameter: disabled
@@ -51,6 +57,25 @@ Button defaults to `type="button"`. Set the type when it participates in a form:
 
 Use `type="reset"` only when restoring every form control to its initial value is the intended
 behavior.
+
+When a form has several submit buttons, give each a `name` and `value`. Only the pressed button's
+pair is submitted (`component.button#pressed-button-in-data`):
+
+```html
+<ds-button type="submit" name="decision" value="approve">Approve</ds-button>
+<ds-button type="submit" name="decision" value="reject" variant="secondary">Reject</ds-button>
+```
+
+```js
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const decision = new FormData(form).get("decision");
+});
+```
+
+Read the form data in the `submit` handler, before any `await`: the pair is removed when the handler
+returns. `event.submitter` is `null`, because a browser does not accept a custom element as a
+submitter.
 
 ## Styles
 
