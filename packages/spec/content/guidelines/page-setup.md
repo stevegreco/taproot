@@ -118,4 +118,6 @@ does not change with them.
 
 Lay out the page with the spacing primitives, `primitives.space.*`, and put product layout
 between components rather than inside them (`guideline.compose-or-propose`). The system has no
-grid, container, or page template component; compose those in product code.
+grid, container, or page template component; compose those in product code. For a page header, key
+numbers, rows, details, and an empty state, see `pattern.page-structure`. For a sidebar, a
+breadcrumb, or a row of page links, see `pattern.navigation`.

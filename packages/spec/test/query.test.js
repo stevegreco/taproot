@@ -132,7 +132,9 @@ describe("search", () => {
     const destructive = shipped.search("destructive action").map((hit) => hit.id);
     expect(destructive.slice(0, 3)).toContain("component.button");
     expect(destructive.slice(0, 3)).toContain("pattern.action-hierarchy");
-    expect(shipped.search("navigate")[0].id).toBe("component.link");
+    const navigate = shipped.search("navigate").map((hit) => hit.id);
+    expect(navigate.slice(0, 3)).toContain("component.link");
+    expect(navigate.slice(0, 3)).toContain("pattern.navigation");
   });
 
   it("finds a record by another name for it in its tags", () => {
