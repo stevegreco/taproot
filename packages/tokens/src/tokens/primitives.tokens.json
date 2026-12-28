@@ -185,8 +185,8 @@
       "none": { "$value": "0", "$type": "dimension" },
       "xs": { "$value": "3px", "$type": "dimension" },
       "sm": { "$value": "6px", "$type": "dimension" },
-      "md": { "$value": "10px", "$type": "dimension" },
-      "lg": { "$value": "14px", "$type": "dimension" },
+      "md": { "$value": "8px", "$type": "dimension" },
+      "lg": { "$value": "12px", "$type": "dimension" },
       "xl": { "$value": "20px", "$type": "dimension" },
       "2xl": { "$value": "28px", "$type": "dimension" },
       "full": { "$value": "9999px", "$type": "dimension" }

@@ -67,6 +67,12 @@ parameters:
       submit: Submits the associated form.
       reset: Resets the associated form.
     default: activate
+  name:
+    kind: string
+    description: Form field name. The value is submitted under this name when this button submits the form.
+  value:
+    kind: string
+    description: Value submitted when this button submits the form. Empty by default.
   disabled:
     kind: boolean
     default: false
@@ -134,6 +140,13 @@ rules:
     topic: behavior
     statement: Submit submits the button's form, and reset restores that form's initial values.
     applicability: The button belongs to a form.
+  - id: pressed-button-in-data
+    level: must
+    topic: behavior
+    statement: >-
+      When a button submits its form, its name and value are in the submitted data. The name and
+      value of any other button are not.
+    applicability: The button has a name and belongs to a form.
   - id: icon-accessible-name
     level: must
     topic: accessibility

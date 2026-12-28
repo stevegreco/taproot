@@ -1,3 +1,4 @@
+export type TextFieldSize = "small" | "medium";
 export type TextFieldType = "text" | "email" | "password" | "search" | "url" | "tel";
 
 /** The attributes `<ds-text-field>` accepts, for typing framework templates. */
@@ -18,6 +19,8 @@ export interface DsTextFieldAttributes {
   placeholder?: string;
   /** Hint for the browser autofill, such as email. */
   autocomplete?: string;
+  /** Defaults to `"medium"`. `"small"` is for dense views, such as filters above a table. */
+  size?: TextFieldSize;
   /** Prevents editing. A disabled field does not submit its value. */
   disabled?: boolean;
   /** The value must be provided before submit. Conveyed by more than color. */
@@ -44,6 +47,8 @@ export declare class DsTextField extends HTMLElement {
   placeholder: string;
   /** Hint for the browser autofill, such as email. */
   autocomplete: string;
+  /** Defaults to `"medium"`. `"small"` is for dense views, such as filters above a table. */
+  size: TextFieldSize;
   /** Prevents editing. A disabled field does not submit its value. */
   disabled: boolean;
   /** The value must be provided before submit. Conveyed by more than color. */

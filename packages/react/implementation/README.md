@@ -27,16 +27,20 @@ import "@taproot-ds/tokens/base"; // optional page defaults
 import "@taproot-ds/react-components/style.css";
 ```
 
-The components read semantic tokens directly, so they follow the active theme. With no
-`data-theme` on the root element, the theme follows the system preference; `data-theme="light"` or
-`"dark"` overrides it.
+The components read semantic tokens directly, so they follow the active theme. Without
+`data-theme` on the root element, the theme follows the person's system setting, so a page can open
+dark. A product that wants light by default sets `data-theme="light"`; `"dark"` forces dark:
+
+```html
+<html data-theme="light"></html>
+```
 
 ## Use another palette (experimental)
 
-The tokens package also has the palettes `pine`, `spruce`, and `tidal`. A palette changes color and
-shadow values and keeps every token name, so components and styles that use tokens need no changes.
-Use one only when the project asks for it. Load its stylesheet with the tokens and name it on the
-root `<html>` element. Both are needed:
+The tokens package also has the palettes `fjord`, `flint`, `loam`, `pine`, `spruce`, and
+`tidal`. A palette changes color and shadow values and keeps every token name, so components and
+styles that use tokens need no changes. Use one only when the project asks for it. Load its
+stylesheet with the tokens and name it on the root `<html>` element. Both are needed:
 
 ```tsx
 import "@taproot-ds/tokens/css";

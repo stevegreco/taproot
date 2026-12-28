@@ -47,6 +47,17 @@
   letter-spacing: var(--ds-semantic-typography-body-md-letter-spacing);
 }
 
+/* control: size.small. With a button label's line height, it is as tall as a small button. */
+.ds-select[data-size="small"] .ds-select__control {
+  padding-inline: var(--ds-primitives-space-2)
+    calc(var(--ds-primitives-space-2) + 0.7em + var(--ds-primitives-space-2));
+  font-family: var(--ds-semantic-typography-body-sm-font-family);
+  font-size: var(--ds-semantic-typography-body-sm-font-size);
+  font-weight: var(--ds-semantic-typography-body-sm-font-weight);
+  line-height: var(--ds-semantic-typography-label-md-line-height);
+  letter-spacing: var(--ds-semantic-typography-body-sm-letter-spacing);
+}
+
 .ds-select__control-box {
   position: relative;
 }
@@ -67,6 +78,11 @@
   font-size: var(--ds-semantic-typography-body-md-font-size);
   transform: translateY(-0.18em) rotate(45deg);
   pointer-events: none;
+}
+
+.ds-select[data-size="small"] .ds-select__indicator {
+  inset-inline-end: calc(var(--ds-semantic-border-width) + var(--ds-primitives-space-2) + 0.1em);
+  font-size: var(--ds-semantic-typography-body-sm-font-size);
 }
 
 .ds-select[data-disabled] .ds-select__indicator {

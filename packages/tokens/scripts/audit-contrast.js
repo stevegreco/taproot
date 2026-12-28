@@ -63,6 +63,29 @@ const PAIRS = [
     "brand content on muted brand",
   ],
 
+  // Selected item in navigation, lists, and rows
+  ["color.foreground.selected", "color.background.selected", TEXT, "content on selected item"],
+  ["color.foreground.default", "color.background.selected", TEXT, "body text on selected item"],
+  ["color.border.focus", "color.background.selected", NON_TEXT, "focus border on selected item"],
+
+  // Primary action fills must be visible without their border
+  ...["default", "hover", "pressed"].flatMap((state) =>
+    ["default", "surface"].map((ground) => [
+      `color.background.action.primary.${state}`,
+      `color.background.${ground}`,
+      NON_TEXT,
+      `primary action ${state} fill vs ${ground === "default" ? "page" : "surface"}`,
+    ]),
+  ),
+
+  // The bar of Progress bar and Meter on its track
+  [
+    "color.background.brand.default",
+    "color.background.muted",
+    NON_TEXT,
+    "brand fill on muted track",
+  ],
+
   // Functional UI boundaries
   ["color.border.default", "color.background.default", NON_TEXT, "border vs page"],
   ["color.border.default", "color.background.surface", NON_TEXT, "border vs surface"],

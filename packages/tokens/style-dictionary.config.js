@@ -5,7 +5,7 @@ export const THEMES = ["light", "dark"];
 // Optional color palettes. Each file replaces the values of existing color and
 // shadow primitives and never adds a token, so light and dark resolve through
 // the same semantic files as the default palette.
-export const PALETTES = ["pine", "spruce", "tidal"];
+export const PALETTES = ["fjord", "flint", "loam", "pine", "spruce", "tidal"];
 
 export const PRIMITIVES_SOURCE = "src/tokens/primitives.tokens.json";
 

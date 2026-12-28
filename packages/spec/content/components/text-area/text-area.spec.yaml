@@ -80,6 +80,12 @@ parameters:
     kind: boolean
     default: false
     description: Prevents editing while preserving focus, text selection, and form submission.
+  size:
+    kind: enum
+    values:
+      small: Smaller text and less padding at the sides. For dense work views.
+      medium: The size for forms.
+    default: medium
   disabled:
     kind: boolean
     default: false
@@ -148,6 +154,13 @@ tokens:
       font-weight: semantic.typography.body.md.fontWeight
       line-height: semantic.typography.body.md.lineHeight
       letter-spacing: semantic.typography.body.md.letterSpacing
+    size.small:
+      padding-horizontal: primitives.space.2
+      font-family: semantic.typography.body.sm.fontFamily
+      font-size: semantic.typography.body.sm.fontSize
+      font-weight: semantic.typography.body.sm.fontWeight
+      line-height: semantic.typography.body.sm.lineHeight
+      letter-spacing: semantic.typography.body.sm.letterSpacing
     hover:
       border: semantic.color.border.strong
     focus:
@@ -189,8 +202,22 @@ rationale:
     why: >-
       A separate field shell does not exist yet. Association stays on this control until that shell
       lands.
-  - decision: One size, no density, loading, icon-only, visited, or checked variants.
-    why: The visible label names the control. Layout controls density, and editing or choosing is local until submit.
+  - decision: Two sizes, small and medium, which change the text and the side padding, not the rows.
+    covers: [sizes, density]
+    why: >-
+      Text area first had one size. It now has the same two as Text field and Select, so the fields
+      of a dense view match. The number of visible lines is already its own option. Text keeps the
+      body line height because it runs over several lines.
+  - decision: Small keeps the label, hint, and error at their usual size.
+    why: They are already the size of the small control's text, and smaller text would be hard to read.
+  - decision: Medium stays the default, and small is for work done with a mouse or trackpad.
+    why: >-
+      A small control is still taller than the 24 pixels that WCAG 2.2 asks of a target, the same as
+      a small button, but medium is easier to press. Some phones also zoom the page in when a
+      control with text smaller than 16 pixels takes focus, so a form people fill in on a phone
+      uses medium.
+  - decision: No loading, icon-only, visited, or checked variants.
+    why: The visible label names the control. Editing or choosing is local until submit.
   - decision: Direction follows the surrounding text and changes do not animate.
     why: Logical layout follows right-to-left reading order. No motion needs reducing.
   - decision: High contrast uses platform colors and preserves the outline and visible focus.

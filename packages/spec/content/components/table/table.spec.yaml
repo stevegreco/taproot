@@ -3,7 +3,6 @@ id: component.table
 type: component
 title: Table
 summary: Use Table to show records in rows and columns, so people can scan, compare, and find values across many items.
-status: draft
 tags:
   - data
   - grid
@@ -15,6 +14,8 @@ links:
     - guideline.accessibility
   related:
     - component.card
+    - component.badge
+    - component.link
 description: >-
   Rows of records with the same fields, arranged in labeled columns. Each row is one record and
   each column is one field, so a value is read by its row and its column header together.
@@ -62,7 +63,263 @@ anatomy:
     description: One record, as a cell for each column in column order.
   row-header:
     role: label
-    description: Optional first cell of a row that names the record, such as an invoice number, and labels the other cells in its row.
+    description: Optional cell that names the record, such as an invoice number, and labels the other cells in its row. Usually the first.
   cell:
     role: container
     description: One value of one record. Holds text, or a small component such as a Badge or a Link.
+parameters:
+  narrowLayout:
+    kind: enum
+    values:
+      scroll: The table keeps its columns and scrolls sideways.
+      stack: >-
+        Each record becomes a block with one line for each cell, and each cell shows its column's
+        label beside its value.
+    default: scroll
+    description: >-
+      What happens when the space is narrower than 40 times the page's base text size. In wider
+      spaces the table always keeps its columns, and scrolls if they still do not fit.
+parts:
+  caption:
+    parameters:
+      label:
+        kind: string
+        description: Text of the caption, which names the table. Required.
+      visuallyHidden:
+        kind: boolean
+        description: >-
+          Whether the caption is only available to assistive technology. Use it when a visible
+          heading next to the table already says the same thing.
+        default: false
+items:
+  column-header:
+    parameters:
+      label:
+        kind: string
+        description: Text of the column header. Required.
+      numeric:
+        kind: boolean
+        description: Whether the column holds numbers to compare, such as counts or amounts.
+        default: false
+      rowHeader:
+        kind: boolean
+        description: Whether this column's cells are the row headers. At most one column, usually the first.
+        default: false
+states:
+  - default
+  - focus
+rules:
+  - id: named-by-caption
+    level: must
+    topic: accessibility
+    statement: The caption is the table's accessible name, whether it is visible or visually hidden.
+  - id: cells-keep-headers
+    level: must
+    topic: accessibility
+    statement: >-
+      Assistive technology meets a table with rows, cells, and column headers, and a row header in
+      each row when a column supplies them. This is true in both narrow layouts. The label a
+      stacked cell shows is not read as part of the cell's content.
+  - id: scrolls-in-place
+    level: must
+    topic: behavior
+    statement: >-
+      When the columns do not fit, the table scrolls sideways inside its own container. The page
+      around it does not.
+  - id: scroll-region-reachable
+    level: must
+    topic: accessibility
+    statement: >-
+      While the table scrolls, its container is a region named by the caption and one keyboard
+      stop, and the arrow keys scroll it. When everything fits, it is neither.
+  - id: numbers-line-up
+    level: must
+    topic: behavior
+    statement: >-
+      In a numeric column, the header and the cells align to the end edge, and every digit has the
+      same width, so digits of equal place value line up. In the stacked layout the values start
+      where the other values do.
+  - id: stacks-when-narrow
+    level: must
+    topic: behavior
+    applicability: The narrowLayout parameter is stack.
+    statement: >-
+      When the table's container is narrower than 40 times the page's base text size, every cell
+      sits on its own line with its column's label, in column order, and nothing scrolls sideways.
+  - id: visible-focus
+    extends: guideline.accessibility#visible-focus
+    statement: When the scrolling container has keyboard focus, a focus ring surrounds it.
+  - id: forced-colors
+    extends: guideline.accessibility#forced-colors
+    statement: Under forced colors, the row dividers and the focus ring stay visible.
+  - id: not-color-alone
+    extends: guideline.accessibility#not-color-alone
+    statement: >-
+      Column headers, row headers, and numeric columns are told apart by position, weight, or
+      alignment, never by color alone.
+  - id: not-a-control
+    extends: guideline.accessibility#not-a-control
+    statement: >-
+      Rows, cells, and headers are not focusable and do not activate. Links and buttons supplied in
+      a cell keep their own focus and behavior.
+  - id: every-column-labeled
+    level: must
+    topic: content
+    statement: >-
+      Every column has a short text label that differs from the others, including a column of
+      actions. Each row has one cell for each column, and no cell spans several.
+  - id: caption-names-the-records
+    level: should
+    topic: content
+    statement: The caption says which records the table lists, so it makes sense out of context.
+    examples:
+      do:
+        - Requirements in release R26.10
+      avoid:
+        - Table
+  - id: row-header-names-record
+    level: should
+    topic: content
+    statement: >-
+      When one column names the record, such as an ID or a title, make it the row header, so a value
+      read on its own still says which record it belongs to.
+  - id: numeric-for-quantities
+    level: should
+    topic: content
+    statement: >-
+      Mark a column as numeric when people compare its numbers. Leave identifiers, dates, and
+      phone numbers as text.
+  - id: stack-for-lookup
+    level: should
+    topic: content
+    statement: >-
+      Stack a table when people read one record at a time on a narrow screen. Keep the default when
+      they compare values down a column.
+  - id: say-when-empty
+    level: should
+    topic: content
+    statement: >-
+      When there are no records, say so in text in place of the table, rather than showing column
+      headers with nothing below them.
+accessibility:
+  role: >-
+    Table, with column headers, and row headers when a column supplies them. The container is a
+    region only while it scrolls.
+  name: From the caption.
+  keyboard:
+    Tab: Move to the container while it scrolls, then to each link or button in the cells, in reading order.
+    Arrow keys: Scroll the focused container.
+tokens:
+  container:
+    focus:
+      focus-ring: semantic.color.border.focus
+  caption:
+    base:
+      foreground: semantic.color.foreground.default
+      font-family: semantic.typography.title.fontFamily
+      font-size: semantic.typography.title.fontSize
+      font-weight: semantic.typography.title.fontWeight
+      line-height: semantic.typography.title.lineHeight
+      letter-spacing: semantic.typography.title.letterSpacing
+      padding-vertical: primitives.space.2
+  column-header:
+    base:
+      foreground: semantic.color.foreground.muted
+      font-family: semantic.typography.label.md.fontFamily
+      font-size: semantic.typography.label.md.fontSize
+      font-weight: semantic.typography.label.md.fontWeight
+      line-height: semantic.typography.label.md.lineHeight
+      letter-spacing: semantic.typography.label.md.letterSpacing
+      padding-horizontal: primitives.space.3
+      padding-vertical: primitives.space.2
+  row:
+    base:
+      border: semantic.color.border.subtle
+    narrowLayout.stack:
+      padding-vertical: primitives.space.2
+      gap: primitives.space.3
+  row-header:
+    base:
+      font-weight: semantic.typography.title.fontWeight
+  cell:
+    base:
+      foreground: semantic.color.foreground.default
+      font-family: semantic.typography.body.md.fontFamily
+      font-size: semantic.typography.body.md.fontSize
+      font-weight: semantic.typography.body.md.fontWeight
+      line-height: semantic.typography.body.md.lineHeight
+      letter-spacing: semantic.typography.body.md.letterSpacing
+      padding-horizontal: primitives.space.3
+      padding-vertical: primitives.space.3
+    narrowLayout.stack:
+      padding-vertical: primitives.space.1
+rationale:
+  - decision: The first version shows records and nothing more.
+    covers: [selected]
+    why: >-
+      It has no sorting, row selection, pagination, sticky headers, or editing. Each adds controls,
+      states, and keyboard behavior of its own, and people can read and compare records without
+      them. Propose one when a product needs it. A product can still sort or filter the records it
+      supplies, with a Field row above the table.
+  - decision: Scrolling is the default narrow layout, and stacking is opt-in.
+    why: >-
+      Scrolling keeps every value under its header, so people can still compare down a column, and
+      it is safe for any table. Stacking makes one record easy to read on a phone but gives up that
+      comparison and makes the page much longer. Only the author knows which one people need.
+  - decision: A stacked table is still a table to assistive technology.
+    why: >-
+      Stacking changes how the table looks, not what it holds. Platforms can drop table semantics
+      when the layout changes, so an implementation has to keep them. The header row stays
+      available to assistive technology, so the visible label beside each value is left out there
+      and a header is not read twice.
+  - decision: The table stacks by the width of its container, at 40 times the base text size.
+    why: >-
+      A table can sit in a narrow panel on a wide screen. Below that width, about five columns no
+      longer fit without scrolling. Tying it to the text size makes the table stack sooner when a
+      person enlarges text. It is one fixed width so tables on a page change together.
+  - decision: A column of text is at least 8 times the base text size wide before the table scrolls.
+    why: >-
+      Without a minimum, a narrow table squeezes each column to its longest word, and rows grow
+      tall before anything scrolls. A numeric column is only as wide as its numbers and header.
+  - decision: The container is a keyboard stop only while it scrolls.
+    why: >-
+      People who use a keyboard need it to reach the columns off screen. A table that fits has
+      nothing to scroll, and a stop that does nothing is noise.
+  - decision: Numeric and row header are options of a column.
+    why: >-
+      Every cell in a column holds the same field (ADR 0004), so the choice is made once and cannot
+      differ from row to row.
+  - decision: The caption can be visually hidden, but never left out.
+    why: >-
+      A page often has a heading right above the table, and repeating it is clutter. The table
+      still needs a name in a list of tables.
+  - decision: Rows are separated by quiet dividers, with no stripes, hover, or outer border.
+    why: >-
+      Lines are enough to follow a row across. A row that highlights on hover looks clickable, and
+      rows do not activate. The subtle border is not a control boundary, so it does not need 3:1.
+  - decision: One size and one density.
+    covers: [sizes, density]
+    why: >-
+      Cells use the body text size, and the padding leaves room for a Badge or a Link. A compact
+      variant can be proposed when a product needs one.
+  - decision: Table has no disabled, loading, or invalid state.
+    covers: [disabled, loading, invalid]
+    why: >-
+      A table is content, not a control. While records load, the product shows a Spinner in its
+      place. A cell that needs attention says so with a Badge.
+  - decision: Column labels are always text.
+    covers: [icon-only]
+    why: >-
+      Assistive technology reads the label with each cell, and the stacked layout shows it. An
+      icon-only button inside a cell is named by Button.
+  - decision: Columns follow the reading direction.
+    covers: [right-to-left]
+    why: The first column sits at the start edge, and numbers align to the end edge.
+  - decision: Table does not animate.
+    covers: [reduced-motion]
+    why: The layout changes at once when the width changes.
+  - decision: Dividers are borders, and the focus ring takes the system highlight.
+    covers: [forced-colors]
+    why: Borders stay visible when the theme's colors are dropped.
+  - decision: Spacing comes from the spacing primitives.
+    why: Tokens ADR 0003. No semantic spacing role exists.

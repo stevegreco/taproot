@@ -77,6 +77,12 @@ parameters:
   value:
     kind: string
     description: Current value. The initial value is restored when the form resets.
+  size:
+    kind: enum
+    values:
+      small: Shorter, with smaller text, and as tall as a small button. For filter rows and other dense work views.
+      medium: The size for forms.
+    default: medium
   disabled:
     kind: boolean
     default: false
@@ -120,6 +126,10 @@ states:
   - focus
   - default
 rules:
+  - id: small-matches-button
+    level: must
+    topic: behavior
+    statement: A small control is as tall as a small button.
   - id: named-choices
     level: must
     topic: content
@@ -175,6 +185,13 @@ tokens:
       font-weight: semantic.typography.body.md.fontWeight
       line-height: semantic.typography.body.md.lineHeight
       letter-spacing: semantic.typography.body.md.letterSpacing
+    size.small:
+      padding-horizontal: primitives.space.2
+      font-family: semantic.typography.body.sm.fontFamily
+      font-size: semantic.typography.body.sm.fontSize
+      font-weight: semantic.typography.body.sm.fontWeight
+      line-height: semantic.typography.label.md.lineHeight
+      letter-spacing: semantic.typography.body.sm.letterSpacing
     hover:
       border: semantic.color.border.strong
     focus:
@@ -228,8 +245,26 @@ rationale:
     why: >-
       A separate field shell does not exist yet. Association stays on this control until that shell
       lands.
-  - decision: One size, no density, loading, icon-only, visited, or checked variants.
-    why: The visible label names the control. Layout controls density, and editing or choosing is local until submit.
+  - decision: Two sizes, small and medium, with Button's names and values.
+    covers: [sizes, density]
+    why: >-
+      Select first had one size and left density to the layout. Spacing around a control cannot make
+      the control itself shorter, though, so the filters above a table in a dense work view stood
+      taller than the small buttons beside them.
+  - decision: The small control uses the line height of a button's label.
+    why: >-
+      With the same text size, padding, and border as a small button, it makes the two exactly the
+      same height. The control is one line, so the tighter line height costs nothing.
+  - decision: Small keeps the label, hint, and error at their usual size.
+    why: They are already the size of the small control's text, and smaller text would be hard to read.
+  - decision: Medium stays the default, and small is for work done with a mouse or trackpad.
+    why: >-
+      A small control is still taller than the 24 pixels that WCAG 2.2 asks of a target, the same as
+      a small button, but medium is easier to press. Some phones also zoom the page in when a
+      control with text smaller than 16 pixels takes focus, so a form people fill in on a phone
+      uses medium.
+  - decision: No loading, icon-only, visited, or checked variants.
+    why: The visible label names the control. Editing or choosing is local until submit.
   - decision: Direction follows the surrounding text and changes do not animate.
     why: Logical layout follows right-to-left reading order. No motion needs reducing.
   - decision: High contrast uses platform colors and preserves the outline and visible focus.

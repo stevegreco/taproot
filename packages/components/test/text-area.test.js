@@ -39,6 +39,17 @@ test("readonly keeps focusability and submission; rows normalizes invalid values
     expect(control.rows).toBe(4);
   }
 });
+test("small changes the text and the side padding, not the rows", () => {
+  const { field, control } = render('rows="3"');
+  field.size = "small";
+  const style = getComputedStyle(control);
+  expect(control.rows).toBe(3);
+  expect(style.fontSize).toBe(
+    resolvedValue("font-size", "var(--ds-semantic-typography-body-sm-font-size)"),
+  );
+  expect(style.paddingLeft).toBe(resolvedValue("padding-left", "var(--ds-primitives-space-2)"));
+  expect(style.paddingTop).toBe(resolvedValue("padding-top", "var(--ds-primitives-space-2)"));
+});
 test("required and custom errors block submission, hint/error descriptions stay associated", () => {
   const { form, field, control } = render('required hint="Explain why"');
   expect(form.checkValidity()).toBe(false);

@@ -80,6 +80,26 @@ describe("alignment", () => {
   );
 });
 
+test.each(["medium", "small"] as const)(
+  "component.field-row#actions-match-height: small fields with a %s button",
+  async (size) => {
+    await render(
+      <div style={{ width: 900 }}>
+        <Button size="small">Alone</Button>
+        <FieldRow actions={<Button size={size}>Apply</Button>}>
+          <Field size="small" label="Release" error="Choose one" />
+          <TextField size="small" label={LONG_LABEL} hint="ID or title" />
+        </FieldRow>
+      </div>,
+    );
+    const [alone, action] = boxes(".ds-button");
+    const list = [...boxes(".ds-field-row :is(select, input)"), action!];
+    expect(list).toHaveLength(3);
+    expect(isLevel(list)).toBe(true);
+    for (const box of list) expect(box.height).toBeCloseTo(alone!.height, 1);
+  },
+);
+
 describe("Select and Text field in one row", () => {
   const FIELDS = ".ds-field-row :is(.ds-select, .ds-text-field)";
   const mixedControls = () => boxes(`${FIELDS} :is(select, input)`);

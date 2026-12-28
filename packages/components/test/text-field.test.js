@@ -27,6 +27,17 @@ function controlOf(field) {
 }
 
 describe("DsTextField", () => {
+  test("[small-matches-button] a small control is as tall as a small button", () => {
+    document.body.innerHTML = `
+      <${tagName} size="small" label="Search" hint="Hint" error="Error"></${tagName}>
+      <${buttonTag} size="small">Apply</${buttonTag}>`;
+    const control = document.querySelector(tagName).shadowRoot.querySelector("input");
+    const button = document.querySelector(buttonTag).shadowRoot.querySelector("button");
+    expect(button.getBoundingClientRect().height).toBeGreaterThan(24);
+    expect(control.getBoundingClientRect().height).toBe(button.getBoundingClientRect().height);
+    expect(getComputedStyle(control).fontSize).toBe(getComputedStyle(button).fontSize);
+  });
+
   test("[label-is-name] [described-by-hint-and-error] [required-announced] associates the label, hint, error, and required state", () => {
     const field = render(`
       <${tagName}
@@ -181,6 +192,19 @@ describe("DsTextField", () => {
       ["no button and one field", field],
     ])("[enter-submits] submits once, after change, with %s", async (_name, markup) => {
       expect(await pressEnter(markup)).toEqual(["change", "submit Ada"]);
+    });
+
+    test("[enter-submits] submits the name and value of the form's first submit button", async () => {
+      let decision;
+      const buttons = ["approve", "reject"].map(
+        (value) => `<${buttonTag} type="submit" name="decision" value="${value}">Go</${buttonTag}>`,
+      );
+      await pressEnter(field + buttons.join(""), (form) =>
+        form.addEventListener("submit", () => {
+          decision = new FormData(form).getAll("decision");
+        }),
+      );
+      expect(decision).toEqual(["approve"]);
     });
 
     test.each([

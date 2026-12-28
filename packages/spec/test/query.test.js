@@ -132,7 +132,9 @@ describe("search", () => {
     const destructive = shipped.search("destructive action").map((hit) => hit.id);
     expect(destructive.slice(0, 3)).toContain("component.button");
     expect(destructive.slice(0, 3)).toContain("pattern.action-hierarchy");
-    expect(shipped.search("navigate")[0].id).toBe("component.link");
+    const navigate = shipped.search("navigate").map((hit) => hit.id);
+    expect(navigate.slice(0, 3)).toContain("component.link");
+    expect(navigate.slice(0, 3)).toContain("pattern.navigation");
   });
 
   it("finds a record by another name for it in its tags", () => {
@@ -153,6 +155,7 @@ describe("search", () => {
       "example.action-hierarchy.settings",
       "pattern.action-hierarchy",
       "component.button",
+      "pattern.approval",
     ]);
     expect(hits.every((hit) => hit.score >= hits[0].score * 0.25)).toBe(true);
   });
@@ -170,9 +173,9 @@ describe("search", () => {
   });
 
   it("filters by type and tags, and honors limit", () => {
-    expect(shipped.search("action", { type: "pattern" }).map((hit) => hit.id)).toEqual([
-      "pattern.action-hierarchy",
-    ]);
+    const patterns = shipped.search("action", { type: "pattern" });
+    expect(patterns[0].id).toBe("pattern.action-hierarchy");
+    expect(patterns.every((hit) => hit.type === "pattern")).toBe(true);
     expect(shipped.search("action", { tags: ["navigation"] }).map((hit) => hit.id)).toEqual([
       "component.link",
     ]);

@@ -32,16 +32,22 @@ Without a bundler, link the files from the tokens package instead:
 <link rel="stylesheet" href="/node_modules/@taproot-ds/tokens/dist/css/base.css" />
 ```
 
-The components read semantic tokens directly, so they follow the active theme. With no
-`data-theme` on the root element, the theme follows the system preference; `data-theme="light"` or
-`"dark"` overrides it. The tokens a component reads are not a customization API.
+The components read semantic tokens directly, so they follow the active theme. Without
+`data-theme` on the root element, the theme follows the person's system setting, so a page can open
+dark. A product that wants light by default sets `data-theme="light"`; `"dark"` forces dark:
+
+```html
+<html data-theme="light"></html>
+```
+
+The tokens a component reads are not a customization API.
 
 ## Use another palette (experimental)
 
-The tokens package also has the palettes `pine`, `spruce`, and `tidal`. A palette changes color and
-shadow values and keeps every token name, so components and styles that use tokens need no changes.
-Use one only when the project asks for it. Load its stylesheet with the tokens and name it on the
-root `<html>` element. Both are needed:
+The tokens package also has the palettes `fjord`, `flint`, `loam`, `pine`, `spruce`, and
+`tidal`. A palette changes color and shadow values and keeps every token name, so components and
+styles that use tokens need no changes. Use one only when the project asks for it. Load its
+stylesheet with the tokens and name it on the root `<html>` element. Both are needed:
 
 ```js
 import "@taproot-ds/tokens/css";

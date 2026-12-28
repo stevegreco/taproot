@@ -1,0 +1,63 @@
+/* Meter, styled from the bindings `taproot tokens component.meter` lists. It is not interactive and
+   has no states. */
+
+.ds-meter {
+  display: flex;
+  flex-direction: column;
+  /* track: base gap */
+  gap: var(--ds-primitives-space-2);
+}
+
+/* header: base. The value moves below the label when the two do not fit on one line. */
+.ds-meter__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--ds-primitives-space-2);
+}
+
+/* label and value: body.md */
+.ds-meter__label,
+.ds-meter__value {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  color: var(--ds-semantic-color-foreground-default);
+  font-family: var(--ds-semantic-typography-body-md-font-family);
+  font-size: var(--ds-semantic-typography-body-md-font-size);
+  font-weight: var(--ds-semantic-typography-body-md-font-weight);
+  line-height: var(--ds-semantic-typography-body-md-line-height);
+  letter-spacing: var(--ds-semantic-typography-body-md-letter-spacing);
+}
+
+.ds-meter__value {
+  color: var(--ds-semantic-color-foreground-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* track: base */
+.ds-meter__track {
+  box-sizing: border-box;
+  block-size: var(--ds-primitives-space-2);
+  overflow: hidden;
+  border-radius: var(--ds-semantic-radius-pill);
+  background-color: var(--ds-semantic-color-background-muted);
+}
+
+/* fill: base */
+.ds-meter__fill {
+  block-size: 100%;
+  border-radius: var(--ds-semantic-radius-pill);
+  background-color: var(--ds-semantic-color-background-brand-default);
+}
+
+/* forced-colors: backgrounds are dropped, so outline the track and paint the fill a system color. */
+@media (forced-colors: active) {
+  .ds-meter__track {
+    border: var(--ds-semantic-border-width) solid CanvasText;
+  }
+
+  .ds-meter__fill {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

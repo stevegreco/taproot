@@ -1,0 +1,182 @@
+/**
+ * <ds-table> styles.
+ *
+ * Built into dist/table.styles.js by build-styles.js — this file is the source. The rules above the
+ * "supplied table" marker go in the shadow root. The rules below it go in the page, because a shadow
+ * root cannot style the rows and cells of a table supplied from outside. See table.js.
+ */
+
+/* The container whose width decides when the table stacks. */
+:host {
+  display: block;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  container-type: inline-size;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.container {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.container:focus-visible {
+  outline: var(--ds-semantic-focus-width) solid var(--ds-semantic-color-border-focus);
+  outline-offset: var(--ds-semantic-focus-offset);
+}
+
+@media (forced-colors: active) {
+  .container:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* === The supplied table === */
+
+[data-ds-table] {
+  position: relative;
+  inline-size: 100%;
+  border-collapse: collapse;
+  color: var(--ds-semantic-color-foreground-default);
+  font-family: var(--ds-semantic-typography-body-md-font-family);
+  font-size: var(--ds-semantic-typography-body-md-font-size);
+  font-weight: var(--ds-semantic-typography-body-md-font-weight);
+  line-height: var(--ds-semantic-typography-body-md-line-height);
+  letter-spacing: var(--ds-semantic-typography-body-md-letter-spacing);
+}
+
+[data-ds-table] > caption {
+  padding: 0 0 var(--ds-primitives-space-2);
+  color: var(--ds-semantic-color-foreground-default);
+  font-family: var(--ds-semantic-typography-title-font-family);
+  font-size: var(--ds-semantic-typography-title-font-size);
+  font-weight: var(--ds-semantic-typography-title-font-weight);
+  line-height: var(--ds-semantic-typography-title-line-height);
+  letter-spacing: var(--ds-semantic-typography-title-letter-spacing);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+[data-ds-table] > * > tr {
+  border-block-end: var(--ds-semantic-border-width) solid var(--ds-semantic-color-border-subtle);
+}
+
+[data-ds-table] > :last-child > tr:last-child {
+  border-block-end: 0;
+}
+
+/* A column of text keeps a readable width, so a narrow table scrolls before its rows grow tall. */
+[data-ds-table] > * > tr > * {
+  min-inline-size: 8rem;
+  padding: var(--ds-primitives-space-3);
+  text-align: start;
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
+
+/* The text of the outer columns lines up with the caption and the ends of the dividers. */
+[data-ds-table] > * > tr > :first-child {
+  padding-inline-start: 0;
+}
+
+[data-ds-table] > * > tr > :last-child {
+  padding-inline-end: 0;
+}
+
+[data-ds-table] > tbody > tr > th[scope="row"] {
+  font-weight: var(--ds-semantic-typography-title-font-weight);
+}
+
+[data-ds-table] > thead > tr > th {
+  padding-block: var(--ds-primitives-space-2);
+  color: var(--ds-semantic-color-foreground-muted);
+  font-family: var(--ds-semantic-typography-label-md-font-family);
+  font-size: var(--ds-semantic-typography-label-md-font-size);
+  font-weight: var(--ds-semantic-typography-label-md-font-weight);
+  line-height: var(--ds-semantic-typography-label-md-line-height);
+  letter-spacing: var(--ds-semantic-typography-label-md-letter-spacing);
+  vertical-align: bottom;
+}
+
+[data-ds-table] > thead > tr > th[data-numeric],
+[data-ds-table] > tbody > tr > [data-ds-numeric] {
+  min-inline-size: 0;
+  text-align: end;
+  overflow-wrap: normal;
+}
+
+[data-ds-table] > tbody > tr > [data-ds-numeric] {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-ds-table] > caption[data-visually-hidden] {
+  position: absolute;
+  inline-size: var(--ds-semantic-border-width);
+  block-size: var(--ds-semantic-border-width);
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * Stacked: each record is a small table of its own, with a line for each cell. The column's label is
+ * the first box of the line, and the browser wraps the cell's content in a second one, whatever it
+ * holds. The label has empty alternative text, because the column header already says it.
+ */
+@container (max-width: 40rem) {
+  [data-ds-table="stack"],
+  [data-ds-table="stack"] > tbody {
+    display: block;
+  }
+
+  [data-ds-table="stack"] > caption {
+    display: block;
+  }
+
+  [data-ds-table="stack"] > thead {
+    position: absolute;
+    display: block;
+    inline-size: var(--ds-semantic-border-width);
+    block-size: var(--ds-semantic-border-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-ds-table="stack"] > tbody > tr {
+    display: table;
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding-block: var(--ds-primitives-space-2);
+    border-collapse: separate;
+    border-spacing: 0 var(--ds-primitives-space-1);
+    table-layout: fixed;
+  }
+
+  /* :is() makes this as specific as the numeric rule above, so stacked numbers start with the rest. */
+  [data-ds-table="stack"] > tbody > tr > :is(*, [data-ds-numeric]) {
+    display: table-row;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  [data-ds-table="stack"] > tbody > tr > *::before {
+    content: attr(data-ds-label);
+    content: attr(data-ds-label) / "";
+    display: table-cell;
+    inline-size: 40%;
+    padding-inline-end: var(--ds-primitives-space-3);
+    color: var(--ds-semantic-color-foreground-muted);
+    font-family: var(--ds-semantic-typography-label-md-font-family);
+    font-size: var(--ds-semantic-typography-label-md-font-size);
+    font-weight: var(--ds-semantic-typography-label-md-font-weight);
+    line-height: var(--ds-semantic-typography-label-md-line-height);
+    letter-spacing: var(--ds-semantic-typography-label-md-letter-spacing);
+  }
+}

@@ -1,0 +1,70 @@
+/**
+ * <ds-meter> styles. The type, spacing, bar, and colors are Progress bar's, so the two line up.
+ *
+ * Built into dist/meter.styles.js by build-styles.js — this file is the source.
+ */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-primitives-space-2);
+  color: var(--ds-semantic-color-foreground-default);
+  font-family: var(--ds-semantic-typography-body-md-font-family);
+  font-size: var(--ds-semantic-typography-body-md-font-size);
+  font-weight: var(--ds-semantic-typography-body-md-font-weight);
+  line-height: var(--ds-semantic-typography-body-md-line-height);
+  letter-spacing: var(--ds-semantic-typography-body-md-letter-spacing);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+/* The value moves below the label when the two do not fit on one line. */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--ds-primitives-space-2);
+}
+
+.label,
+.value {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.value {
+  color: var(--ds-semantic-color-foreground-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  display: block;
+  box-sizing: border-box;
+  block-size: var(--ds-primitives-space-2);
+  overflow: hidden;
+  border-radius: var(--ds-semantic-radius-pill);
+  background-color: var(--ds-semantic-color-background-muted);
+}
+
+.fill {
+  display: block;
+  inline-size: calc(var(--_fraction, 0) * 100%);
+  block-size: 100%;
+  border-radius: var(--ds-semantic-radius-pill);
+  background-color: var(--ds-semantic-color-background-brand-default);
+}
+
+/* Forced colors drop background colors, which would hide the track and fill.
+ * Outline the track and paint the fill a solid system color. */
+@media (forced-colors: active) {
+  .track {
+    border: var(--ds-semantic-border-width) solid CanvasText;
+  }
+
+  .fill {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

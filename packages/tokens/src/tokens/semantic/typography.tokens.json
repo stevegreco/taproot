@@ -5,7 +5,7 @@
         "lg": {
           "$description": "Primary page and major region headings",
           "fontFamily": {
-            "$value": "{primitives.font.display}",
+            "$value": "{primitives.font.sans}",
             "$type": "fontFamily"
           },
           "fontSize": {
@@ -13,7 +13,7 @@
             "$type": "dimension"
           },
           "fontWeight": {
-            "$value": "{primitives.weight.medium}",
+            "$value": "{primitives.weight.semibold}",
             "$type": "fontWeight"
           },
           "lineHeight": {
@@ -28,7 +28,7 @@
         "md": {
           "$description": "Standard section and card headings",
           "fontFamily": {
-            "$value": "{primitives.font.display}",
+            "$value": "{primitives.font.sans}",
             "$type": "fontFamily"
           },
           "fontSize": {
@@ -36,7 +36,7 @@
             "$type": "dimension"
           },
           "fontWeight": {
-            "$value": "{primitives.weight.medium}",
+            "$value": "{primitives.weight.semibold}",
             "$type": "fontWeight"
           },
           "lineHeight": {
@@ -51,7 +51,7 @@
         "sm": {
           "$description": "Compact headings within dense surfaces",
           "fontFamily": {
-            "$value": "{primitives.font.display}",
+            "$value": "{primitives.font.sans}",
             "$type": "fontFamily"
           },
           "fontSize": {
@@ -59,7 +59,7 @@
             "$type": "dimension"
           },
           "fontWeight": {
-            "$value": "{primitives.weight.medium}",
+            "$value": "{primitives.weight.semibold}",
             "$type": "fontWeight"
           },
           "lineHeight": {

@@ -73,6 +73,11 @@ export const gallery = {
       <ds-select label="Status of the linked tests and defects" name="status"><option>All</option></ds-select>
       <ds-text-field label="Search" name="query" type="search" hint="ID or title" error="Enter 3 characters"></ds-text-field>
       <ds-button slot="actions" variant="secondary">Apply</ds-button>
+    </ds-field-row>
+    <ds-field-row>
+      <ds-select size="small" label="Release" name="small-release"><option>R26.10</option></ds-select>
+      <ds-text-field size="small" label="Search" name="small-query" type="search"></ds-text-field>
+      <ds-button slot="actions" size="small" variant="secondary">Apply</ds-button>
     </ds-field-row>`,
   icon: `<ds-icon label="Status">${icon}</ds-icon>`,
   link: `
@@ -80,6 +85,8 @@ export const gallery = {
       <ds-link href="/inline">Inline link</ds-link> and
       <ds-link variant="standalone" href="/projects">View all projects</ds-link>
     </p>`,
+  meter: `
+    <ds-meter label="Acceptance tests" value-text="23 of 30 passed" value="23" max="30"></ds-meter>`,
   "progress-bar": `<ds-progress-bar label="Uploading" value="40"></ds-progress-bar>`,
   "radio-group": `
     <ds-radio-group label="Delivery" name="delivery" value="standard" required>
@@ -99,12 +106,36 @@ export const gallery = {
   switch: `
     <ds-switch label="Notifications" hint="Sent right away." checked></ds-switch>
     <ds-switch label="Unavailable" disabled></ds-switch>`,
+  // One table that keeps its columns, and one stacked in a narrow space.
+  table: `
+    <ds-table>
+      <table>
+        <caption>Requirements in R26.10</caption>
+        <thead><tr><th>Requirement</th><th>Title</th><th>Status</th><th>Owner</th><th data-numeric>Tests</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><ds-link href="/101">REQ-101</ds-link></th><td>Password reset email arrives within a minute</td><td><ds-badge variant="success">Verified</ds-badge></td><td>Ada Lovelace</td><td>1,128</td></tr>
+          <tr><th scope="row"><ds-link href="/102">REQ-102</ds-link></th><td>Export keeps the current filters</td><td><ds-badge variant="danger">Failed</ds-badge></td><td>Grace Hopper</td><td>36</td></tr>
+        </tbody>
+      </table>
+    </ds-table>
+    <ds-table narrow-layout="stack" style="max-inline-size: 24rem">
+      <table>
+        <caption>Defects in R26.10</caption>
+        <thead><tr><th>Defect</th><th>Severity</th><th data-numeric>Days open</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Reset link expires early</th><td><ds-badge variant="warning">High</ds-badge></td><td>12</td></tr>
+          <tr><th scope="row">Export drops the last row</th><td><ds-badge>Low</ds-badge></td><td>3</td></tr>
+        </tbody>
+      </table>
+    </ds-table>`,
   tabs: `
     <ds-tabs label="Account" value="profile">
       <ds-tab-panel label="Profile" value="profile">Your details.</ds-tab-panel>
       <ds-tab-panel label="Billing" value="billing">Your invoices.</ds-tab-panel>
     </ds-tabs>`,
-  "text-area": `<ds-text-area label="About you" name="about" rows="2"></ds-text-area>`,
+  "text-area": `
+    <ds-text-area label="About you" name="about" rows="2"></ds-text-area>
+    <ds-text-area size="small" label="Notes" name="notes" rows="2"></ds-text-area>`,
   "text-field": `
     <ds-text-field label="Email" name="email" type="email" hint="For signing in." error="Add an @"></ds-text-field>
     <ds-text-field label="Unavailable" disabled></ds-text-field>`,

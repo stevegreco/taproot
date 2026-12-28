@@ -87,6 +87,26 @@ describe("DsFieldRow", () => {
     }
   });
 
+  test.each(["small", "medium"])(
+    "[actions-match-height] [controls-line-up] [actions-line-up] a %s button is as tall as small controls",
+    async (size) => {
+      const row = await render(
+        field("Search", `size="small" hint="ID"`) +
+          select(LONG_LABEL, `size="small"`) +
+          `<ds-button slot="actions" size="${size}">Apply</ds-button>`,
+      );
+      expect(isLevel([...controls(row), button(row)])).toBe(true);
+      for (const control of controls(row)) expect(control.height).toBe(button(row).height);
+      expect(button(row).height).toBeCloseTo(35.5, 1);
+
+      for (const element of row.querySelectorAll("ds-select, ds-text-field")) {
+        element.size = "medium";
+      }
+      await new Promise(requestAnimationFrame);
+      expect(button(row).height).toBeCloseTo(controls(row)[0].height, 1);
+    },
+  );
+
   test("[wraps-to-fit] fields have equal widths on one line, and the actions fit their button", async () => {
     const row = await render(select("Release") + select("Status") + field("Search") + apply);
     const boxes = controls(row);

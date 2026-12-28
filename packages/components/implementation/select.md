@@ -15,6 +15,7 @@ api:
   - { name: error, kind: attribute, parameter: error }
   - { name: name, kind: attribute, parameter: name }
   - { name: value, kind: attribute, parameter: value }
+  - { name: size, kind: attribute, parameter: size }
   - { name: disabled, kind: attribute, parameter: disabled }
   - { name: required, kind: attribute, parameter: required }
   - { name: value, kind: property, parameter: value }
@@ -60,3 +61,9 @@ An initial `value` attribute takes precedence over an option's `selected` attrib
 `value`, native option defaults determine the reset value. A first empty-valued option provides a
 prompt and makes a required Select invalid until a non-empty value is chosen. The menu appearance
 and opening keys follow the browser and operating system.
+
+## Small size
+
+`size="small"` is for dense views. Use it with other small fields and small buttons, such as filters
+above a table. Its text is 14px, and Safari on iPhone zooms the page in when a control with text
+under 16px takes focus. Keep the default size in forms people fill in on a phone.

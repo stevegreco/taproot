@@ -27,9 +27,19 @@ export class DsFieldRow extends Base {
     const actions = root.querySelector(".actions");
     const [fieldSlot, actionSlot] = root.querySelectorAll("slot");
 
+    const fields = () => fieldSlot.assignedElements({ flatten: true });
+    // The actions are as tall as the fields, which may be small. CSS cannot ask: Chrome does not
+    // match :host(:has()).
+    const syncSize = () => {
+      const small = fields().some((field) => field.getAttribute("size") === "small");
+      row.toggleAttribute("data-small", small);
+    };
+    new MutationObserver(syncSize).observe(this, { subtree: true, attributeFilter: ["size"] });
+
     // The width at which everything fits on one line depends on the number of fields.
     fieldSlot.addEventListener("slotchange", () => {
-      row.dataset.fields = String(fieldSlot.assignedElements({ flatten: true }).length);
+      row.dataset.fields = String(fields().length);
+      syncSize();
     });
     // Empty actions take no space.
     actionSlot.addEventListener("slotchange", () => {

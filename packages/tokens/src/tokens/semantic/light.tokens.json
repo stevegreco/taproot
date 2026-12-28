@@ -44,6 +44,11 @@
             "$description": "Tinted brand surface for highlighted cards and badges"
           }
         },
+        "selected": {
+          "$value": "{primitives.color.clay.200}",
+          "$type": "color",
+          "$description": "Selected item fill in navigation, lists, and rows"
+        },
         "action": {
           "primary": {
             "default": {
@@ -162,6 +167,11 @@
             "$type": "color",
             "$description": "Non-interactive brand-colored text and icons on supported foundation backgrounds"
           }
+        },
+        "selected": {
+          "$value": "{primitives.color.robRoy.800}",
+          "$type": "color",
+          "$description": "Text and icons placed on the selected item fill"
         },
         "on": {
           "brand": {

@@ -24,7 +24,8 @@ so Link publishes no visited style.
 `ds-link` passes `aria-current` to the anchor inside it, so assistive technology announces it on the
 link. Use `page` when the link leads to the page being shown, and `true` when it leads to a section
 that contains that page. Link adds no style (`component.link#show-current`). Style the navigation
-around it:
+around it. For a full sidebar, breadcrumb, or row of page links, see `pattern.navigation` and its
+example. In short:
 
 ```html
 <nav aria-label="Main">

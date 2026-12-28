@@ -13,6 +13,7 @@ export default {
     autocomplete: { control: "text" },
     rows: { control: "number" },
     readonly: { control: "boolean" },
+    size: { control: "inline-radio", options: ["small", "medium"] },
     disabled: { control: "boolean" },
     required: { control: "boolean" },
   },
@@ -22,6 +23,7 @@ export default {
     error: "",
     name: "description",
     value: "",
+    size: "medium",
     disabled: false,
     required: false,
     placeholder: "",
@@ -39,6 +41,7 @@ export default {
         value=${args.value}
         placeholder=${args.placeholder}
         autocomplete=${args.autocomplete}
+        size=${args.size}
         ?disabled=${args.disabled}
         ?required=${args.required}
         rows=${args.rows}
@@ -54,3 +57,4 @@ export const Disabled = { args: { disabled: true } };
 export const Required = { args: { required: true } };
 export const Readonly = { args: { readonly: true, value: "Existing project notes." } };
 export const Multiline = { args: { rows: 6, value: "First line\nSecond line\nThird line" } };
+export const Small = { args: { size: "small" } };

@@ -78,6 +78,16 @@
   -webkit-appearance: none;
 }
 
+/* size.small. With a button label's line height, it is as tall as a small button. */
+:host([size="small"]) .control {
+  padding-inline: var(--ds-primitives-space-2);
+  font-family: var(--ds-semantic-typography-body-sm-font-family);
+  font-size: var(--ds-semantic-typography-body-sm-font-size);
+  font-weight: var(--ds-semantic-typography-body-sm-font-weight);
+  line-height: var(--ds-semantic-typography-label-md-line-height);
+  letter-spacing: var(--ds-semantic-typography-body-sm-letter-spacing);
+}
+
 .control::placeholder {
   color: var(--ds-semantic-color-foreground-muted);
   opacity: 1;

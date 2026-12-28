@@ -1,4 +1,7 @@
 import "@taproot-ds/tokens/css";
+import "@taproot-ds/tokens/palettes/fjord";
+import "@taproot-ds/tokens/palettes/flint";
+import "@taproot-ds/tokens/palettes/loam";
 import "@taproot-ds/tokens/palettes/pine";
 import "@taproot-ds/tokens/palettes/spruce";
 import "@taproot-ds/tokens/palettes/tidal";
@@ -42,6 +45,9 @@ export default {
         icon: "paintbrush",
         items: [
           { value: "default", title: "Default palette" },
+          { value: "fjord", title: "Fjord" },
+          { value: "flint", title: "Flint" },
+          { value: "loam", title: "Loam" },
           { value: "pine", title: "Pine" },
           { value: "spruce", title: "Spruce" },
           { value: "tidal", title: "Tidal" },

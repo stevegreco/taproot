@@ -24,7 +24,9 @@ usage:
   avoid:
     - situation: Move between separate pages, where each choice changes the address.
       instead: component.link
-      why: Navigation between pages belongs to links, so the address, history, and back button work.
+      why: >-
+        Navigation between pages belongs to links, so the address, history, and back button work. The
+        navigation pattern has a row of page links that can look like tabs.
     - situation: Choose a value that is saved or submitted with a form.
       instead: component.radio-group
       why: Tabs change what is shown, not what is stored. A radio group records the choice.

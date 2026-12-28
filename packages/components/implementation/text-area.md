@@ -11,6 +11,7 @@ api:
   - { name: error, kind: attribute, parameter: error }
   - { name: name, kind: attribute, parameter: name }
   - { name: value, kind: attribute, parameter: value }
+  - { name: size, kind: attribute, parameter: size }
   - { name: disabled, kind: attribute, parameter: disabled }
   - { name: required, kind: attribute, parameter: required }
   - { name: placeholder, kind: attribute, parameter: placeholder }
@@ -37,3 +38,9 @@ Read the values there, and set `error` on each field that needs a correction. Cl
 field's `input` event and when the form resets, because a reset leaves it set.
 
 `rows` accepts positive whole numbers and defaults to four. `readonly` preserves focus and submission while preventing edits. Users can resize the control vertically.
+
+## Small size
+
+`size="small"` is for dense views. Use it beside other small fields. Its text is 14px, and Safari on
+iPhone zooms the page in when a control with text under 16px takes focus. Keep the default size in
+forms people fill in on a phone.

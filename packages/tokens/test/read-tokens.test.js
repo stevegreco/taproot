@@ -70,10 +70,8 @@ test("the theme argument changes semantic values", () => {
   }
 });
 
-// ADR 0002: the rust primary fill is shared by both themes, but in dark the
-// border takes lighter stops so it clears 3:1 against the dark page.
-test("light primary action borders track their background in every interaction state", () => {
-  for (const theme of ["light"]) {
+test("primary action borders track their background in every interaction state", () => {
+  for (const theme of ["light", "dark"]) {
     const semantic = readJson(
       new URL(`../src/tokens/semantic/${theme}.tokens.json`, import.meta.url),
     );
