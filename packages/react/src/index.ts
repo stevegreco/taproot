@@ -18,5 +18,12 @@ export {
 } from "./select/Select";
 export { Slider, type SliderProps } from "./slider/Slider";
 export { Switch, type SwitchProps } from "./switch/Switch";
+export {
+  Table,
+  type TableColumn,
+  type TableNarrowLayout,
+  type TableProps,
+  type TableRow,
+} from "./table/Table";
 export { Tabs, TabsSection, type TabsProps, type TabsSectionProps } from "./tabs/Tabs";
 export { TextField, type TextFieldProps, type TextFieldType } from "./text-field/TextField";
