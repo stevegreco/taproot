@@ -166,6 +166,9 @@ import "@taproot-ds/tokens/palettes/pine";
 
 | Palette  | Look                              |
 | -------- | --------------------------------- |
+| `fjord`  | Deep teal-blue on neutral white   |
+| `flint`  | Near-black on neutral white       |
+| `loam`   | Rust on a neutral warm white      |
 | `pine`   | Deep evergreen on sage paper      |
 | `spruce` | Muted forest green on oat paper   |
 | `tidal`  | Harbor blue on cool mist          |

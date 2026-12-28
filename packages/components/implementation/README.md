@@ -38,10 +38,10 @@ The components read semantic tokens directly, so they follow the active theme. W
 
 ## Use another palette (experimental)
 
-The tokens package also has the palettes `pine`, `spruce`, and `tidal`. A palette changes color and
-shadow values and keeps every token name, so components and styles that use tokens need no changes.
-Use one only when the project asks for it. Load its stylesheet with the tokens and name it on the
-root `<html>` element. Both are needed:
+The tokens package also has the palettes `fjord`, `flint`, `loam`, `pine`, `spruce`, and
+`tidal`. A palette changes color and shadow values and keeps every token name, so components and
+styles that use tokens need no changes. Use one only when the project asks for it. Load its
+stylesheet with the tokens and name it on the root `<html>` element. Both are needed:
 
 ```js
 import "@taproot-ds/tokens/css";
