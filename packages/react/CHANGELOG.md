@@ -1,5 +1,26 @@
 # @taproot-ds/react-components
 
+## 0.2.0
+
+### Minor Changes
+
+- f9a2a0b: Button takes a `name` and `value`, so a form with several submit buttons, such as Approve and Reject, can tell which one was pressed. Only the pressed button's pair is in the submitted data (`component.button#pressed-button-in-data`).
+- 442fe31: Add Field row, which places a few short fields and their button side by side. The controls stay lined up when a label wraps or a field shows a hint or an error, and fields that do not fit wrap to the next line. The form field pattern now says that controls in a row line up (`pattern.form-field#align-row-controls`).
+- a1154ee: Add Meter, which shows an amount within a known range, such as 23 of 30 tests passed, with a visible label and value text. Progress bar and Slider now point to it for measurements.
+- 496d162: Add Text field, a single line of text with a label, hint, and error. It lines up with Select inside Field row. `onInput` runs on every edit and `onChange` when the value is committed.
+- 07a1ae3: Add a small `size` to Select, Text field, and Text area for dense views, such as filters above a table. A small Select or Text field is as tall as a small Button, and Field row makes its actions match. Medium stays the default.
+- 613c10d: Add Table, which shows records in rows and columns. It has a caption, column headers, optional row headers, numeric columns that line up, and cells that can hold a Badge or a Link. When the columns do not fit, the table scrolls sideways in its own keyboard-reachable region. Set `narrowLayout` to `stack` to show each record as a block with labeled values in a narrow container instead. Sorting, row selection, pagination, sticky headers, and editing are not included.
+
+### Patch Changes
+
+- 785fd9e: The setup guide that `taproot setup` prints now lists the `fjord`, `flint`, and `loam` palettes.
+- e363852: The setup guide that `taproot setup` prints now says that without `data-theme` the theme follows the system, and that a product that wants light by default sets `data-theme="light"`.
+- a54c2cc: The published package includes its `CHANGELOG.md`.
+- Updated dependencies [785fd9e]
+- Updated dependencies [483e84b]
+- Updated dependencies [a54c2cc]
+  - @taproot-ds/tokens@0.6.0
+
 ## 0.1.1
 
 ### Patch Changes
