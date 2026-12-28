@@ -48,10 +48,11 @@ five). Ranked 2026-11-19, for issue #313.
 | 4 | Pagination | Four of five ship one. It matters once Table exists. |
 | 5 | Popover | Four of five ship one. Menu and Combobox open the same kind of overlay, so it may come out of their work. |
 | 6 | Combobox | Select cannot filter a long list or take free text. |
-| 7 | Breadcrumb | Small, and Link covers each step until a site has deep hierarchies. |
-| 8 | Navigation | Product layout composed from Link covers it for now. |
-| 9 | Date picker | Text field with a date hint covers it for now. Large, and needs Popover. |
-| 10 | Empty state and skeleton | Composed from text, Button, and tokens for now. |
+| 7 | Date picker | Text field with a date hint covers it for now. Large, and needs Popover. |
+| 8 | Empty state and skeleton | Composed from text, Button, and tokens for now. |
+
+Breadcrumb and Navigation left this list because composition covers them. They are the pattern
+`pattern.navigation`, built from Link.
 
 Button's loading state is a change to an existing component, not a new one, and is tracked apart
 from this list.
