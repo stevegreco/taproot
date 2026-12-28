@@ -1,3 +1,5 @@
+export type SelectSize = "small" | "medium";
+
 /** The attributes `<ds-select>` accepts, for typing framework templates. */
 export interface DsSelectAttributes {
   /** Visible label. This is the accessible name. */
@@ -10,6 +12,8 @@ export interface DsSelectAttributes {
   name?: string;
   /** Current value. The attribute sets the initial value. */
   value?: string;
+  /** Defaults to `"medium"`. `"small"` is for dense views, such as filters above a table. */
+  size?: SelectSize;
   /** Prevents editing. A disabled field does not submit its value. */
   disabled?: boolean;
   /** The value must be provided before submit. Conveyed by more than color. */
@@ -30,6 +34,8 @@ export declare class DsSelect extends HTMLElement {
   name: string;
   /** Current value. The attribute sets the initial value. */
   value: string;
+  /** Defaults to `"medium"`. `"small"` is for dense views, such as filters above a table. */
+  size: SelectSize;
   /** Prevents editing. A disabled field does not submit its value. */
   disabled: boolean;
   /** The value must be provided before submit. Conveyed by more than color. */

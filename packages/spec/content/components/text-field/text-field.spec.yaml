@@ -84,6 +84,12 @@ parameters:
   autocomplete:
     kind: string
     description: Guidance for automatic filling from previously supplied information, such as email.
+  size:
+    kind: enum
+    values:
+      small: Shorter, with smaller text, and as tall as a small button. For filter rows and other dense work views.
+      medium: The size for forms.
+    default: medium
   disabled:
     kind: boolean
     default: false
@@ -102,6 +108,10 @@ states:
   - focus
   - default
 rules:
+  - id: small-matches-button
+    level: must
+    topic: behavior
+    statement: A small control is as tall as a small button.
   - id: enter-submits
     level: must
     topic: behavior
@@ -151,6 +161,13 @@ tokens:
       font-weight: semantic.typography.body.md.fontWeight
       line-height: semantic.typography.body.md.lineHeight
       letter-spacing: semantic.typography.body.md.letterSpacing
+    size.small:
+      padding-horizontal: primitives.space.2
+      font-family: semantic.typography.body.sm.fontFamily
+      font-size: semantic.typography.body.sm.fontSize
+      font-weight: semantic.typography.body.sm.fontWeight
+      line-height: semantic.typography.label.md.lineHeight
+      letter-spacing: semantic.typography.body.sm.letterSpacing
     hover:
       border: semantic.color.border.strong
     focus:
@@ -188,6 +205,20 @@ rationale:
     why: >-
       The message is the accessible signal. A variant axis would hide that the state comes from the
       error.
+  - decision: Two sizes, small and medium, with Button's names and values.
+    covers: [sizes, density]
+    why: >-
+      In a dense work view, a search field above a table stood taller than the small button beside
+      it. The small control has the text size, line height, padding, and border of a small button,
+      so the two are exactly the same height.
+  - decision: Small keeps the label, hint, and error at their usual size.
+    why: They are already the size of the small control's text, and smaller text would be hard to read.
+  - decision: Medium stays the default, and small is for work done with a mouse or trackpad.
+    why: >-
+      A small control is still taller than the 24 pixels that WCAG 2.2 asks of a target, the same as
+      a small button, but medium is easier to press. Some phones also zoom the page in when a
+      control with text smaller than 16 pixels takes focus, so a form people fill in on a phone
+      uses medium.
   - decision: Label, hint, and error belong to the field.
     why: >-
       A separate field shell does not exist yet. Association stays on this control until that shell

@@ -42,6 +42,8 @@ export interface SelectGroup {
 
 export type SelectItem = SelectOption | SelectGroup;
 
+export type SelectSize = "small" | "medium";
+
 export interface SelectProps {
   /** Visible label. It is the accessible name. */
   label: string;
@@ -63,6 +65,8 @@ export interface SelectProps {
    * that can be chosen.
    */
   defaultValue?: string;
+  /** Defaults to `medium`. `small` is for dense views, such as filters above a table. */
+  size?: SelectSize;
   /** Prevents choosing. A disabled select submits nothing. */
   disabled?: boolean;
   /** A value must be chosen before the form submits. Shown as "(required)" after the label. */
@@ -106,6 +110,7 @@ export function Select({
   name,
   value,
   defaultValue,
+  size = "medium",
   disabled = false,
   required = false,
   onInput,
@@ -181,6 +186,7 @@ export function Select({
   return (
     <div
       className={classes}
+      data-size={size}
       data-disabled={disabled || undefined}
       data-invalid={invalid || undefined}
       data-required={required || undefined}

@@ -73,6 +73,11 @@ export const gallery = {
       <ds-select label="Status of the linked tests and defects" name="status"><option>All</option></ds-select>
       <ds-text-field label="Search" name="query" type="search" hint="ID or title" error="Enter 3 characters"></ds-text-field>
       <ds-button slot="actions" variant="secondary">Apply</ds-button>
+    </ds-field-row>
+    <ds-field-row>
+      <ds-select size="small" label="Release" name="small-release"><option>R26.10</option></ds-select>
+      <ds-text-field size="small" label="Search" name="small-query" type="search"></ds-text-field>
+      <ds-button slot="actions" size="small" variant="secondary">Apply</ds-button>
     </ds-field-row>`,
   icon: `<ds-icon label="Status">${icon}</ds-icon>`,
   link: `
@@ -80,6 +85,8 @@ export const gallery = {
       <ds-link href="/inline">Inline link</ds-link> and
       <ds-link variant="standalone" href="/projects">View all projects</ds-link>
     </p>`,
+  meter: `
+    <ds-meter label="Acceptance tests" value-text="23 of 30 passed" value="23" max="30"></ds-meter>`,
   "progress-bar": `<ds-progress-bar label="Uploading" value="40"></ds-progress-bar>`,
   "radio-group": `
     <ds-radio-group label="Delivery" name="delivery" value="standard" required>
@@ -126,7 +133,9 @@ export const gallery = {
       <ds-tab-panel label="Profile" value="profile">Your details.</ds-tab-panel>
       <ds-tab-panel label="Billing" value="billing">Your invoices.</ds-tab-panel>
     </ds-tabs>`,
-  "text-area": `<ds-text-area label="About you" name="about" rows="2"></ds-text-area>`,
+  "text-area": `
+    <ds-text-area label="About you" name="about" rows="2"></ds-text-area>
+    <ds-text-area size="small" label="Notes" name="notes" rows="2"></ds-text-area>`,
   "text-field": `
     <ds-text-field label="Email" name="email" type="email" hint="For signing in." error="Add an @"></ds-text-field>
     <ds-text-field label="Unavailable" disabled></ds-text-field>`,

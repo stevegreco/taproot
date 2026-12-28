@@ -104,6 +104,10 @@ rules:
     statement: >-
       Each field keeps its own label, description, value, and validation. The row adds no name,
       value, or message, and fields submit with their form as they do outside a row.
+  - id: one-size
+    level: should
+    topic: content
+    statement: Give every field in a row the same size.
   - id: short-labels
     level: should
     topic: content
@@ -199,6 +203,12 @@ rationale:
       A medium button is slightly taller than a Text field or Select, which shows when they sit
       side by side. The text and padding tokens of the actions are the control's, and set only
       this height. The label of a button keeps its own text style.
+  - decision: >-
+      Beside small fields, the height comes from semantic.typography.body.sm.fontSize and
+      semantic.typography.label.md.lineHeight, the small control's, with the same padding.
+    why: >-
+      The row has no size of its own, so the token map cannot name this case. It is also a small
+      button's height, so a medium button in the row shrinks to match.
   - decision: Spacing comes from the spacing primitives.
     why: >-
       Tokens ADR 0003. No semantic spacing role exists. The gap inside a field matches the one

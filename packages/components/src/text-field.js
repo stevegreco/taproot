@@ -205,6 +205,14 @@ export class DsTextField extends ForwardsFocus(Base) {
     this.#setOptionalAttribute("autocomplete", value);
   }
 
+  get size() {
+    return this.getAttribute("size") === "small" ? "small" : "medium";
+  }
+
+  set size(value) {
+    this.setAttribute("size", value);
+  }
+
   get disabled() {
     return this.hasAttribute("disabled");
   }

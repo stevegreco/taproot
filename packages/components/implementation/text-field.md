@@ -17,6 +17,7 @@ api:
   - { name: value, kind: attribute, parameter: value }
   - { name: placeholder, kind: attribute, parameter: placeholder }
   - { name: autocomplete, kind: attribute, parameter: autocomplete }
+  - { name: size, kind: attribute, parameter: size }
   - { name: disabled, kind: attribute, parameter: disabled }
   - { name: required, kind: attribute, parameter: required }
   - name: form
@@ -51,3 +52,9 @@ field's `input` event and when the form resets, because a reset leaves it set.
 
 The `value` attribute sets the initial value, which form reset restores. `autocomplete` takes the
 HTML autofill tokens, such as `email` or `current-password`, so the browser can offer saved values.
+
+## Small size
+
+`size="small"` is for dense views. Use it with other small fields and small buttons, such as filters
+above a table. Its text is 14px, and Safari on iPhone zooms the page in when a control with text
+under 16px takes focus. Keep the default size in forms people fill in on a phone.

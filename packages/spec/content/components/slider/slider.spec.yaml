@@ -30,8 +30,11 @@ usage:
     - situation: Choose from a few named options, such as Small, Medium, and Large.
       instead: component.select
       why: Named options are choices, not points on a scale. A select names each one.
-    - situation: Show progress or a measured amount people cannot change.
+    - situation: Show how much of a task is done.
       instead: component.progress-bar
+      why: A slider is a control. A bar that only reports a value must not look adjustable.
+    - situation: Show a measured amount people cannot change, such as storage used.
+      instead: component.meter
       why: A slider is a control. A bar that only reports a value must not look adjustable.
     - situation: Turn a single setting on or off.
       instead: component.switch

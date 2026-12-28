@@ -26,6 +26,7 @@ api:
       type: string,
       description: The value selected first when the parent does not control value. Form reset restores it. Defaults to the first choice that can be chosen.,
     }
+  - { name: size, kind: prop, parameter: size }
   - { name: disabled, kind: prop, parameter: disabled }
   - { name: required, kind: prop, parameter: required }
   - {
@@ -96,3 +97,9 @@ make the first option `{ value: "", label: "Choose a size" }`.
 
 Form reset restores the initial selection without running `onInput` or `onChange`. A controlled
 Select keeps showing its `value` prop after a reset, because the parent owns it.
+
+## Small size
+
+`size="small"` is for dense views. Use it with other small fields and small buttons, such as filters
+above a table. Its text is 14px, and Safari on iPhone zooms the page in when a control with text
+under 16px takes focus. Keep the default size in forms people fill in on a phone.

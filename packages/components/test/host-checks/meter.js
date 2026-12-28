@@ -1,0 +1,25 @@
+/** The host checks for <ds-meter>. test/host-checks.test.js reads every file here. */
+export default {
+  id: "meter",
+  tagName: "ds-meter",
+  className: "DsMeter",
+  defineExport: "defineMeter",
+  events: [],
+  focusPart: null,
+  parts: ["header", "label", "value", "track", "fill"],
+  requiresDefaultSlot: false,
+  disabledAttribute: null,
+  fieldsetDisables: false,
+  hasFormProperty: false,
+  activationKeys: [],
+  fixture: {},
+  textAttributes: {},
+  enums: [],
+  properties: {
+    label: "sample label",
+    valueText: "sample value text",
+    value: 40,
+    min: 10,
+    max: 80,
+  },
+};

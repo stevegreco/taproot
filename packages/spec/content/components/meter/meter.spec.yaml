@@ -1,0 +1,227 @@
+# yaml-language-server: $schema=../../../src/schema/spec-record.schema.json
+id: component.meter
+type: component
+title: Meter
+summary: Use Meter to show an amount within a known range, such as 23 of 30 tests passed or storage used.
+tags:
+  - measurement
+  - gauge
+  - score
+  - usage
+  - quota
+  - feedback
+links:
+  follows:
+    - guideline.compose-or-propose
+    - guideline.accessibility
+description: >-
+  Shows a visible label, the amount as text, and a horizontal bar filled to that amount. The amount
+  is a measurement at one moment, not a task on its way to done.
+usage:
+  do:
+    - Show how many items in a set meet a condition, such as 23 of 30 tests passed.
+    - Show how much of a limit is used, such as storage or seats on a plan.
+    - Show a score on a fixed scale, such as 4 out of 5.
+  avoid:
+    - situation: Show how much of a running task is done, such as an upload or an import.
+      instead: component.progress-bar
+      why: >-
+        A progress bar says the amount is moving toward done. A meter says how things stand, so
+        assistive technology would not describe the task as under way.
+    - situation: Let a person set the amount.
+      instead: component.slider
+      why: A meter only reports a value. Slider has a thumb to move.
+    - situation: Name a state, such as Passed or Over limit.
+      instead: component.badge
+      why: A meter shows how much. A badge says what that means.
+    - situation: Show a number with no upper limit, such as total visits.
+      instead: the number as text
+      why: The bar needs a largest amount to fill to.
+anatomy:
+  header:
+    role: container
+    description: >-
+      Holds the label at the start edge and the value at the end edge, above the bar. When they do
+      not fit on one line, the value moves below the label.
+  label:
+    role: label
+    description: Visible text that names what is measured. It is the meter's accessible name.
+  value:
+    role: description
+    description: Visible text that states the amount in its own words, such as 23 of 30 passed.
+  track:
+    role: container
+    description: The full length of the bar, which stands for the range from min to max.
+  fill:
+    role: indicator
+    description: The filled part of the track, measured from the start edge, that shows the amount.
+parameters:
+  label:
+    kind: string
+    description: >-
+      The visible text that names what is measured. It is also the accessible name. Required: a bar
+      without a label does not say what it measures.
+  valueText:
+    kind: string
+    description: >-
+      The visible text that states the amount, such as 23 of 30 passed or 4.2 GB of 5 GB. Assistive
+      technology reads the same text as the value. Required: the length of the bar alone does not
+      give the amount.
+  value:
+    kind: number
+    description: >-
+      The amount. Defaults to min. A value below min shows an empty bar and a value above max shows
+      a full bar.
+  min:
+    kind: number
+    default: 0
+    description: The smallest amount, at the start of the track.
+  max:
+    kind: number
+    default: 100
+    description: >-
+      The largest amount, at the end of the track. Use the measurement's own unit, such as the
+      number of tests. Greater than min; otherwise the bar is empty.
+states:
+  - default
+rules:
+  - id: named-by-label
+    level: must
+    topic: accessibility
+    statement: >-
+      The meter is exposed to assistive technology as a meter named by its visible label, with its
+      current value and its range from min to max.
+  - id: value-shown
+    level: must
+    topic: accessibility
+    statement: >-
+      The value text is shown beside the label, and assistive technology reads the same text as the
+      value.
+  - id: value-clamped
+    level: must
+    topic: behavior
+    statement: >-
+      The fill never goes past the ends of the track. A value below min shows an empty bar, a value
+      above max shows a full bar, and the exposed value is clamped the same way.
+  - id: fills-from-start
+    level: must
+    topic: behavior
+    statement: >-
+      The fill is measured from the start edge of the track, so it runs right to left in
+      right-to-left layouts.
+  - id: not-announced
+    level: must
+    topic: accessibility
+    statement: The meter does not announce changes to its value.
+  - id: text-matches-value
+    level: must
+    topic: content
+    statement: The value text states the same amount as the bar.
+  - id: value-text-with-unit
+    level: should
+    topic: content
+    statement: Write the value text so it makes sense on its own, with the total or the unit.
+    examples:
+      do:
+        - 23 of 30 passed
+        - 4.2 GB of 5 GB
+      avoid:
+        - "23"
+  - id: label-names-measurement
+    level: should
+    topic: content
+    statement: Name what is measured in the label, not the component.
+    examples:
+      do:
+        - Acceptance tests
+        - Storage
+      avoid:
+        - Meter
+        - Score bar
+  - id: forced-colors
+    extends: guideline.accessibility#forced-colors
+    statement: >-
+      In forced-colors mode the track keeps a visible outline and the fill a solid system color, so
+      the amount stays readable without the theme's colors.
+  - id: visible-focus
+    waived: A meter is not interactive, so no part takes keyboard focus.
+accessibility:
+  role: Meter
+  name: From the label parameter, which is shown.
+tokens:
+  header:
+    base:
+      gap: primitives.space.2
+  label:
+    base:
+      foreground: semantic.color.foreground.default
+      font-family: semantic.typography.body.md.fontFamily
+      font-size: semantic.typography.body.md.fontSize
+      font-weight: semantic.typography.body.md.fontWeight
+      line-height: semantic.typography.body.md.lineHeight
+      letter-spacing: semantic.typography.body.md.letterSpacing
+  value:
+    base:
+      foreground: semantic.color.foreground.muted
+      font-family: semantic.typography.body.md.fontFamily
+      font-size: semantic.typography.body.md.fontSize
+      font-weight: semantic.typography.body.md.fontWeight
+      line-height: semantic.typography.body.md.lineHeight
+      letter-spacing: semantic.typography.body.md.letterSpacing
+  track:
+    base:
+      background: semantic.color.background.muted
+      radius: semantic.radius.pill
+      height: primitives.space.2
+      gap: primitives.space.2
+  fill:
+    base:
+      background: semantic.color.background.brand.default
+      radius: semantic.radius.pill
+rationale:
+  - decision: Meter looks like Progress bar, with the same type, spacing, bar, and fill color.
+    why: >-
+      Both show an amount as a filled length, so people read them the same way, and the two line up
+      when they share a panel. Two things tell them apart: a meter always states its amount as
+      text, and it does not move.
+  - decision: Meter and Progress bar are two components, not one with an option.
+    why: >-
+      Assistive technology describes a measurement and a task differently, and an option that picks
+      between them is easy to miss. The names make people choose.
+  - decision: The value text is required, unlike in Progress bar.
+    why: >-
+      A measurement is read for its number, while a progress bar is often watched only for movement.
+      The product writes the text because the unit, the wording, and the language are its own.
+  - decision: Meter has no thresholds, status tones, or segments.
+    why: >-
+      A color for good or bad needs a rule for where it changes, and that rule belongs to the
+      product. Place a Badge beside the meter to say what the amount means. They can be proposed
+      when a product needs them.
+  - decision: Meter has one size, and it fills the width of its container.
+    covers: [sizes, density]
+    why: >-
+      Its length comes from the layout around it, and its thickness is Progress bar's. A second
+      size can be added when a layout needs one.
+  - decision: Meter does not animate.
+    covers: [reduced-motion]
+    why: A moving fill would suggest a task under way. A new amount shows at once.
+  - decision: Meter is not a live region.
+    why: >-
+      A measurement can change while a person is doing something else. Assistive technology reads the
+      current amount when the person reaches the meter.
+  - decision: Meter has no disabled, selected, loading, or invalid state.
+    covers: [disabled, selected, loading, invalid]
+    why: >-
+      It is not a control and has no value a person can set. While the amount is still loading,
+      leave the meter out rather than show an empty bar.
+  - decision: The label is always visible.
+    covers: [icon-only]
+    why: A bar on its own does not say what it measures, for sighted people either.
+  - decision: The fill mirrors in right-to-left layouts.
+    covers: [right-to-left]
+    why: An amount reads in the direction of the text, from start to end.
+  - decision: In forced colors the track draws an outline and the fill uses a system color.
+    covers: [forced-colors]
+    why: >-
+      Forced colors drop background colors, which would leave an invisible track and fill. It
+      matches Progress bar.

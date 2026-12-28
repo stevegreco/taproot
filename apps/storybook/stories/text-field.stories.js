@@ -10,6 +10,7 @@ export default {
     type: { control: "select", options: ["text", "email", "password", "search", "url", "tel"] },
     value: { control: "text" },
     placeholder: { control: "text" },
+    size: { control: "inline-radio", options: ["small", "medium"] },
     disabled: { control: "boolean" },
     required: { control: "boolean" },
   },
@@ -20,10 +21,11 @@ export default {
     type: "email",
     value: "",
     placeholder: "",
+    size: "medium",
     disabled: false,
     required: false,
   },
-  render: ({ label, hint, error, type, value, placeholder, disabled, required }) => html`
+  render: ({ label, hint, error, type, value, placeholder, size, disabled, required }) => html`
     <div style="max-width: 24rem">
       <ds-text-field
         label=${label}
@@ -32,6 +34,7 @@ export default {
         type=${type}
         value=${value}
         placeholder=${placeholder}
+        size=${size}
         ?disabled=${disabled}
         ?required=${required}
       ></ds-text-field>
@@ -48,3 +51,5 @@ export const WithError = {
 };
 
 export const Disabled = { args: { disabled: true, value: "sam@example.com" } };
+
+export const Small = { args: { size: "small" } };

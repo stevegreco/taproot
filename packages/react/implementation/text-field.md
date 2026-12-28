@@ -22,6 +22,7 @@ api:
     }
   - { name: placeholder, kind: prop, parameter: placeholder }
   - { name: autocomplete, kind: prop, parameter: autocomplete }
+  - { name: size, kind: prop, parameter: size }
   - { name: disabled, kind: prop, parameter: disabled }
   - { name: required, kind: prop, parameter: required }
   - { name: onInput, kind: callback, event: input }
@@ -58,3 +59,9 @@ your own code, set `noValidate` on the form so the submit reaches your handler. 
 
 Form reset restores `defaultValue` in an uncontrolled field. A controlled field keeps showing its
 `value` prop, because the parent owns it.
+
+## Small size
+
+`size="small"` is for dense views. Use it with other small fields and small buttons, such as filters
+above a table. Its text is 14px, and Safari on iPhone zooms the page in when a control with text
+under 16px takes focus. Keep the default size in forms people fill in on a phone.

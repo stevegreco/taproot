@@ -41,3 +41,8 @@ the only fields the row lines up.
 
 The row fills the width its container gives it, and wraps by that width, not the viewport's. It has
 no margin.
+
+## Small fields
+
+For a dense view, set `size="small"` on every field. The row makes the actions as tall as the
+fields, whatever size the buttons are.

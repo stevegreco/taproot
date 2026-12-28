@@ -46,6 +46,16 @@
   letter-spacing: var(--ds-semantic-typography-body-md-letter-spacing);
 }
 
+/* control: size.small. With a button label's line height, it is as tall as a small button. */
+.ds-text-field[data-size="small"] .ds-text-field__control {
+  padding-inline: var(--ds-primitives-space-2);
+  font-family: var(--ds-semantic-typography-body-sm-font-family);
+  font-size: var(--ds-semantic-typography-body-sm-font-size);
+  font-weight: var(--ds-semantic-typography-body-sm-font-weight);
+  line-height: var(--ds-semantic-typography-label-md-line-height);
+  letter-spacing: var(--ds-semantic-typography-body-sm-letter-spacing);
+}
+
 /* The spec does not bind a placeholder color. Muted matches the web component. */
 .ds-text-field__control::placeholder {
   color: var(--ds-semantic-color-foreground-muted);

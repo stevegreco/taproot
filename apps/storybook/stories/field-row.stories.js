@@ -72,3 +72,15 @@ export const FieldsOnly = {
     </ds-field-row>
   `,
 };
+
+export const Small = {
+  parameters: { controls: { disable: true } },
+  render: () => html`
+    <ds-field-row>
+      <ds-select size="small" label="Release"><option>R26.10</option></ds-select>
+      <ds-select size="small" label="Status"><option>All statuses</option></ds-select>
+      <ds-text-field size="small" label="Search" type="search"></ds-text-field>
+      <ds-button slot="actions" size="small" variant="secondary">Apply</ds-button>
+    </ds-field-row>
+  `,
+};

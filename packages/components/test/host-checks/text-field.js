@@ -15,6 +15,7 @@ export default {
   fixture: {},
   textAttributes: { label: "Sample label", hint: "Sample hint", error: "Sample error" },
   enums: [
+    { attribute: "size", property: "size", values: ["small", "medium"], default: "medium" },
     {
       attribute: "type",
       property: "type",
@@ -31,6 +32,7 @@ export default {
     value: "sample value",
     placeholder: "sample placeholder",
     autocomplete: "email",
+    size: "small",
     disabled: true,
     required: true,
   },

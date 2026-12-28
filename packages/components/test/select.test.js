@@ -1,9 +1,13 @@
 import { afterEach, beforeAll, expect, test, vi } from "vitest";
 import { cdp, userEvent } from "vitest/browser";
+import { defineButton } from "../src/button.js";
 import { defineSelect } from "../src/select.js";
 import { resolvedValue } from "./helpers/tokens.js";
 const tag = "test-select";
-beforeAll(() => defineSelect(tag));
+beforeAll(() => {
+  defineSelect(tag);
+  defineButton("test-select-button");
+});
 afterEach(() => document.body.replaceChildren());
 function render(
   attributes = "",
@@ -17,6 +21,16 @@ function render(
     control: field.shadowRoot.querySelector("select"),
   };
 }
+test("[small-matches-button] a small control is as tall as a small button", () => {
+  document.body.innerHTML = `
+    <${tag} size="small" label="Status" hint="Hint" error="Error"><option>All</option></${tag}>
+    <test-select-button size="small">Apply</test-select-button>`;
+  const control = document.querySelector(tag).shadowRoot.querySelector("select");
+  const button = document.querySelector("test-select-button").shadowRoot.querySelector("button");
+  expect(button.getBoundingClientRect().height).toBeGreaterThan(24);
+  expect(control.getBoundingClientRect().height).toBe(button.getBoundingClientRect().height);
+  expect(getComputedStyle(control).fontSize).toBe(getComputedStyle(button).fontSize);
+});
 test("mirrors option groups and disabled choices; submits and resets selected values", () => {
   const { form, field, control } = render('value="standard"');
   expect(control.options.length).toBe(4);

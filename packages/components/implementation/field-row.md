@@ -35,3 +35,8 @@ a hidden field still counts toward the width at which the row goes onto one line
   has no margin.
 - The fields stay in the light DOM, so they belong to the form around the row, and `error` and
   `hint` can change at any time without moving a control.
+
+## Small fields
+
+For a dense view, set `size="small"` on every field. The row makes the actions as tall as the
+fields, whatever size the buttons are.

@@ -20,6 +20,8 @@ import "./text-field.css";
 
 export type TextFieldType = "text" | "email" | "password" | "search" | "url" | "tel";
 
+export type TextFieldSize = "small" | "medium";
+
 export interface TextFieldProps {
   /** Visible label. It is the accessible name. */
   label: string;
@@ -42,6 +44,8 @@ export interface TextFieldProps {
   placeholder?: string;
   /** HTML autofill token, such as "email", so the browser can offer saved values. */
   autocomplete?: string;
+  /** Defaults to `medium`. `small` is for dense views, such as filters above a table. */
+  size?: TextFieldSize;
   /** Prevents editing. A disabled field submits nothing. */
   disabled?: boolean;
   /** A value must be given before the form submits. Shown as "(required)" after the label. */
@@ -63,6 +67,7 @@ export function TextField({
   defaultValue,
   placeholder,
   autocomplete,
+  size = "medium",
   disabled = false,
   required = false,
   onInput,
@@ -110,6 +115,7 @@ export function TextField({
   return (
     <AriaTextField
       className={classes}
+      data-size={size}
       value={current}
       onChange={handleInput}
       type={type}
