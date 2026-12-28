@@ -33,7 +33,8 @@ items:
 Each section is a direct `ds-accordion-section` child. Its `label` attribute is the visible text of
 its trigger, and its boolean `expanded` attribute says whether it is open. Triggers follow the order
 of the children, and children can be added, removed, relabeled, expanded, or collapsed after
-connection. Other children are not rendered.
+connection. Other children are not rendered, so do not wrap the sections in another element. An
+accordion whose children include no section shows nothing and logs one console warning.
 
 `defineAccordion()` registers both elements. Pass a second tag name to alias the section element as
 well as the accordion.

@@ -27,9 +27,13 @@ import "@taproot-ds/tokens/base"; // optional page defaults
 import "@taproot-ds/react-components/style.css";
 ```
 
-The components read semantic tokens directly, so they follow the active theme. With no
-`data-theme` on the root element, the theme follows the system preference; `data-theme="light"` or
-`"dark"` overrides it.
+The components read semantic tokens directly, so they follow the active theme. Without
+`data-theme` on the root element, the theme follows the person's system setting, so a page can open
+dark. A product that wants light by default sets `data-theme="light"`; `"dark"` forces dark:
+
+```html
+<html data-theme="light"></html>
+```
 
 ## Use another palette (experimental)
 

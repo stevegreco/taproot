@@ -16,7 +16,8 @@
   "files": [
     "dist",
     "implementation",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "type": "module",
   "sideEffects": [

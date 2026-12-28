@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, describe, expect, test } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { cdp, userEvent } from "vitest/browser";
 
 import { defineAccordion } from "../src/accordion.js";
@@ -299,6 +299,62 @@ describe("DsAccordion", () => {
     const host = document.querySelector("late-ds-accordion");
     const visible = [...host.children].filter((section) => section.getClientRects().length > 0);
     expect(visible.map((section) => section.label)).toEqual(["Shipping"]);
+  });
+
+  describe("warning about missing sections", () => {
+    const section = `<ds-accordion-section label="Shipping"><p>Content</p></ds-accordion-section>`;
+    const nextTask = () => new Promise((resolve) => setTimeout(resolve));
+    let warn;
+    beforeEach(() => {
+      warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    });
+    afterEach(() => vi.restoreAllMocks());
+
+    test("warns once when the sections are wrapped", async () => {
+      document.body.innerHTML = `<${tag}><div>${section}</div></${tag}>`;
+      const host = document.querySelector(tag);
+      await nextTask();
+      host.append(document.createElement("div"));
+      await nextTask();
+      await nextTask();
+      expect(warn).toHaveBeenCalledOnce();
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining(`${tag}: no direct child`), host);
+      expect(triggers(host)).toEqual([]);
+    });
+
+    test("does not warn with sections, or with no children", async () => {
+      document.body.innerHTML = `<${tag}>${section}<p>Other</p></${tag}><${tag}></${tag}>`;
+      await nextTask();
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    test("does not warn when sections follow in the same task", async () => {
+      const host = document.createElement(tag);
+      host.append(document.createElement("p"));
+      document.body.append(host);
+      host.insertAdjacentHTML("beforeend", section);
+      await nextTask();
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    test("does not warn while a child is not defined yet", async () => {
+      document.body.innerHTML = `<${tag}><not-yet-defined></not-yet-defined></${tag}>`;
+      await nextTask();
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    test("waits until the document is parsed", async () => {
+      const state = vi.spyOn(document, "readyState", "get").mockReturnValue("loading");
+      document.body.innerHTML = `<${tag}><p>Other</p></${tag}><${tag}><p>Other</p></${tag}>`;
+      const [parsed, wrapped] = document.querySelectorAll(tag);
+      await nextTask();
+      expect(warn).not.toHaveBeenCalled();
+      parsed.insertAdjacentHTML("beforeend", section);
+      state.mockReturnValue("interactive");
+      document.dispatchEvent(new Event("DOMContentLoaded"));
+      expect(warn).toHaveBeenCalledOnce();
+      expect(warn).toHaveBeenCalledWith(expect.any(String), wrapped);
+    });
   });
 
   test("renders sections added after connection, and relabels them", async () => {

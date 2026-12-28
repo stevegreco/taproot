@@ -10,6 +10,8 @@ api:
   - { name: variant, kind: prop, parameter: variant }
   - { name: size, kind: prop, parameter: size }
   - { name: action, kind: prop, parameter: action }
+  - { name: name, kind: prop, parameter: name }
+  - { name: value, kind: prop, parameter: value }
   - { name: disabled, kind: prop, parameter: disabled }
   - { name: fullWidth, kind: prop, parameter: fullWidth }
   - { name: accessibleName, kind: prop, parameter: accessibleName }
@@ -45,6 +47,15 @@ form's submit or reset. It receives no arguments.
 The default `action`, `activate`, renders a button that neither submits nor resets a form, unlike a
 plain HTML button. Set `action="submit"` or `action="reset"` for a button that should. The button
 belongs to the form it sits in.
+
+When a form has several submit buttons, give each a `name` and `value`. Only the pressed button's
+pair is submitted (`component.button#pressed-button-in-data`). A form `action` function receives it
+in its form data. In `onSubmit`, pass the submitter, or the pair is left out:
+
+```tsx
+const submitter = (event.nativeEvent as SubmitEvent).submitter;
+const data = new FormData(event.currentTarget, submitter);
+```
 
 ## Disabled
 

@@ -85,6 +85,23 @@ export class DsButton extends ForwardsFocus(Base) {
     this.setAttribute("type", value);
   }
 
+  get name() {
+    return this.getAttribute("name") ?? "";
+  }
+
+  set name(value) {
+    this.#setOptionalAttribute("name", value);
+  }
+
+  /** Submitted under `name` when this button submits the form. */
+  get value() {
+    return this.getAttribute("value") ?? "";
+  }
+
+  set value(value) {
+    this.#setOptionalAttribute("value", value);
+  }
+
   get variant() {
     const variant = this.getAttribute("variant");
     return VARIANTS.has(variant) ? variant : "primary";
@@ -102,6 +119,11 @@ export class DsButton extends ForwardsFocus(Base) {
     this.setAttribute("size", value);
   }
 
+  #setOptionalAttribute(name, value) {
+    if (value == null || value === "") this.removeAttribute(name);
+    else this.setAttribute(name, value);
+  }
+
   #syncDisabled() {
     this.#button.disabled = this.disabled || this.#formDisabled;
   }
@@ -117,8 +139,14 @@ export class DsButton extends ForwardsFocus(Base) {
     const form = this.#internals.form;
     if (!form) return;
 
-    if (this.type === "submit") form.requestSubmit();
-    else if (this.type === "reset") form.reset();
+    if (this.type === "submit") {
+      // requestSubmit() rejects a custom element as the submitter, so the button is a form value
+      // for this one submit. The call validates, fires submit, and collects the data before it
+      // returns.
+      this.#internals.setFormValue(this.value);
+      form.requestSubmit();
+      this.#internals.setFormValue(null);
+    } else if (this.type === "reset") form.reset();
   };
 }
 
