@@ -27,7 +27,7 @@ usage:
         A bar needs an amount to fill to. A bar that guesses, or that jumps back, misleads the
         person about how long to wait.
     - situation: Show a static measurement, such as storage used or a password strength score.
-      instead: a meter
+      instead: component.meter
       why: >-
         A progress bar says a task is moving toward done. A measurement is not a task and does not
         finish, so assistive technology would describe it wrongly.

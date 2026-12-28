@@ -19,6 +19,7 @@ import {
   Checkbox,
   Dialog,
   FieldRow,
+  Meter,
   Select,
   Slider,
   Switch,
@@ -196,6 +197,15 @@ const cases: Record<string, Case[]> = {
           />
           <TextField label="Search" type="search" />
         </FieldRow>
+      ),
+    },
+  ],
+  meter: [
+    {
+      name: "an amount within a range",
+      web: `<ds-meter label="Acceptance tests" value-text="23 of 30 passed" value="23" min="10" max="30"></ds-meter>`,
+      react: (
+        <Meter label="Acceptance tests" valueText="23 of 30 passed" value={23} min={10} max={30} />
       ),
     },
   ],

@@ -80,6 +80,8 @@ export const gallery = {
       <ds-link href="/inline">Inline link</ds-link> and
       <ds-link variant="standalone" href="/projects">View all projects</ds-link>
     </p>`,
+  meter: `
+    <ds-meter label="Acceptance tests" value-text="23 of 30 passed" value="23" max="30"></ds-meter>`,
   "progress-bar": `<ds-progress-bar label="Uploading" value="40"></ds-progress-bar>`,
   "radio-group": `
     <ds-radio-group label="Delivery" name="delivery" value="standard" required>

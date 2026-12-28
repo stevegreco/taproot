@@ -13,6 +13,7 @@ import { defineLink } from "../src/link.js";
 import { defineRadioGroup } from "../src/radio-group.js";
 import { defineSelect } from "../src/select.js";
 import { defineSlider } from "../src/slider.js";
+import { defineMeter } from "../src/meter.js";
 import { defineProgressBar } from "../src/progress-bar.js";
 import { defineSwitch } from "../src/switch.js";
 import { defineTabs } from "../src/tabs.js";
@@ -31,6 +32,7 @@ beforeAll(() => {
   defineRadioGroup("long-radio-group");
   defineSelect("long-select");
   defineSlider("long-slider");
+  defineMeter("long-meter");
   defineProgressBar("long-progress-bar");
   defineSwitch("long-switch");
   defineTabs("long-tabs");
@@ -72,6 +74,10 @@ describe("long unbreakable text wraps inside", () => {
     [
       "accordion trigger",
       `<long-accordion><ds-accordion-section label="${long}">Panel</ds-accordion-section></long-accordion>`,
+    ],
+    [
+      "meter label and value text",
+      `<long-meter label="${long}" value-text="${long}" value="40"></long-meter>`,
     ],
     ["progress bar label", `<long-progress-bar label="${long}" value="40"></long-progress-bar>`],
     [

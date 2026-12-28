@@ -9,6 +9,7 @@ export {
 export { Checkbox, type CheckboxProps } from "./checkbox/Checkbox";
 export { Dialog, type DialogProps, type DialogSlot } from "./dialog/Dialog";
 export { FieldRow, type FieldRowProps } from "./field-row/FieldRow";
+export { Meter, type MeterProps } from "./meter/Meter";
 export {
   Select,
   type SelectGroup,
