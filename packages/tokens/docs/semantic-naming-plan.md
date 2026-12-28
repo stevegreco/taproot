@@ -79,6 +79,17 @@ dark page is already close to `gray.950`, so the same opacity would dim it less.
 The brand is rust in both themes. `background.brand.default` maps to `robRoy.700` in light and
 dark, with `foreground.on.brand` at `gray.25`; ADR 0002 records this as a parity exemption.
 
+### Selected
+
+| Token | Purpose |
+| --- | --- |
+| `semantic.color.background.selected` | Selected item fill in navigation, lists, and rows |
+
+Pair it with `foreground.selected`. It maps to `clay.200` in light and `clay.700` in dark, and must
+stay clearly different from every quiet status fill. Do not use `background.brand.muted` for
+selection: in the default palette it looks like a warning. Color alone never marks the selected item;
+add a second cue, such as weight.
+
 ### Actions
 
 | Token                                     | Purpose                     |
@@ -87,9 +98,10 @@ dark, with `foreground.on.brand` at `gray.25`; ADR 0002 records this as a parity
 | `semantic.color.background.action.primary.hover`   | Hovered primary-action fill |
 | `semantic.color.background.action.primary.pressed` | Pressed primary-action fill |
 
-Primary action fills are the same rust in both themes: `robRoy.700`, `robRoy.800`, and `robRoy.900`
-for default, hover, and pressed, with `foreground.on.action.primary` at `gray.25`. They step darker
-in both themes so the white label keeps contrast; ADR 0002 records the exception.
+The light theme maps default, hover, and pressed to `robRoy.700`, `robRoy.800`, and `robRoy.900`,
+with `foreground.on.action.primary` at `gray.25`. The dark theme uses a light fill, `robRoy.400`,
+`robRoy.300`, and `robRoy.200`, with the content at `robRoy.950`, so the fill itself is visible on
+dark surfaces.
 
 ### Destructive actions
 
@@ -203,6 +215,11 @@ requirements across all three states of its paired background family. Add foregr
 the foreground itself must change. A generic role such as `foreground.inverse` is not proposed
 because it cannot identify or guarantee a compatible background.
 
+### Selected
+
+`semantic.color.foreground.selected` is for text and icons on `background.selected`. It maps to
+`robRoy.800` in light and `robRoy.300` in dark.
+
 ### Status
 
 Status foregrounds communicate status through the content color on supported foundation
@@ -280,11 +297,8 @@ theme maps it to `robRoy.200`; the dark theme maps it to `robRoy.800`.
 | `semantic.color.border.action.destructive.hover`   | Destructive action boundary on hover     |
 | `semantic.color.border.action.destructive.pressed` | Destructive action boundary when pressed |
 
-In the light theme, primary action borders match their corresponding `background.action.primary`
-values so a filled control has one visually unified surface: `robRoy.700`, `robRoy.800`, and
-`robRoy.900`. The dark theme shares the rust fill but not the border, which maps to `robRoy.500`,
-`robRoy.400`, and `robRoy.300` so it clears 3:1 against the dark page and surfaces and steps
-lighter as ADR 0002 requires. Separate border contracts preserve the application boundary and let
+Primary action borders match their corresponding `background.action.primary` values in both themes,
+so a filled control has one visually unified surface. Separate border contracts preserve the application boundary and let
 the border differ from the fill. Each state must retain 3:1 non-text
 contrast against every supported foundation background.
 
@@ -316,7 +330,7 @@ foundation backgrounds.
 - Secondary action borders.
 - Additional interaction states. Add a state only when the border itself changes.
 - Additional brand or status variants.
-- Separate divider, outline, inverse, or selected roles. The accepted foundation and intent roles
+- Separate divider, outline, inverse, or selected border roles. The accepted foundation and intent roles
   cover the current vocabulary.
 
 Borders do not use an `on` family because they do not carry content. Transparent borders remain a
@@ -398,9 +412,9 @@ requiring consumers to depend on a primitive path.
 
 | Semantic recipe                  | Purpose                                                   | Family    | Size   | Weight     | Line height | Tracking |
 | -------------------------------- | --------------------------------------------------------- | --------- | ------ | ---------- | ----------- | -------- |
-| `semantic.typography.heading.lg` | Primary page and major region headings                    | `display` | `2xl`  | `medium`   | `tight`     | `tight`  |
-| `semantic.typography.heading.md` | Standard section and card headings                        | `display` | `xl`   | `medium`   | `snug`      | `snug`   |
-| `semantic.typography.heading.sm` | Compact headings within dense surfaces                    | `display` | `lg`   | `medium`   | `snug`      | `snug`   |
+| `semantic.typography.heading.lg` | Primary page and major region headings                    | `sans`    | `2xl`  | `semibold` | `tight`     | `tight`  |
+| `semantic.typography.heading.md` | Standard section and card headings                        | `sans`    | `xl`   | `semibold` | `snug`      | `snug`   |
+| `semantic.typography.heading.sm` | Compact headings within dense surfaces                    | `sans`    | `lg`   | `semibold` | `snug`      | `snug`   |
 | `semantic.typography.body.md`    | Default interface copy and prose                          | `sans`    | `base` | `regular`  | `normal`    | `normal` |
 | `semantic.typography.body.sm`    | Supporting copy, descriptions, and compact interface text | `sans`    | `sm`   | `regular`  | `normal`    | `normal` |
 | `semantic.typography.title`      | Bold title above body copy in alerts and dialogs          | `sans`    | `base` | `semibold` | `normal`    | `normal` |
@@ -414,9 +428,10 @@ The values in the table are primitive suffixes. For example, the complete `eyebr
 `primitives.font.sans`, `primitives.text.xs`, `primitives.weight.medium`,
 `primitives.leading.snug`, and `primitives.tracking.caps` internally.
 
-All heading recipes use the display family, currently Lora. Family is part of their semantic
-distinction, so a compact heading does not switch to the sans family merely because its size is
-closer to body text. Body and label use Source Sans 3; code uses JetBrains Mono.
+Heading, body, and label recipes use Source Sans 3; code uses JetBrains Mono. Headings stand apart by
+size, semibold weight, and tighter tracking. They used Lora, a serif, until December 2026, which read
+as editorial in dense product screens. `primitives.font.display` stays Lora for a logotype or
+editorial text, and no recipe uses it.
 
 ### Typography and foreground composition
 

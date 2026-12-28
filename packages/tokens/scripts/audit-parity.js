@@ -25,26 +25,8 @@ const MIRROR_EXEMPT = new Map([
     "color.foreground.disabled",
     "disabled content intentionally uses the same neutral gray in both themes",
   ],
-  ...[
-    "color.background.brand.default",
-    "color.background.action.primary.default",
-    "color.background.action.primary.hover",
-    "color.background.action.primary.pressed",
-  ].map((key) => [key, "the rust brand fill is the same in both themes"]),
-  ...["color.foreground.on.brand", "color.foreground.on.action.primary"].map((key) => [
-    key,
-    "white content on the shared rust brand fill",
-  ]),
-]);
-
-// Interaction families that step darker in both themes on purpose, as
-// documented in ADR 0002. The shared rust fill darkens so its white label keeps
-// contrast; the matching border carries the dark-theme direction instead.
-const DIRECTION_EXEMPT = new Map([
-  [
-    "color.background.action.primary",
-    "shared rust fill steps darker in both themes to keep its white label legible",
-  ],
+  ["color.background.brand.default", "the brand fill is the same in both themes"],
+  ["color.foreground.on.brand", "white content on the shared brand fill"],
 ]);
 
 function loadTheme(theme, dir) {
@@ -131,8 +113,6 @@ function checkDirection(theme, name, fail) {
 
   for (const [group, states] of interactiveGroups(theme)) {
     if (!states.default) continue;
-    const sameDirection = name === "dark" && DIRECTION_EXEMPT.has(group);
-    const dir = sameDirection ? -1 : expected;
     const base = lstar(states.default);
 
     for (const state of ["hover", "pressed"]) {
@@ -142,11 +122,11 @@ function checkDirection(theme, name, fail) {
 
       if (Math.abs(delta) < 1) {
         fail(`${group}.${state} — indistinguishable from ${group}.default in ${name}`);
-      } else if (Math.sign(delta) !== dir) {
+      } else if (Math.sign(delta) !== expected) {
         fail(
           `${group}.${state} — steps the wrong way in ${name}\n` +
             `      default ${states.default} L* ${base.toFixed(0)} → ${state} ${states[state]} L* ${lstar(states[state]).toFixed(0)}\n` +
-            `      ADR 0002: ${name} themes step ${sameDirection ? "darker for this family" : word}`,
+            `      ADR 0002: ${name} themes step ${word}`,
         );
       }
     }
@@ -188,9 +168,6 @@ export function run(dir = "dist/tokens") {
   checked += checkDirection(light, "light", fail);
   checked += checkDirection(dark, "dark", fail);
   console.log(`  · ${checked} interaction states checked for direction`);
-  for (const [group, why] of DIRECTION_EXEMPT) {
-    console.log(`  · ${group} steps darker in dark — ${why}`);
-  }
 
   if (failures.length) {
     console.log("");

@@ -141,35 +141,35 @@
           "$type": "color"
         },
         "200": {
-          "$value": "#d9dadc",
+          "$value": "#d9dbe0",
           "$type": "color"
         },
         "300": {
-          "$value": "#bdc0c5",
+          "$value": "#bcc0c8",
           "$type": "color"
         },
         "400": {
-          "$value": "#9a9ea6",
+          "$value": "#989eab",
           "$type": "color"
         },
         "500": {
-          "$value": "#7b808a",
+          "$value": "#788091",
           "$type": "color"
         },
         "600": {
-          "$value": "#61656d",
+          "$value": "#5e6573",
           "$type": "color"
         },
         "700": {
-          "$value": "#484b51",
+          "$value": "#40454e",
           "$type": "color"
         },
         "800": {
-          "$value": "#2f3135",
+          "$value": "#2b2e35",
           "$type": "color"
         },
         "900": {
-          "$value": "#191a1c",
+          "$value": "#191b1e",
           "$type": "color"
         }
       },

@@ -44,20 +44,25 @@
             "$description": "Tinted brand surface for highlighted cards and badges"
           }
         },
+        "selected": {
+          "$value": "{primitives.color.clay.700}",
+          "$type": "color",
+          "$description": "Selected item fill in navigation, lists, and rows"
+        },
         "action": {
           "primary": {
             "default": {
-              "$value": "{primitives.color.robRoy.700}",
+              "$value": "{primitives.color.robRoy.400}",
               "$type": "color",
               "$description": "Resting primary-action fill"
             },
             "hover": {
-              "$value": "{primitives.color.robRoy.800}",
+              "$value": "{primitives.color.robRoy.300}",
               "$type": "color",
               "$description": "Hovered primary-action fill"
             },
             "pressed": {
-              "$value": "{primitives.color.robRoy.900}",
+              "$value": "{primitives.color.robRoy.200}",
               "$type": "color",
               "$description": "Pressed primary-action fill"
             }
@@ -163,6 +168,11 @@
             "$description": "Non-interactive brand-colored text and icons on supported foundation backgrounds"
           }
         },
+        "selected": {
+          "$value": "{primitives.color.robRoy.300}",
+          "$type": "color",
+          "$description": "Text and icons placed on the selected item fill"
+        },
         "on": {
           "brand": {
             "$value": "{primitives.color.gray.25}",
@@ -171,7 +181,7 @@
           },
           "action": {
             "primary": {
-              "$value": "{primitives.color.gray.25}",
+              "$value": "{primitives.color.robRoy.950}",
               "$type": "color",
               "$description": "Text and icons placed on primary-action fills"
             },
@@ -242,17 +252,17 @@
         "action": {
           "primary": {
             "default": {
-              "$value": "{primitives.color.robRoy.500}",
+              "$value": "{primitives.color.robRoy.400}",
               "$type": "color",
               "$description": "Primary action boundary at rest"
             },
             "hover": {
-              "$value": "{primitives.color.robRoy.400}",
+              "$value": "{primitives.color.robRoy.300}",
               "$type": "color",
               "$description": "Primary action boundary on hover"
             },
             "pressed": {
-              "$value": "{primitives.color.robRoy.300}",
+              "$value": "{primitives.color.robRoy.200}",
               "$type": "color",
               "$description": "Primary action boundary when pressed"
             }

@@ -38,10 +38,14 @@ documented exemption is added to the parity audit. These are currently exempt:
 
 - `foreground.disabled`: the same neutral gray remains recognizable and appropriately
   de-emphasized in both themes.
-- `background.brand.default`, `background.action.primary.{default,hover,pressed}`,
-  `foreground.on.brand` and `foreground.on.action.primary`: the rust brand fill and its white
-  content are the same in both themes, so the brand reads as one color whichever theme is active.
-  White text on `robRoy.700` holds 5.6:1 in either theme.
+- `background.brand.default` and `foreground.on.brand`: the brand fill and its white content are the
+  same in both themes, so the brand reads as one color whichever theme is active. White text on
+  `robRoy.700` holds 5.6:1 in either theme.
+
+Primary actions are not exempt. Until December 2026 they shared the brand fill in both themes, which
+left the dark fill at 1.5 to 2.5:1 against a surface, depending on the palette, with only the border
+to show the control. The dark theme now uses a light fill (`robRoy.400`) with dark content
+(`robRoy.950`), and the fill itself is audited at 3:1 against the page and surfaces in both themes.
 
 ### Explicit themes override the system preference
 
@@ -62,12 +66,6 @@ For an accepted stateful family such as
 - dark themes move them toward lighter stops; and
 - `pressed` moves farther than `hover` and must not resolve to the same value.
 
-The shared rust fill, `background.action.primary`, is the one exception: it steps darker in both
-themes, because a lighter fill would lose contrast with its white label. In the dark theme the
-matching `border.action.primary` family steps lighter instead, so the control still moves away from
-the page and its boundary clears 3:1 against the page and surfaces. The parity audit lists the
-exception rather than skipping the family.
-
 State names use `pressed`, not `press`. A semantic interaction family is published only when a
 current consumer requires the contract.
 
@@ -86,6 +84,9 @@ A one-off surface fill is a semantic selection, not a primitive role or a dishon
 Foreground and border contracts are audited against the backgrounds they support. Paired content
 uses explicit `foreground.on.*` paths, such as `foreground.on.action.primary`, instead of a generic
 inverse token whose compatible background is unknown.
+
+Contrast cannot say whether two quiet fills look alike, so `background.selected` is also measured by
+color difference (CIEDE2000, at least 5) against every status fill, the page, and surfaces.
 
 Disabled colors remain recognizable but are exempt from WCAG minimum contrast requirements.
 

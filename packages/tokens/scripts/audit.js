@@ -3,8 +3,8 @@
 //
 // Contrast asks whether a pair is legible. Parity asks whether the two themes
 // are the same system. Ramps ask whether each numbered primitive stop is honest.
-// A theme can pass every contrast pair and still fail parity, which is why all
-// three run.
+// Selected asks whether the selected fill can be mistaken for a status. A theme
+// can pass every contrast pair and still fail the others, which is why all run.
 //
 // Blocking: any failure exits non-zero and fails `pnpm build`. Pass
 // --report-only to see the full picture without failing, which is useful
@@ -13,11 +13,12 @@
 import { run as contrast } from "./audit-contrast.js";
 import { run as parity } from "./audit-parity.js";
 import { run as ramps } from "./audit-ramps.js";
+import { run as selected } from "./audit-selected.js";
 import { PALETTES } from "../style-dictionary.config.js";
 
 const reportOnly = process.argv.includes("--report-only");
 
-const audit = (dir) => contrast(dir) + parity(dir) + ramps(dir);
+const audit = (dir) => contrast(dir) + parity(dir) + ramps(dir) + selected(dir);
 
 let failures = audit("dist/tokens");
 for (const palette of PALETTES) {
