@@ -17,7 +17,8 @@
   "style": "./dist/css/tokens.css",
   "files": [
     "dist",
-    "src/tokens"
+    "src/tokens",
+    "CHANGELOG.md"
   ],
   "type": "module",
   "main": "./dist/css/tokens.css",
