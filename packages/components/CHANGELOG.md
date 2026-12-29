@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0
+
+### Minor Changes
+
+- d6c72fd: Table fits more columns. Mark a column of IDs, codes, or dates as short (`data-short` on its `th`, or `short` in React) and it can be as narrow as its longest value, instead of at least 8rem. Set `stack-width` (`stackWidth` in React) to choose the width, in rem, at which a table with the `stack` layout stacks. It defaults to 40, as before.
+
+### Patch Changes
+
+- ae98dd4: Meter's documentation shows how to put the label and value inside `<ds-meter>` as text, so people can read them before its script loads.
+- Updated dependencies [39c4496]
+  - @taproot-ds/tokens@0.6.1
+
 ## 0.5.0
 
 ### Minor Changes
