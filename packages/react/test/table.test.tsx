@@ -177,6 +177,21 @@ describe("component.table#stacks-when-narrow", () => {
     expect(getComputedStyle(cells()[0]!, "::before").content).toBe("none");
   });
 
+  test("stackWidth sets where it stacks", async () => {
+    const isStacked = () => box(cells()[1]!).top >= box(cells()[0]!).bottom;
+    const props = { width: 787, narrowLayout: "stack" } as const;
+    const screen = await show({ ...props, stackWidth: 56 });
+    expect(isStacked()).toBe(true);
+    for (const stackWidth of [48, 0, undefined]) {
+      await screen.rerender(sample({ ...props, stackWidth }));
+      await settle();
+      expect(isStacked()).toBe(false);
+    }
+    await screen.rerender(sample({ ...props, stackWidth: 48, width: 768 }));
+    await settle();
+    expect(isStacked()).toBe(true);
+  });
+
   test("long text wraps", async () => {
     const long = "a".repeat(120);
     await show({
@@ -187,6 +202,32 @@ describe("component.table#stacks-when-narrow", () => {
     });
     expect(container().scrollWidth).toBeLessThanOrEqual(343);
   });
+});
+
+test("component.table#short-columns-narrow", async () => {
+  const labels = ["Need", "Requirement", "Risk", "Design", "Build", "Test", "Defect"];
+  const props = (short: boolean) => ({
+    width: 787,
+    columns: labels.map((label) => ({ key: label, label, short })),
+    rows: [{ id: "1", cells: Object.fromEntries(labels.map((label, i) => [label, `REQ-10${i}`])) }],
+  });
+  const screen = await show(props(false));
+  expect(container().scrollWidth).toBeGreaterThan(787);
+  for (const cell of cells()) expect(box(cell).width).toBeGreaterThanOrEqual(128);
+
+  await screen.rerender(sample(props(true)));
+  await settle();
+  expect(container().scrollWidth).toBe(787);
+
+  // Squeezed further, it scrolls before any value breaks.
+  await screen.rerender(sample({ ...props(true), width: 200 }));
+  await settle();
+  expect(container().scrollWidth).toBeGreaterThan(200);
+  for (const cell of [...document.querySelectorAll("th"), ...cells()]) {
+    const range = document.createRange();
+    range.selectNodeContents(cell);
+    expect(range.getClientRects()).toHaveLength(1);
+  }
 });
 
 test("component.table#visible-focus and component.table#forced-colors", async () => {

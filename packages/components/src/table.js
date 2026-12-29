@@ -23,8 +23,9 @@ function setAttribute(element, name, value) {
 const textOf = (element) => element?.textContent.trim().replace(/\s+/g, " ") ?? "";
 
 export class DsTable extends Base {
-  static observedAttributes = ["narrow-layout"];
+  static observedAttributes = ["narrow-layout", "stack-width"];
   #container;
+  #sizer;
   #mutations;
   #sizes;
 
@@ -33,10 +34,11 @@ export class DsTable extends Base {
 
     const root = this.attachShadow({ mode: "open" });
     root.adoptedStyleSheets = [containerSheet()];
-    root.innerHTML = `<div class="container" part="container"><slot></slot></div>`;
+    root.innerHTML = `<div class="sizer"></div><div class="container" part="container"><slot></slot></div>`;
     this.#container = root.querySelector(".container");
+    this.#sizer = root.querySelector(".sizer");
     this.#mutations = new MutationObserver(() => this.#sync());
-    this.#sizes = new ResizeObserver(() => this.#syncRegion());
+    this.#sizes = new ResizeObserver(() => this.#syncLayout());
   }
 
   connectedCallback() {
@@ -50,7 +52,7 @@ export class DsTable extends Base {
       subtree: true,
       characterData: true,
       attributes: true,
-      attributeFilter: ["data-numeric", "scope"],
+      attributeFilter: ["data-numeric", "data-short", "scope"],
     });
     this.#sync();
   }
@@ -72,6 +74,15 @@ export class DsTable extends Base {
     this.setAttribute("narrow-layout", value ?? "");
   }
 
+  /** The width up to which a `stack` table stacks, in rem. Values that are not above 0 fall back to 40. */
+  get stackWidth() {
+    const value = parseFloat(this.getAttribute("stack-width"));
+    return value > 0 && Number.isFinite(value) ? value : 40;
+  }
+  set stackWidth(value) {
+    this.setAttribute("stack-width", value);
+  }
+
   get #table() {
     return this.querySelector(":scope > table");
   }
@@ -81,7 +92,6 @@ export class DsTable extends Base {
     const table = this.#table;
     if (!table) return;
     const stack = this.narrowLayout === "stack";
-    setAttribute(table, "data-ds-table", this.narrowLayout);
 
     // Changing the display of table elements can drop their meaning, so a table that can stack
     // also states it.
@@ -100,14 +110,24 @@ export class DsTable extends Base {
           role(cell, cell.localName === "th" ? "rowheader" : "cell");
           setAttribute(cell, "data-ds-label", textOf(header));
           setAttribute(cell, "data-ds-numeric", header?.hasAttribute("data-numeric") ? "" : null);
+          setAttribute(cell, "data-ds-short", header?.hasAttribute("data-short") ? "" : null);
         }
       }
     }
 
-    // The table grows and shrinks with its content, and the container with the space it has.
+    // The table grows and shrinks with its content, and the sizer with the space it has.
     this.#sizes.disconnect();
-    this.#sizes.observe(this.#container);
+    this.#sizes.observe(this.#sizer);
     this.#sizes.observe(table);
+    this.#syncLayout();
+  }
+
+  /** Stacks the table while its space is narrow. A container query cannot take the author's width. */
+  #syncLayout() {
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const stacked =
+      this.narrowLayout === "stack" && this.#sizer.clientWidth <= this.stackWidth * rem;
+    if (this.#table) setAttribute(this.#table, "data-ds-table", stacked ? "stack" : "scroll");
     this.#syncRegion();
   }
 

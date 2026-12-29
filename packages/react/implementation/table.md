@@ -34,6 +34,7 @@ api:
       description: "The records in order. Each has a unique `id`, and `cells`: its values by column key.",
     }
   - { name: narrowLayout, kind: prop, parameter: narrowLayout }
+  - { name: stackWidth, kind: prop, parameter: stackWidth }
   - {
       name: className,
       kind: prop,
@@ -57,6 +58,7 @@ items:
         }
       - { name: label, kind: field, parameter: label }
       - { name: numeric, kind: field, parameter: numeric }
+      - { name: short, kind: field, parameter: short }
       - { name: rowHeader, kind: field, parameter: rowHeader }
 ---
 
@@ -69,3 +71,7 @@ A key missing from `cells` leaves that cell empty.
 
 The table stacks by the width its container gives it, not the viewport's. It fills that width and
 has no margin.
+
+A text column is at least 8rem wide. Set `short` on each column of IDs, codes, or dates to remove
+that minimum. If the table still scrolls sooner than you want, stack it at a larger width:
+`narrowLayout="stack" stackWidth={56}` stacks at 56rem and below.

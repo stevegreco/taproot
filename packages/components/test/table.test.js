@@ -189,6 +189,74 @@ describe("DsTable", () => {
     }
   });
 
+  test("[stacks-when-narrow] stack-width sets where it stacks, and changes apply at once", async () => {
+    const isStacked = (host) => box(cells(host)[1]).top >= box(cells(host)[0]).bottom;
+    const host = await stacked({
+      width: 787,
+      attributes: `narrow-layout="stack" stack-width="56"`,
+    });
+    expect(isStacked(host)).toBe(true);
+
+    host.stackWidth = 48;
+    expect(isStacked(host)).toBe(false);
+    host.parentElement.style.width = "768px";
+    await settle();
+    expect(isStacked(host)).toBe(true);
+    host.parentElement.style.width = "769px";
+    await settle();
+    expect(isStacked(host)).toBe(false);
+
+    for (const value of ["0", "-5", "wide"]) {
+      host.setAttribute("stack-width", value);
+      expect(host.stackWidth).toBe(40);
+    }
+    host.stackWidth = 56;
+    host.narrowLayout = "scroll";
+    expect(isStacked(host)).toBe(false);
+  });
+
+  test("[stacks-when-narrow] crossing the stacking width reports no resize loop", async () => {
+    const errors = [];
+    const listen = (event) => errors.push(event.message);
+    window.addEventListener("error", listen);
+    const host = await stacked({ width: 700 });
+    for (const width of [343, 700, 343]) {
+      host.parentElement.style.width = `${width}px`;
+      await settle();
+    }
+    window.removeEventListener("error", listen);
+    expect(errors).toEqual([]);
+  });
+
+  test("[short-columns-narrow] seven short columns fit where text columns scroll", async () => {
+    const row = (tag, cell) => `<tr>${cell.map((text) => `<${tag}>${text}</td>`).join("")}</tr>`;
+    const labels = ["Need", "Requirement", "Risk", "Design", "Build", "Test", "Defect"];
+    const ids = labels.map((_, index) => `REQ-10${index}`);
+    const table = (tag) => `
+      <table><caption>Links</caption><thead>${row(tag, labels).replaceAll("</td>", "</th>")}</thead>
+      <tbody>${row("td", ids)}</tbody></table>`;
+
+    const text = await render({ width: 787, table: table("th") });
+    expect(container(text).scrollWidth).toBeGreaterThan(787);
+
+    const host = await render({ width: 787, table: table("th data-short") });
+    expect(container(host).scrollWidth).toBe(787);
+
+    // Squeezed further, it scrolls before any value breaks.
+    host.parentElement.style.width = "200px";
+    await settle();
+    expect(container(host).scrollWidth).toBeGreaterThan(200);
+    for (const cell of [...host.querySelectorAll("th"), ...cells(host)]) {
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      expect(range.getClientRects()).toHaveLength(1);
+    }
+
+    host.querySelector("th").removeAttribute("data-short");
+    await settle();
+    expect(box(cells(host)[0]).width).toBeGreaterThanOrEqual(128);
+  });
+
   test("long text wraps inside a stacked table", async () => {
     const long = "a".repeat(120);
     const host = await stacked({

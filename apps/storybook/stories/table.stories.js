@@ -21,8 +21,8 @@ const requirements = [
   ["REQ-104", "Audit log records every approval", "default", "Not run", "Katherine Johnson", "0"],
 ];
 
-const table = ({ narrowLayout = "scroll", hideCaption = false } = {}) => html`
-  <ds-table narrow-layout=${narrowLayout}>
+const table = ({ narrowLayout = "scroll", stackWidth = 40, hideCaption = false } = {}) => html`
+  <ds-table narrow-layout=${narrowLayout} stack-width=${stackWidth}>
     <table>
       <caption ?data-visually-hidden=${hideCaption}>
         Requirements in release R26.10
@@ -58,9 +58,10 @@ export default {
   component: "ds-table",
   argTypes: {
     narrowLayout: { control: "inline-radio", options: ["scroll", "stack"] },
+    stackWidth: { control: "number" },
     hideCaption: { control: "boolean" },
   },
-  args: { narrowLayout: "scroll", hideCaption: false },
+  args: { narrowLayout: "scroll", stackWidth: 40, hideCaption: false },
   render: table,
 };
 
@@ -73,6 +74,48 @@ export const NarrowScroll = {
 export const NarrowStack = {
   args: { narrowLayout: "stack" },
   render: (args) => html`<div style="max-inline-size: 343px">${table(args)}</div>`,
+};
+
+/** Seven short columns fit a card that they would scroll in at the usual minimum width. */
+export const ShortColumns = {
+  parameters: { controls: { disable: true } },
+  render: () => html`
+    <div style="max-inline-size: 787px">
+      <ds-table>
+        <table>
+          <caption>
+            Trace links in release R26.10
+          </caption>
+          <thead>
+            <tr>
+              ${["Need", "Requirement", "Risk", "Design", "Build", "Test", "Defect"].map(
+                (label) => html`<th data-short>${label}</th>`,
+              )}
+            </tr>
+          </thead>
+          <tbody>
+            ${[101, 102, 103].map(
+              (id) => html`
+                <tr>
+                  ${["N", "REQ", "RSK", "DSN", "BLD", "TST", "DEF"].map(
+                    (prefix) => html`<td>${prefix}-${id}</td>`,
+                  )}
+                </tr>
+              `,
+            )}
+          </tbody>
+        </table>
+      </ds-table>
+    </div>
+  `,
+};
+
+/** Stacks in a space where the default stacking width would keep the columns. */
+export const StackSooner = {
+  parameters: { controls: { disable: true } },
+  render: () => html`
+    <div style="max-inline-size: 787px">${table({ narrowLayout: "stack", stackWidth: 56 })}</div>
+  `,
 };
 
 export const HiddenCaption = {

@@ -6,7 +6,7 @@
  * root cannot style the rows and cells of a table supplied from outside. See table.js.
  */
 
-/* The container whose width decides when the table stacks. */
+/* Size containment keeps wide columns from widening the layout around the table. */
 :host {
   display: block;
   box-sizing: border-box;
@@ -16,6 +16,11 @@
 
 :host([hidden]) {
   display: none;
+}
+
+/* Has the width of the element and no height, so stacking the table never resizes it. */
+.sizer {
+  block-size: 0;
 }
 
 .container {
@@ -108,6 +113,17 @@
   overflow-wrap: normal;
 }
 
+/* A short column is only as wide as its values, which stay on one line, so an ID never breaks. */
+[data-ds-table] > thead > tr > th[data-short],
+[data-ds-table] > tbody > tr > [data-ds-short] {
+  min-inline-size: 0;
+  overflow-wrap: normal;
+}
+
+[data-ds-table] > tbody > tr > [data-ds-short] {
+  white-space: nowrap;
+}
+
 [data-ds-table] > tbody > tr > [data-ds-numeric] {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -124,59 +140,58 @@
 }
 
 /*
- * Stacked: each record is a small table of its own, with a line for each cell. The column's label is
- * the first box of the line, and the browser wraps the cell's content in a second one, whatever it
- * holds. The label has empty alternative text, because the column header already says it.
+ * Stacked, which table.js decides from the width. Each record is a small table of its own, with a line
+ * for each cell. The column's label is the first box of the line, and the browser wraps the cell's
+ * content in a second one, whatever it holds. The label has empty alternative text, because the
+ * column header already says it.
  */
-@container (max-width: 40rem) {
-  [data-ds-table="stack"],
-  [data-ds-table="stack"] > tbody {
-    display: block;
-  }
+[data-ds-table="stack"],
+[data-ds-table="stack"] > tbody {
+  display: block;
+}
 
-  [data-ds-table="stack"] > caption {
-    display: block;
-  }
+[data-ds-table="stack"] > caption {
+  display: block;
+}
 
-  [data-ds-table="stack"] > thead {
-    position: absolute;
-    display: block;
-    inline-size: var(--ds-semantic-border-width);
-    block-size: var(--ds-semantic-border-width);
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
+[data-ds-table="stack"] > thead {
+  position: absolute;
+  display: block;
+  inline-size: var(--ds-semantic-border-width);
+  block-size: var(--ds-semantic-border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
-  [data-ds-table="stack"] > tbody > tr {
-    display: table;
-    box-sizing: border-box;
-    inline-size: 100%;
-    padding-block: var(--ds-primitives-space-2);
-    border-collapse: separate;
-    border-spacing: 0 var(--ds-primitives-space-1);
-    table-layout: fixed;
-  }
+[data-ds-table="stack"] > tbody > tr {
+  display: table;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-block: var(--ds-primitives-space-2);
+  border-collapse: separate;
+  border-spacing: 0 var(--ds-primitives-space-1);
+  table-layout: fixed;
+}
 
-  /* :is() makes this as specific as the numeric rule above, so stacked numbers start with the rest. */
-  [data-ds-table="stack"] > tbody > tr > :is(*, [data-ds-numeric]) {
-    display: table-row;
-    text-align: start;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
+/* :is() makes this as specific as the column rules above, so stacked numbers start with the rest. */
+[data-ds-table="stack"] > tbody > tr > :is(*, [data-ds-numeric]) {
+  display: table-row;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 
-  [data-ds-table="stack"] > tbody > tr > *::before {
-    content: attr(data-ds-label);
-    content: attr(data-ds-label) / "";
-    display: table-cell;
-    inline-size: 40%;
-    padding-inline-end: var(--ds-primitives-space-3);
-    color: var(--ds-semantic-color-foreground-muted);
-    font-family: var(--ds-semantic-typography-label-md-font-family);
-    font-size: var(--ds-semantic-typography-label-md-font-size);
-    font-weight: var(--ds-semantic-typography-label-md-font-weight);
-    line-height: var(--ds-semantic-typography-label-md-line-height);
-    letter-spacing: var(--ds-semantic-typography-label-md-letter-spacing);
-  }
+[data-ds-table="stack"] > tbody > tr > *::before {
+  content: attr(data-ds-label);
+  content: attr(data-ds-label) / "";
+  display: table-cell;
+  inline-size: 40%;
+  padding-inline-end: var(--ds-primitives-space-3);
+  color: var(--ds-semantic-color-foreground-muted);
+  font-family: var(--ds-semantic-typography-label-md-font-family);
+  font-size: var(--ds-semantic-typography-label-md-font-size);
+  font-weight: var(--ds-semantic-typography-label-md-font-weight);
+  line-height: var(--ds-semantic-typography-label-md-line-height);
+  letter-spacing: var(--ds-semantic-typography-label-md-letter-spacing);
 }
