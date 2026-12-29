@@ -85,7 +85,8 @@ dark it maps to `robRoy.400`, with the content at `robRoy.950`, so a bar is visi
 | --- | --- |
 | `semantic.color.background.selected` | Selected item fill in navigation, lists, and rows |
 
-Pair it with `foreground.selected`. It maps to `clay.200` in light and `clay.700` in dark, and must
+Pair it with `foreground.selected`. `foreground.default`, `foreground.muted`, and
+`foreground.brand.default` are also readable on it, such as for a second line in a selected row. It maps to `clay.200` in light and `clay.700` in dark, and must
 stay clearly different from every quiet status fill. Do not use `background.brand.muted` for
 selection: in the default palette it looks like a warning. Color alone never marks the selected item;
 add a second cue, such as weight.

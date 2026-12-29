@@ -60,12 +60,12 @@
       "clay": {
         "50": { "$value": "#faf6f0", "$type": "color" },
         "100": { "$value": "#f2ebdf", "$type": "color" },
-        "200": { "$value": "#e6d8c3", "$type": "color" },
+        "200": { "$value": "#eee4d1", "$type": "color" },
         "300": { "$value": "#d4bea0", "$type": "color" },
         "400": { "$value": "#b89977", "$type": "color" },
         "500": { "$value": "#9a7a58", "$type": "color" },
         "600": { "$value": "#7c6044", "$type": "color" },
-        "700": { "$value": "#5e4733", "$type": "color" },
+        "700": { "$value": "#55402e", "$type": "color" },
         "800": { "$value": "#3f2f22", "$type": "color" },
         "900": { "$value": "#221a13", "$type": "color" }
       },
