@@ -66,6 +66,13 @@ const PAIRS = [
   // Selected item in navigation, lists, and rows
   ["color.foreground.selected", "color.background.selected", TEXT, "content on selected item"],
   ["color.foreground.default", "color.background.selected", TEXT, "body text on selected item"],
+  ["color.foreground.muted", "color.background.selected", TEXT, "muted text on selected item"],
+  [
+    "color.foreground.brand.default",
+    "color.background.selected",
+    TEXT,
+    "brand content on selected item",
+  ],
   ["color.border.focus", "color.background.selected", NON_TEXT, "focus border on selected item"],
 
   // Primary action fills must be visible without their border

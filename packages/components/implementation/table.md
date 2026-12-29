@@ -11,6 +11,7 @@ usage: |
         <tr>
           <th>Requirement</th>
           <th>Status</th>
+          <th data-short>Owner</th>
           <th data-numeric>Tests</th>
         </tr>
       </thead>
@@ -18,6 +19,7 @@ usage: |
         <tr>
           <th scope="row"><ds-link href="/requirements/101">REQ-101</ds-link></th>
           <td><ds-badge variant="success">Verified</ds-badge></td>
+          <td>QA-1</td>
           <td>128</td>
         </tr>
       </tbody>
@@ -26,6 +28,8 @@ usage: |
 api:
   - { name: narrow-layout, kind: attribute, parameter: narrowLayout }
   - { name: narrowLayout, kind: property, parameter: narrowLayout }
+  - { name: stack-width, kind: attribute, parameter: stackWidth }
+  - { name: stackWidth, kind: property, parameter: stackWidth }
 parts:
   caption:
     tagName: caption
@@ -44,6 +48,7 @@ items:
         parameter: label
         description: The text of each `th` in the `thead` row.
       - { name: data-numeric, kind: attribute, parameter: numeric }
+      - { name: data-short, kind: attribute, parameter: short }
       - name: scope
         kind: attribute
         parameter: rowHeader
@@ -58,7 +63,15 @@ Put one native `<table>` directly in `ds-table`, with a `caption`, a `thead` of 
 `tbody`. The table stays in the page, so assistive technology meets a native table, frameworks
 render rows as they do any others, and cells can hold any element, such as `ds-badge` or `ds-link`.
 
-Set `data-numeric` on the column's `th` only. `ds-table` aligns the cells below it.
+Set `data-numeric` and `data-short` on the column's `th` only. `ds-table` applies them to the cells
+below it.
+
+## Fit more columns
+
+A text column is at least 8rem wide. Set `data-short` on each column of IDs, codes, or dates to
+remove that minimum. If the table still scrolls sooner than you want, stack it at a larger width:
+`<ds-table narrow-layout="stack" stack-width="56">` stacks at 56rem and below. Do not style the
+`data-ds-*` attributes to change column widths.
 
 ## What it changes in the page
 

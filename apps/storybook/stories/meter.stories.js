@@ -24,7 +24,8 @@ export default {
       value=${args.value}
       min=${args.min}
       max=${args.max}
-    ></ds-meter>`,
+      >${args.label}: ${args.valueText}</ds-meter
+    >`,
 };
 
 export const Default = {};
@@ -41,7 +42,9 @@ export const BesideProgressBar = {
   parameters: { controls: { disable: true } },
   render: () => html`
     <div style="display: grid; gap: var(--ds-primitives-space-4)">
-      <ds-meter label="Storage" value-text="4.2 GB of 5 GB" value="4.2" max="5"></ds-meter>
+      <ds-meter label="Storage" value-text="4.2 GB of 5 GB" value="4.2" max="5">
+        Storage: 4.2 GB of 5 GB
+      </ds-meter>
       <ds-progress-bar label="Uploading report.pdf" value="40"></ds-progress-bar>
     </div>
   `,
@@ -50,6 +53,8 @@ export const BesideProgressBar = {
 export const RightToLeft = {
   parameters: { controls: { disable: true } },
   render: () => html`<div dir="rtl">
-    <ds-meter label="مساحة التخزين" value-text="٤ من ٥ غيغابايت" value="4" max="5"></ds-meter>
+    <ds-meter label="مساحة التخزين" value-text="٤ من ٥ غيغابايت" value="4" max="5">
+      مساحة التخزين: ٤ من ٥ غيغابايت
+    </ds-meter>
   </div>`,
 };

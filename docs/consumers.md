@@ -4,7 +4,7 @@ Who uses Taproot, which versions they pin, and what they want next. Inspections 
 and feedback (Stations 1 and 8) from this page, and the component backlog is ranked from it. Update
 it when a product starts or stops using a package.
 
-Last checked: 2026-12-28.
+Last checked: 2026-12-29.
 
 ## Products
 
@@ -14,7 +14,7 @@ and tooling activity.
 
 | Product | Packages | Version | Wants next |
 | --- | --- | --- | --- |
-| Release review app | `@taproot-ds/tokens`, `@taproot-ds/web-components` | 0.5.0, 0.4.0 | Table, navigation, a selected color |
+| Release review app | `@taproot-ds/tokens`, `@taproot-ds/web-components` | 0.6.0, 0.5.0 | Table columns and a stacking width that fit its cards |
 | The maintainer's other projects | `@taproot-ds/tokens`, `@taproot-ds/web-components`, `@taproot-ds/spec` | Latest | Decided by the maintainer, in the issue tracker |
 
 ## Inside this repository

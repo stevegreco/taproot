@@ -14,6 +14,8 @@ export interface TableColumn {
   label: string;
   /** The column holds numbers to compare. Aligns them to the end edge. */
   numeric?: boolean;
+  /** Every value is short, such as an ID or a date. The column is only as wide as its values. */
+  short?: boolean;
   /** This column's cells name their rows. At most one column, usually the first. */
   rowHeader?: boolean;
 }
@@ -39,6 +41,11 @@ export interface TableProps {
    * `stack` shows each record as a block with a line for each cell. Defaults to `scroll`.
    */
   narrowLayout?: TableNarrowLayout;
+  /**
+   * The width at which a `stack` table stacks, as a multiple of the base text size. Defaults to 40.
+   * A value that is not above 0 counts as 40.
+   */
+  stackWidth?: number;
   className?: string;
 }
 
@@ -59,27 +66,38 @@ export function Table({
   columns,
   rows,
   narrowLayout = "scroll",
+  stackWidth = 40,
   className,
 }: TableProps) {
   const captionId = useId();
+  const sizerRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLTableElement>(null);
   const [scrolls, setScrolls] = useState(false);
+  const [narrow, setNarrow] = useState(false);
   const stack = narrowLayout === "stack";
+  const stacked = stack && narrow;
+  const threshold = stackWidth > 0 && Number.isFinite(stackWidth) ? stackWidth : 40;
 
   const contentKey = JSON.stringify([caption, columns.map(({ key, label }) => [key, label])]);
   useEffect(() => warnOnContent(caption, columns), [contentKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // The table grows and shrinks with its content, and the container with the space it has.
+  // The table grows and shrinks with its content, and the sizer with the space it has. A container
+  // query cannot take the author's width, so this compares it.
   useLayoutEffect(() => {
+    const sizer = sizerRef.current!;
     const container = containerRef.current!;
-    const measure = () => setScrolls(container.scrollWidth > container.clientWidth);
+    const measure = () => {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      setNarrow(sizer.clientWidth <= threshold * rem);
+      setScrolls(container.scrollWidth > container.clientWidth);
+    };
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(container);
+    observer.observe(sizer);
     observer.observe(tableRef.current!);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold, stacked]);
 
   // Changing the display of table elements can drop their meaning, so a table that can stack also
   // states it.
@@ -87,6 +105,7 @@ export function Table({
 
   return (
     <div className={className ? `ds-table ${className}` : "ds-table"}>
+      <div ref={sizerRef} className="ds-table__sizer" />
       <div
         ref={containerRef}
         className="ds-table__container"
@@ -95,7 +114,7 @@ export function Table({
         <table
           ref={tableRef}
           className="ds-table__table"
-          data-narrow-layout={stack ? "stack" : "scroll"}
+          data-narrow-layout={stacked ? "stack" : "scroll"}
           {...role("table")}
         >
           <caption
@@ -107,12 +126,13 @@ export function Table({
           </caption>
           <thead className="ds-table__head" {...role("rowgroup")}>
             <tr className="ds-table__row" {...role("row")}>
-              {columns.map(({ key, label, numeric }) => (
+              {columns.map(({ key, label, numeric, short }) => (
                 <th
                   key={key}
                   scope="col"
                   className="ds-table__column-header"
                   data-numeric={numeric || undefined}
+                  data-short={short || undefined}
                   {...role("columnheader")}
                 >
                   {label}
@@ -123,8 +143,12 @@ export function Table({
           <tbody className="ds-table__body" {...role("rowgroup")}>
             {rows.map(({ id, cells }) => (
               <tr key={id} className="ds-table__row" {...role("row")}>
-                {columns.map(({ key, label, numeric, rowHeader }) => {
-                  const shared = { "data-label": label, "data-numeric": numeric || undefined };
+                {columns.map(({ key, label, numeric, short, rowHeader }) => {
+                  const shared = {
+                    "data-label": label,
+                    "data-numeric": numeric || undefined,
+                    "data-short": short || undefined,
+                  };
                   return rowHeader ? (
                     <th
                       key={key}

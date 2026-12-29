@@ -124,6 +124,19 @@ describe("DsMeter", () => {
     expect(fill.backgroundColor).not.toBe(track.backgroundColor);
   });
 
+  test("[named-by-label] text inside it shows only until the element is registered", async () => {
+    const fallback = "Acceptance tests: 23 of 30 passed";
+    const markup = (tag) =>
+      `<${tag} label="Acceptance tests" value-text="23 of 30 passed">${fallback}</${tag}>`;
+    document.body.innerHTML = markup("unregistered-meter");
+    expect(document.body.innerText).toBe(fallback);
+
+    document.body.innerHTML = markup(tagName);
+    expect(document.querySelector(tagName).firstChild.assignedSlot).toBe(null);
+    expect((await exposedNodes()).filter(({ name }) => name === fallback)).toEqual([]);
+    expect((await exposedMeter()).name).toBe("Acceptance tests");
+  });
+
   test("matches Progress bar's type, spacing, bar, and colors", () => {
     const meter = render(`value="40"`);
     document.body.insertAdjacentHTML(

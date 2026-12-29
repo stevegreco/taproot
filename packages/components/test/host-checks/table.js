@@ -24,5 +24,5 @@ export default {
       default: "scroll",
     },
   ],
-  properties: { narrowLayout: "stack" },
+  properties: { narrowLayout: "stack", stackWidth: 56 },
 };
